@@ -603,6 +603,40 @@
   .meter.zero .m-val{color:#f87171}
   .meter.unknown .m-fill{background:repeating-linear-gradient(45deg,rgba(167,139,250,.45) 0 8px,rgba(167,139,250,.15) 8px 16px);box-shadow:none}
   .meter.unknown .m-val{color:#c4b5fd}
+  .skin-card.epic .avatar{
+    background:radial-gradient(circle at 50% 32%,#c4b5fd,#7c3aed 62%,#4c1d95);
+    border-color:rgba(221,214,254,.8);
+    box-shadow:0 14px 34px rgba(124,58,237,.5),0 0 44px rgba(139,92,246,.45);
+  }
+  /* Bild-Platzhalter: später einfach ein <img> in .photo-slot einsetzen,
+     es füllt den Rahmen automatisch aus (object-fit:cover). */
+  .skin-card .photo-slot{
+    position:relative;margin:22px auto 16px;width:min(220px,100%);aspect-ratio:4/3;
+    border-radius:18px;overflow:hidden;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 32%,rgba(167,139,250,.38),rgba(76,29,149,.28));
+    border:2px dashed rgba(167,139,250,.7);
+    box-shadow:0 0 34px rgba(124,58,237,.32);
+  }
+  .skin-card .photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .skin-card .photo-slot .ph-letter{
+    font-family:"Anton",sans-serif;font-size:3.2rem;line-height:1;color:#ede9fe;
+    text-shadow:0 0 26px rgba(167,139,250,.85);
+  }
+  .skin-card .photo-slot .ph-note{
+    position:absolute;left:0;right:0;bottom:10px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;font-size:.85rem;color:#ddd6fe;
+  }
+  .player-facts{margin-top:18px;display:grid;gap:8px;text-align:left}
+  .player-facts div{
+    display:flex;justify-content:space-between;gap:14px;align-items:baseline;
+    border:1px solid var(--line);border-radius:11px;padding:8px 12px;background:rgba(10,5,3,.45);
+  }
+  .player-facts dt{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;font-size:.9rem;color:var(--dim);flex:none;
+  }
+  .player-facts dd{color:var(--text);font-weight:600;font-size:.95rem;text-align:right}
 
   .vr-box{
     max-width:760px;margin:0 auto;text-align:center;
@@ -847,18 +881,26 @@
         <p class="price">Preis: <b>Unbezahlbar</b></p>
       </article>
       <article class="skin-card epic">
-        <p class="rarity">Episch · Neu dabei</p>
+        <p class="rarity">Episch – Storm-Lila · Neu dabei</p>
         <span class="lvl">NEU</span>
-        <div class="avatar" aria-hidden="true">D</div>
-        <h3>DerWahreDeadpool</h3>
-        <span class="role">Spieler · Angenommen</span>
-        <p>Von Timo angenommen und jetzt Teil der GmbH. Rolle und Stärken werden noch festgelegt – Bauen bleibt natürlich verboten.</p>
-        <div class="meters" aria-label="Stärken werden noch festgelegt">
-          <div class="meter unknown"><span class="m-lbl">Aim</span><span class="m-bar"><span class="m-fill" style="display:block;width:60%"></span></span><span class="m-val">?</span></div>
-          <div class="meter unknown"><span class="m-lbl">Rush</span><span class="m-bar"><span class="m-fill" style="display:block;width:60%"></span></span><span class="m-val">?</span></div>
-          <div class="meter unknown"><span class="m-lbl">Style</span><span class="m-bar"><span class="m-fill" style="display:block;width:60%"></span></span><span class="m-val">?</span></div>
-          <div class="meter zero"><span class="m-lbl">Bauen</span><span class="m-bar"><span class="m-fill" style="display:block;width:2%"></span></span><span class="m-val">0</span></div>
+        <!-- Bild von DerWahreDeadpool hier einsetzen, sobald es da ist:
+             <img src="assets/derwahredeadpool.jpg" alt="DerWahreDeadpool"> in die photo-slot legen,
+             Platzhalter-Text dann entfernen. -->
+        <div class="photo-slot" role="img" aria-label="Bild von DerWahreDeadpool folgt noch">
+          <span class="ph-letter" aria-hidden="true">D</span>
+          <span class="ph-note" aria-hidden="true">Sein Bild folgt</span>
         </div>
+        <h3>DerWahreDeadpool</h3>
+        <span class="role">Rusher · Angenommen</span>
+        <p>Von Timo angenommen und jetzt Teil der GmbH: Rusher, immer nach vorne – Rushen ohne Gnade auf der PlayStation. Bauen? Niemals.</p>
+        <dl class="player-facts" aria-label="Angaben von DerWahreDeadpool">
+          <div><dt>Stil</dt><dd>Episch – Storm-Lila</dd></div>
+          <div><dt>Modus</dt><dd>Zero Build Battle Royale</dd></div>
+          <div><dt>Rolle</dt><dd>Rusher – immer nach vorne</dd></div>
+          <div><dt>Plattform</dt><dd>PlayStation</dd></div>
+          <div><dt>Stärke</dt><dd>Rushen ohne Gnade</dd></div>
+          <div><dt>Bauen</dt><dd>Niemals</dd></div>
+        </dl>
         <p class="price">Status: <b>Angenommen</b></p>
       </article>
       <article class="skin-card rare free">
@@ -1693,18 +1735,26 @@
     joinSendLabel.textContent = "Wird gesendet …";
     setSendStatus("sending", "Deine Anfrage wird an Timo gesendet …");
 
-    var data = new FormData();
-    data.append("_subject", "Neue Anfrage – BAUEN? KENNEN WIR NICHT GMBH");
-    data.append("_template", "table");
-    data.append("Fortnite-Gamertag", fName.value.trim());
-    data.append("Stil", fStyle.value);
-    data.append("Modus", fMode.value);
-    data.append("Rolle", fRole.value);
-    data.append("Plattform", fPlatform.value);
-    data.append("Stärke", fSkill.value);
-    data.append("Baue ich?", fBuild.value);
-    if (fMsg.value.trim()) data.append("Nachricht an Timo", fMsg.value.trim());
-    data.append("attachment", file, file.name);
+    /* Multipart direkt aus dem Formular bauen: So landen alle benannten
+       Felder – inklusive der Bilddatei im Feld "attachment" – exakt so
+       in der FormData, wie der Browser sie kodiert. Kein JSON und keine
+       eigenen Header: Den Content-Type samt Boundary setzt der Browser
+       selbst, sonst geht der Anhang verloren. */
+    var data = new FormData(joinForm);
+    var attachment = data.get("attachment");
+    if (!attachment || !attachment.size){
+      data.set("attachment", file, file.name);
+      attachment = data.get("attachment");
+    }
+    if (!attachment || !attachment.size){
+      sending = false;
+      joinSendLabel.textContent = "Anfrage absenden";
+      joinSendBtn.disabled = false;
+      joinCopyBtn.disabled = false;
+      setSendStatus("error", "Dein Bild konnte nicht mitgeschickt werden – bitte das Bild noch einmal auswählen und erneut absenden.");
+      return;
+    }
+    data.append("Bilddatei", file.name + " (als Anhang dabei)");
 
     var controller = ("AbortController" in window) ? new AbortController() : null;
     var timer = controller ? window.setTimeout(function(){ controller.abort(); }, 30000) : null;
@@ -1712,7 +1762,6 @@
     fetch("https://formsubmit.co/ajax/weltintimo7@gmail.com", {
       method: "POST",
       body: data,
-      headers: { "Accept": "application/json" },
       signal: controller ? controller.signal : undefined
     }).then(function(res){
       return res.text().then(function(text){
