@@ -807,51 +807,27 @@
   .mini-lobby b{font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase}
 
 
-  .hof-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:920px;margin:0 auto}
-  .hof-card{
-    position:relative;text-align:center;border-radius:22px;padding:34px 26px 28px;
-    background:
-      radial-gradient(420px 210px at 50% 0%,rgba(255,194,28,.22),transparent 66%),
-      linear-gradient(180deg,#2a1807,#1a0d07 70%);
-    border:1px solid rgba(255,194,28,.68);
-    box-shadow:inset 0 0 0 1px rgba(255,233,176,.14),inset 0 1px 0 rgba(255,233,176,.35),0 0 38px rgba(255,170,0,.20),0 22px 44px rgba(0,0,0,.45);
-    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  .clip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:920px;margin:0 auto 22px}
+  .clip-card{border-radius:20px;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line)}
+  .clip-card video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+  .clip-card figcaption{padding:16px 18px;color:var(--muted)}
+  .clip-card figcaption b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+  .clip-empty{
+    grid-column:1/-1;text-align:center;border-radius:22px;padding:40px 26px 34px;
+    border:2px dashed rgba(255,140,40,.5);
+    background:radial-gradient(520px 240px at 50% 0%,rgba(255,90,0,.16),transparent 65%),rgba(20,8,6,.5);
   }
-  .hof-card:hover{transform:translateY(-4px);border-color:rgba(255,220,120,.95);box-shadow:inset 0 0 0 1px rgba(255,233,176,.2),inset 0 1px 0 rgba(255,233,176,.4),0 0 52px rgba(255,170,0,.32),0 26px 50px rgba(0,0,0,.5)}
-  .hof-card .hof-trophy{width:54px;height:54px;margin:0 auto 6px;stroke:var(--gold);filter:drop-shadow(0 0 16px rgba(255,194,28,.7))}
-  .hof-card .hof-tag{
-    display:inline-block;padding:4px 14px;border-radius:999px;margin-bottom:14px;
-    border:1px solid rgba(255,194,28,.6);color:var(--gold);
-    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.18em;
-    text-transform:uppercase;font-size:.84rem;background:rgba(255,170,0,.08);
+  .clip-empty .clip-play{
+    width:68px;height:68px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;color:#fff8f0;
+    background:linear-gradient(180deg,#ff8a1e,#e63e00);box-shadow:0 12px 30px rgba(255,90,0,.45);
   }
-  .hof-card h3{
-    font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
-    font-size:clamp(1.55rem,4.6vw,2.15rem);line-height:1.08;overflow-wrap:anywhere;
-    background:linear-gradient(180deg,#fff3c4,#ffc21c 58%,#ff8a1e);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 2px 0 rgba(0,0,0,.55));
-  }
-  .hof-card .hof-role{
-    margin-top:9px;font-family:"Barlow Condensed",sans-serif;font-weight:700;
-    letter-spacing:.14em;text-transform:uppercase;font-size:1rem;color:#ffd9a8;
-  }
-  .hof-card p{color:var(--muted);margin:11px auto 0;max-width:360px;font-size:.98rem}
-  .hof-card .hof-quote{
-    margin-top:16px;font-family:"Anton",sans-serif;text-transform:uppercase;
-    font-size:1.28rem;letter-spacing:.04em;color:var(--gold);
-  }
-  .hof-card .hof-quote span{color:var(--fire2)}
-  .hof-card.free{
-    border-style:dashed;border-color:rgba(255,194,28,.45);
-    background:radial-gradient(420px 210px at 50% 0%,rgba(255,194,28,.10),transparent 66%),rgba(20,8,6,.5);
-    box-shadow:none;
-  }
-  .hof-card.free .hof-trophy{stroke:rgba(255,194,28,.55);filter:none}
-  .hof-card.free h3{background:none;color:#ffe9b0;filter:none}
-  .hof-card .hof-cta{margin-top:18px}
-  .hof-note{text-align:center;color:var(--dim);margin-top:20px;font-size:.96rem}
-  .hof-note b{color:var(--gold)}
+  .clip-empty .clip-play svg{width:28px;height:28px;margin-left:3px}
+  .clip-empty h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.4rem,4.4vw,2rem);line-height:1.1}
+  .clip-empty p{color:var(--muted);max-width:520px;margin:10px auto 0}
+  .clip-empty p b{color:var(--gold)}
+  .clip-preview{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,194,28,.6);background:#000}
+  .clip-preview video{width:100%;max-height:420px;display:block;background:#000}
+  .clip-preview[hidden]{display:none}
 
   @media (max-width:820px){
     .cards{grid-template-columns:1fr}
@@ -859,7 +835,7 @@
     .night-grid{grid-template-columns:1fr}
     .fun-stats{grid-template-columns:repeat(2,1fr)}
     .roster{grid-template-columns:1fr}
-    .hof-grid{grid-template-columns:1fr}
+    .clip-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
     .stats{grid-template-columns:repeat(2,1fr)}
   }
@@ -886,7 +862,7 @@
     .hero-img,.badge .dot,.lobby-light{animation:none}
     .build-btn.shake{animation:none}
     .sound-btn.playing .s-icon{animation:none}
-    .btn,.card,.idea,.skin-card,.sound-btn,.poll-opt,.build-btn,.topnav nav a,.motion-toggle,.want-btn,.storm-toggle,.hof-card{transition:none}
+    .btn,.card,.idea,.skin-card,.sound-btn,.poll-opt,.build-btn,.topnav nav a,.motion-toggle,.want-btn,.storm-toggle{transition:none}
     .poll-opt .poll-fill{transition:none}
   }
 </style>
@@ -910,7 +886,7 @@
       <a href="#regeln">Regeln</a>
       <a href="#test">Bau-Test</a>
       <a href="#siege">Siege</a>
-      <a href="#hall-of-fame">Hall of Fame</a>
+      <a href="#clips">Video-Clips</a>
       <a href="#teamabend">Team-Abend</a>
       <a href="#faq">FAQ</a>
       <a class="join" href="#anfrage">Anfrage stellen</a>
@@ -1185,51 +1161,81 @@
     </div>
   </section>
 
-  <section id="hall-of-fame">
+  <section id="clips">
     <div class="sec-head">
-      <h2>Hall of <span class="fire-text">Fame</span></h2>
+      <h2>Video-<span class="fire-text">Clips</span></h2>
       <div class="rule"></div>
-      <p>Die goldene Ehrenwand der GmbH. Wer hier hängt, hat Geschichte geschrieben – ganz ohne eine einzige Wand.</p>
+      <p>Nur für angenommene Spieler: Clip einschicken, Timo schaut ihn sich an und entscheidet <b>ja oder nein</b>. Erst wenn Timo Ja sagt, kommt dein Clip hier auf die Website – mit Video-Player, den alle anschauen können. Sagt er Nein, bleibt der Clip draußen. Null Gnade, auch bei Clips.</p>
     </div>
 
-    <div class="hof-grid">
-      <article class="hof-card">
-        <svg class="hof-trophy" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
-        <p class="hof-tag">Gründer-Plakette</p>
-        <h3>Timo</h3>
-        <p class="hof-role">Gründer &amp; Admin</p>
-        <p>Hat die GmbH gegründet, führt die Lobby und entscheidet, wer reinkommt. Bauen kam in seiner Karriere einfach nie vor.</p>
-        <p class="hof-quote">„0 Wände <span>gebaut</span>“</p>
-      </article>
+    <ol class="steps">
+      <li><span class="no">1</span><b>Clip machen</b>Dein krassester Moment: Victory Royale, Laser-Aim, Clutch – Hauptsache Zero Build.</li>
+      <li><span class="no">2</span><b>Clip einschicken</b>Gamertag eintragen, Video auswählen (max. 25 MB) und absenden – der Clip geht per E-Mail an Timo.</li>
+      <li><span class="no">3</span><b>Timo entscheidet</b>Ja heißt: Dein Clip wird hier auf der Website angezeigt. Nein heißt: neuer Versuch mit besserem Clip.</li>
+    </ol>
 
-      <article class="hof-card">
-        <svg class="hof-trophy" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
-        <p class="hof-tag">Erstes Mitglied</p>
-        <h3>DerWahreDeadpool</h3>
-        <p class="hof-role">Erstes Mitglied über die Website</p>
-        <p>Der Erste, der über die Anfrage auf dieser Seite in die GmbH kam – von Timo angenommen. Sniper auf der PlayStation, Aim wie ein Laser.</p>
-        <p class="hof-quote">Bauen? <span>Nie im Leben</span></p>
-      </article>
-
-      <article class="hof-card free">
-        <svg class="hof-trophy" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
-        <p class="hof-tag">Freier Ehrenplatz</p>
-        <h3>Dein Name hier?</h3>
-        <p class="hof-role">Platz frei</p>
-        <p>An der goldenen Wand ist noch Platz. Anfrage stellen, von Timo angenommen werden – und deine Plakette hängt hier.</p>
-        <a class="btn btn-ghost hof-cta" href="#anfrage">Anfrage stellen</a>
-      </article>
-
-      <article class="hof-card free">
-        <svg class="hof-trophy" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>
-        <p class="hof-tag">Freier Ehrenplatz</p>
-        <h3>Dein Name hier?</h3>
-        <p class="hof-role">Platz frei</p>
-        <p>Noch ein Platz im Gold frei für den nächsten Zero-Build-Spieler ohne Bau-Ambitionen. Null Bauen, null Gnade, nur Aim.</p>
-        <a class="btn btn-ghost hof-cta" href="#anfrage">Anfrage stellen</a>
-      </article>
+    <!-- Freigegebene Clips kommen hier in die clip-grid, sobald Timo Ja gesagt hat.
+         Vorlage pro Clip:
+         <figure class="clip-card">
+           <video controls playsinline preload="metadata" src="assets/CLIP-DATEI.mp4"></video>
+           <figcaption><b>Gamertag</b>Kurze Beschreibung des Moments.</figcaption>
+         </figure>
+         Dann den clip-empty-Platzhalter unten entfernen. -->
+    <div class="clip-grid" id="clipGrid">
+      <div class="clip-empty">
+        <div class="clip-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        </div>
+        <h3>Hier kommen die freigegebenen Clips</h3>
+        <p>Noch ist kein Clip freigegeben. Sobald Timo einen eingeschickten Clip mit <b>Ja</b> absegnet, steht er genau hier auf der Website – als Video zum Anschauen für die ganze Lobby.</p>
+      </div>
     </div>
-    <p class="hof-note">Wer als Nächstes an die Wand kommt, entscheidet <b>Timo</b>.</p>
+
+    <div class="join-box">
+      <form id="clipForm" action="https://formsubmit.co/weltintimo7@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="Neuer Video-Clip – BAUEN? KENNEN WIR NICHT GMBH">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" id="cNext" value="https://bauen-kennen-wir-nicht.vercel.app/?clip=gesendet#clips">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="honest-note"><strong>So geht's:</strong> „Clip einschicken“ schickt dein Video über den Formular-Dienst FormSubmit per E-Mail an Timo – als Anhang, damit er Ja oder Nein entscheiden kann. <strong>Maximal 25 MB</strong> pro Clip, sonst kommt die E-Mail nicht an: also kurz schneiden, nicht die ganze Runde. Ist dein Clip größer, schick ihn Timo per WhatsApp.</p>
+
+      <div class="join-grid">
+        <div class="field full">
+          <label for="cName">Dein Fortnite-Gamertag<span class="req">Pflicht</span></label>
+          <input id="cName" name="Fortnite-Gamertag" type="text" maxlength="40" placeholder="z. B. DerWahreDeadpool" autocomplete="off" required aria-required="true">
+        </div>
+        <div class="field full">
+          <span id="cVideoLabel" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;color:var(--fire2)">Dein Video-Clip<span class="req">Pflicht · max. 25 MB</span></span>
+          <label class="upload-box" id="clipUploadBox" aria-labelledby="cVideoLabel">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg>
+            <span class="up-title">Video auswählen</span>
+            <span class="up-sub">Dein bester Fortnite-Moment als Video-Datei, maximal 25 MB. Wird als Anhang per E-Mail an Timo geschickt – er entscheidet Ja oder Nein.</span>
+            <span class="up-file" id="clipFileName">Noch kein Video ausgewählt</span>
+            <input id="cVideo" name="attachment" type="file" accept="video/*" required aria-required="true" aria-label="Video-Clip auswählen (Pflicht, maximal 25 MB)">
+          </label>
+          <div class="clip-preview" id="clipPreviewWrap" hidden>
+            <video id="cPreview" controls playsinline preload="metadata" aria-label="Vorschau deines ausgewählten Video-Clips"></video>
+          </div>
+          <button class="remove-img-btn" id="removeClipBtn" type="button" hidden>Video entfernen</button>
+        </div>
+        <div class="field full">
+          <label for="cMsg">Nachricht an Timo (freiwillig)</label>
+          <input id="cMsg" name="Nachricht an Timo" type="text" maxlength="140" placeholder="z. B. Victory Royale, letzter Gegner mit der Sniper!" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="join-actions">
+        <button class="btn btn-fire" id="clipSendBtn" type="submit" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <span id="clipSendLabel">Clip einschicken</span>
+        </button>
+        <span class="join-note">Einschicken geht erst mit Gamertag und Video (max. 25 MB). Der Clip geht dann per E-Mail an Timo – erst nach seinem Ja kommt er hier auf die Website.</span>
+      </div>
+      <p class="missing-note" id="clipMissing" role="status" aria-live="polite" style="margin:14px 0 0"></p>
+      <p class="send-status" id="clipStatus" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
   </section>
 
   <section id="teamabend">
@@ -1444,7 +1450,7 @@
     <div class="sec-head">
       <h2>Noch <span class="fire-text">geiler?</span></h2>
       <div class="rule"></div>
-      <p>Skin-Karten, Storm, Sounds, Countdown, Abstimmung, der Logo-Sticker, das Lobby-Licht und die Hall of Fame sind schon drin. Für den Rest gilt: tipp auf „Das will ich!“, der Wunschtext wird kopiert, und schick ihn an Timo.</p>
+      <p>Skin-Karten, Storm, Sounds, Countdown, Abstimmung, der Logo-Sticker, das Lobby-Licht und die Video-Clips sind schon drin. Für den Rest gilt: tipp auf „Das will ich!“, der Wunschtext wird kopiert, und schick ihn an Timo.</p>
     </div>
 
     <div class="ideas">
@@ -1513,6 +1519,10 @@
         <p>Ja – beim Absenden wird dein Bild als Anhang der E-Mail an Timo mitgeschickt. Große Handy-Fotos (auch vom iPhone) verkleinert die Seite vorher automatisch, damit sie sicher ankommen. Wichtig: Beim allerersten Absenden bekommt Timo eine Bestätigungs-Mail vom Formular-Dienst FormSubmit. Erst wenn er die bestätigt hat, kommen Anfragen in seinem E-Mail-Fach an. Und wenn das Senden mal fehlschlägt, zeigt die Seite das ehrlich an – dann kopier den Text und schick ihn Timo per Nachricht.</p>
       </details>
       <details>
+        <summary>Wie kommt mein Video-Clip auf die Website?</summary>
+        <p>Nur angenommene Spieler schicken Clips ein: oben bei „Video-Clips“ Gamertag eintragen, Video auswählen (maximal 25 MB) und auf „Clip einschicken“ tippen. Der Clip geht per E-Mail an Timo, er entscheidet Ja oder Nein. Erst bei Ja wird dein Clip hier auf der Website angezeigt, mit Video-Player für alle. Bei Nein einfach einen besseren Clip einschicken.</p>
+      </details>
+      <details>
         <summary>Warum wird der Bildschirmrand lila?</summary>
         <p>Das ist der Storm! Je weiter du nach unten scrollst, desto näher kommt er – wie im Spiel. Wem das zu viel ist: unten rechts mit „Storm: Aus“ abschalten.</p>
       </details>
@@ -1535,7 +1545,7 @@
     <a href="#regeln">Regeln</a>
     <a href="#test">Bau-Test</a>
     <a href="#siege">Siege</a>
-    <a href="#hall-of-fame">Hall of Fame</a>
+    <a href="#clips">Video-Clips</a>
     <a href="#teamabend">Team-Abend</a>
     <a href="#ideen">Noch geiler?</a>
     <a href="#anfrage">Anfrage stellen</a>
@@ -2150,6 +2160,220 @@
     });
   });
 
+  /* ---- Video-Clip einschicken: wie Anfrage, per FormSubmit an Timo ---- */
+  var clipForm = document.getElementById("clipForm");
+  var cName = document.getElementById("cName");
+  var cVideo = document.getElementById("cVideo");
+  var cMsg = document.getElementById("cMsg");
+  var clipUploadBox = document.getElementById("clipUploadBox");
+  var clipFileName = document.getElementById("clipFileName");
+  var clipPreviewWrap = document.getElementById("clipPreviewWrap");
+  var cPreview = document.getElementById("cPreview");
+  var removeClipBtn = document.getElementById("removeClipBtn");
+  var clipSendBtn = document.getElementById("clipSendBtn");
+  var clipSendLabel = document.getElementById("clipSendLabel");
+  var clipMissing = document.getElementById("clipMissing");
+  var clipStatus = document.getElementById("clipStatus");
+  var CLIP_MAX_BYTES = 25 * 1024 * 1024;
+  var clipSending = false;
+  var clipSentOk = false;
+  var clipPreviewUrl = null;
+
+  function clipNextUrl(){
+    return "https://bauen-kennen-wir-nicht.vercel.app/?clip=gesendet#clips";
+  }
+  function setClipStatus(kind, text){
+    clipStatus.hidden = false;
+    clipStatus.className = "send-status " + kind;
+    clipStatus.textContent = text;
+  }
+  function fmtMB(bytes){
+    return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB";
+  }
+  function clipFile(){
+    return (cVideo.files && cVideo.files[0]) || null;
+  }
+  function updateClip(){
+    var file = clipFile();
+    var nameOk = cName.value.trim().length > 0;
+    var fileOk = !!file && file.size <= CLIP_MAX_BYTES;
+    var tooBig = !!file && file.size > CLIP_MAX_BYTES;
+    clipUploadBox.classList.toggle("has-image", fileOk);
+    clipFileName.textContent = file
+      ? file.name + " (" + fmtMB(file.size) + (tooBig ? " – zu groß! Maximal 25 MB" : "") + ")"
+      : "Noch kein Video ausgewählt";
+    removeClipBtn.hidden = !file;
+    if (file && !tooBig){
+      if (clipPreviewUrl) URL.revokeObjectURL(clipPreviewUrl);
+      clipPreviewUrl = URL.createObjectURL(file);
+      cPreview.src = clipPreviewUrl;
+      clipPreviewWrap.hidden = false;
+    } else {
+      clipPreviewWrap.hidden = true;
+      cPreview.removeAttribute("src");
+      if (clipPreviewUrl){ URL.revokeObjectURL(clipPreviewUrl); clipPreviewUrl = null; }
+    }
+    clipSendBtn.disabled = clipSending || clipSentOk || !nameOk || !fileOk;
+    if (tooBig){
+      clipMissing.textContent = "Dein Clip ist " + fmtMB(file.size) + " groß – maximal 25 MB gehen per E-Mail. Bitte kürzer schneiden oder Timo per WhatsApp schicken.";
+    } else if (!nameOk && !file){
+      clipMissing.textContent = "Noch fehlt: Gamertag und Video-Clip.";
+    } else if (!nameOk){
+      clipMissing.textContent = "Noch fehlt: dein Gamertag.";
+    } else if (!file){
+      clipMissing.textContent = "Noch fehlt: dein Video-Clip (max. 25 MB).";
+    } else if (!clipSentOk){
+      clipMissing.textContent = "Alles da! „Clip einschicken“ schickt ihn per E-Mail an Timo – er entscheidet Ja oder Nein.";
+    } else {
+      clipMissing.textContent = "";
+    }
+  }
+  function resetClipSent(){
+    if (clipSentOk && !clipSending){
+      clipSentOk = false;
+      clipSendLabel.textContent = "Clip einschicken";
+      clipStatus.hidden = true;
+    }
+  }
+  [cName, cMsg].forEach(function(el){
+    el.addEventListener("input", function(){ resetClipSent(); updateClip(); });
+  });
+  cVideo.addEventListener("change", function(){ resetClipSent(); updateClip(); });
+  removeClipBtn.addEventListener("click", function(){
+    cVideo.value = "";
+    resetClipSent();
+    updateClip();
+  });
+  updateClip();
+
+  /* Rückkehr vom Fallback-POST (?clip=gesendet): Erfolg anzeigen. */
+  (function(){
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("clip") === "gesendet"){
+        clipSentOk = true;
+        clipSendLabel.textContent = "Clip eingeschickt ✓";
+        setClipStatus("success", "Gesendet! Dein Clip ist per E-Mail an Timo raus. Er schaut ihn sich an und entscheidet Ja oder Nein – bei Ja kommt er hier auf die Website.");
+        updateClip();
+        if (window.history && window.history.replaceState){
+          window.history.replaceState(null, "", "#clips");
+        }
+      }
+    } catch (err) {}
+  })();
+
+  function sendClipViaAjax(file){
+    var data = new FormData(clipForm);
+    data.set("attachment", file, file.name || "clip.mp4");
+    data.set("_subject", "Neuer Video-Clip – BAUEN? KENNEN WIR NICHT GMBH");
+    data.set("_template", "table");
+    data.set("_captcha", "false");
+    data.set("_next", clipNextUrl());
+    data.append("Videodatei", file.name + " (" + fmtMB(file.size) + ", als Anhang dabei)");
+    data.append("Entscheidung", "Timo entscheidet: Ja = Clip kommt auf die Website, Nein = Clip bleibt draußen.");
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function(){ controller.abort(); }, 180000) : null;
+    return fetch("https://formsubmit.co/ajax/" + FORMSUBMIT_EMAIL, {
+      method: "POST",
+      body: data,
+      signal: controller ? controller.signal : undefined
+    }).then(function(res){
+      return res.text().then(function(text){
+        var parsed = null;
+        try { parsed = JSON.parse(text); } catch (err) { parsed = null; }
+        var ok = res.ok && parsed && (parsed.success === true || parsed.success === "true");
+        if (!ok) throw new Error("FormSubmit antwortete nicht mit Erfolg");
+      });
+    }).then(function(){
+      if (timer) window.clearTimeout(timer);
+    }, function(err){
+      if (timer) window.clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  /* Zweiter Weg, falls AJAX scheitert: normaler Form-POST an FormSubmit. */
+  function sendClipViaFormPost(file){
+    clipSendLabel.textContent = "Sende auf zweitem Weg …";
+    setClipStatus("sending", "Der erste Sende-Weg hat nicht geklappt – kein Problem, dein Clip geht jetzt automatisch auf dem zweiten Weg an Timo. Die Seite lädt dafür kurz neu, bitte nicht schließen …");
+    window.setTimeout(function(){
+      try {
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "https://formsubmit.co/" + FORMSUBMIT_EMAIL;
+        form.enctype = "multipart/form-data";
+        form.style.display = "none";
+        var fields = [
+          ["_subject", "Neuer Video-Clip – BAUEN? KENNEN WIR NICHT GMBH"],
+          ["_template", "table"],
+          ["_captcha", "false"],
+          ["_next", clipNextUrl()],
+          ["Fortnite-Gamertag", cName.value.trim()],
+          ["Videodatei", file.name + " (" + fmtMB(file.size) + ", als Anhang dabei)"],
+          ["Entscheidung", "Timo entscheidet: Ja = Clip kommt auf die Website, Nein = Clip bleibt draußen."]
+        ];
+        var msg = cMsg.value.trim();
+        if (msg) fields.push(["Nachricht an Timo", msg]);
+        fields.forEach(function(pair){
+          var input = document.createElement("input");
+          input.type = "hidden";
+          input.name = pair[0];
+          input.value = pair[1];
+          form.appendChild(input);
+        });
+        var fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.name = "attachment";
+        var dt = new DataTransfer();
+        dt.items.add(file);
+        fileInput.files = dt.files;
+        if (!fileInput.files || !fileInput.files.length) throw new Error("Anhang konnte nicht übernommen werden");
+        form.appendChild(fileInput);
+        document.body.appendChild(form);
+        form.submit();
+      } catch (err) {
+        try {
+          var nextInput = document.getElementById("cNext");
+          if (nextInput) nextInput.value = clipNextUrl();
+          clipForm.submit();
+        } catch (err2) {
+          clipSending = false;
+          clipSendLabel.textContent = "Clip einschicken";
+          updateClip();
+          setClipStatus("error", "Senden hat nicht geklappt – dein Clip ist NICHT bei Timo angekommen. Prüf deine Internetverbindung und versuch es noch einmal, oder schick den Clip Timo per WhatsApp.");
+        }
+      }
+    }, 700);
+  }
+
+  clipForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (clipSending || clipSentOk || clipSendBtn.disabled) return;
+    var file = clipFile();
+    if (!file){
+      setClipStatus("error", "Kein Video ausgewählt – ohne Clip geht nichts raus. Bitte erst ein Video auswählen.");
+      return;
+    }
+    if (file.size > CLIP_MAX_BYTES){
+      setClipStatus("error", "Dein Clip ist " + fmtMB(file.size) + " groß – maximal 25 MB gehen per E-Mail an Timo. Bitte kürzer schneiden oder per WhatsApp schicken.");
+      return;
+    }
+    clipSending = true;
+    clipSendBtn.disabled = true;
+    clipSendLabel.textContent = "Wird gesendet …";
+    setClipStatus("sending", "Dein Clip wird per E-Mail an Timo gesendet … Bei großen Videos kann das kurz dauern – Seite bitte offen lassen.");
+    sendClipViaAjax(file).then(function(){
+      clipSending = false;
+      clipSentOk = true;
+      clipSendLabel.textContent = "Clip eingeschickt ✓";
+      setClipStatus("success", "Gesendet! Dein Clip ist per E-Mail an Timo raus – als Anhang. Er entscheidet Ja oder Nein: Bei Ja kommt dein Clip hier auf die Website, bei Nein bleibt er draußen.");
+      updateClip();
+      burst(clipSendBtn);
+    }, function(){
+      sendClipViaFormPost(file);
+    });
+  });
+
   /* ---- Storm-Effekt beim Scrollen ---- */
   var stormOverlay = document.getElementById("stormOverlay");
   var stormToggle = document.getElementById("stormToggle");
@@ -2201,7 +2425,7 @@
     vrCount.textContent = vr;
     if (vr === 1) vrMsg.textContent = "Erster Victory Royale! Die Krone gehört der GmbH.";
     else if (vr === 5) vrMsg.textContent = "5 Siege! Offiziell unaufhaltsam.";
-    else if (vr === 10) vrMsg.textContent = "10 Victory Royales – Timo, das gehört in die Hall of Fame!";
+    else if (vr === 10) vrMsg.textContent = "10 Victory Royales – Timo, das gehört als Clip auf die Website!";
     else if (vr === 25) vrMsg.textContent = "25 Siege. Die ganze Lobby brennt vor Neid.";
     else vrMsg.textContent = vrMsgs[vr % vrMsgs.length];
     burst(vrBtn);
