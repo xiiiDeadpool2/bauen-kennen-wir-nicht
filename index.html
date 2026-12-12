@@ -873,16 +873,7 @@
       <div class="lobby-light" aria-hidden="true"></div>
       <h2 id="lobbyTitle" role="status" aria-live="polite">Timo ist in der Lobby</h2>
       <p class="lobby-sub" id="lobbySub">Grün heißt: Timo zockt gerade und sucht Spieler. Dropp rein, Aim an, Bauen aus!</p>
-      <button class="lobby-toggle-btn" id="lobbyToggleBtn" type="button" aria-expanded="false" aria-controls="lobbyForm">Status ändern (nur Timo)</button>
-      <form class="lobby-form" id="lobbyForm" hidden>
-        <label for="lobbyCode">Code-Wort eingeben</label>
-        <div class="lobby-form-row">
-          <input id="lobbyCode" type="password" autocomplete="off" placeholder="Code-Wort">
-          <button class="btn btn-fire" type="submit">Umschalten</button>
-        </div>
-        <p class="lobby-msg" id="lobbyMsg" role="status" aria-live="polite"></p>
-      </form>
-      <p class="lobby-note">Ehrlich gesagt: Der Status gilt nur auf diesem Gerät. Andere Besucher sehen eine Änderung hier nicht automatisch – Timo sagt am besten zusätzlich per Nachricht Bescheid.</p>
+      <p class="lobby-note">Status ändern? Schreib Deadpool: <b>Lobby an</b> / <b>Lobby aus</b> – dann sehen es alle Besucher hier auf der Seite.</p>
     </div>
 
     <span class="badge" style="margin-top:26px"><span class="dot"></span> Fortnite-Fan-Seite · Zero Build · baustellenfrei</span>
@@ -1396,7 +1387,7 @@
           <b id="miniLobbyText">Timo ist in der Lobby</b>
         </div>
         <h3>„Timo ist in der Lobby“</h3>
-        <p>Das Status-Licht steht jetzt ganz oben auf der Seite: grün, wenn Timo gerade zockt und Spieler sucht – rot, wenn die GmbH schläft. Timo schaltet es oben mit seinem Code-Wort um. Der Status gilt nur auf diesem Gerät.</p>
+        <p>Das Status-Licht steht jetzt ganz oben auf der Seite: grün, wenn Timo gerade zockt und Spieler sucht – rot, wenn die GmbH schläft. Alle Besucher sehen denselben Status.</p>
         <a class="want-btn" href="#lobby">Zum Status-Licht</a>
       </article>
     </div>
@@ -2277,19 +2268,18 @@
   renderPoll();
 
   /* ---- Lobby-Status: gruen = Timo ist da, rot = GmbH schlaeft ----
-     Standard ist gruen. Umschalten nur mit Code-Wort, direkt auf der
-     Seite (kein prompt). Der Status gilt nur auf diesem Geraet. */
+     Der Status kommt aus status.json auf derselben Website
+     (Format: {"lobby":true}), damit ihn alle Besucher sehen.
+     Beim Oeffnen und alle 30 Sekunden neu laden (Cache-Buster).
+     Fehlt die Datei oder geht der Abruf schief: Fallback gruen. */
   var lobbyBox = document.getElementById("lobby");
   var lobbyTitle = document.getElementById("lobbyTitle");
   var lobbySub = document.getElementById("lobbySub");
-  var lobbyToggleBtn = document.getElementById("lobbyToggleBtn");
-  var lobbyForm = document.getElementById("lobbyForm");
-  var lobbyCode = document.getElementById("lobbyCode");
-  var lobbyMsg = document.getElementById("lobbyMsg");
   var miniLobby = document.getElementById("miniLobby");
   var miniLobbyText = document.getElementById("miniLobbyText");
   var timoInLobby = true;
   function renderLobby(){
+    if (!lobbyBox || !lobbyTitle || !lobbySub) return;
     lobbyBox.classList.toggle("offline", !timoInLobby);
     if (miniLobby) miniLobby.classList.toggle("offline", !timoInLobby);
     lobbyTitle.textContent = timoInLobby ? "Timo ist in der Lobby" : "Die GmbH schläft";
@@ -2298,30 +2288,19 @@
       : "Rot heißt: Timo ist gerade nicht in der Lobby. Die GmbH schläft – komm später wieder oder schick Timo eine Nachricht.";
     if (miniLobbyText) miniLobbyText.textContent = timoInLobby ? "Timo ist in der Lobby" : "Die GmbH schläft";
   }
-  if (lobbyBox && lobbyToggleBtn && lobbyForm){
-    renderLobby();
-    lobbyToggleBtn.addEventListener("click", function(){
-      var open = lobbyForm.hidden;
-      lobbyForm.hidden = !open;
-      lobbyToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      lobbyMsg.textContent = "";
-      if (open) lobbyCode.focus();
-    });
-    lobbyForm.addEventListener("submit", function(ev){
-      ev.preventDefault();
-      if (lobbyCode.value.trim().toLowerCase() === "deadpool"){
-        timoInLobby = !timoInLobby;
+  function loadLobbyStatus(){
+    fetch("status.json?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ if (!r.ok) throw new Error("status"); return r.json(); })
+      .then(function(data){
+        if (data && data.lobby === false) timoInLobby = false;
+        else if (data && data.lobby === true) timoInLobby = true;
         renderLobby();
-        lobbyCode.value = "";
-        lobbyForm.hidden = true;
-        lobbyToggleBtn.setAttribute("aria-expanded", "false");
-        lobbyMsg.textContent = "";
-      } else {
-        lobbyMsg.textContent = "Falsches Code-Wort – nur Timo darf das Licht umschalten.";
-        lobbyCode.select();
-      }
-    });
+      })
+      .catch(function(){ timoInLobby = true; renderLobby(); });
   }
+  renderLobby();
+  loadLobbyStatus();
+  setInterval(loadLobbyStatus, 30000);
 
   /* ---- Ideen: Wunsch kopieren ---- */
   var ideasNote = document.getElementById("ideasNote");
