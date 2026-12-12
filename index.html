@@ -1168,7 +1168,6 @@
   .rank-score{font-family:"Anton",sans-serif;font-size:1.3rem;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
   .rank-empty{color:var(--dim);text-align:center;padding:16px 8px;border:1px dashed rgba(255,140,40,.45);border-radius:12px;margin-top:14px}
   .rank-note{color:var(--dim);font-size:.88rem;margin-top:12px}
-  .rank-clear{margin-top:12px}
   @media (max-width:640px){
     #shooter{scroll-margin-top:310px}
     .shooter-hud{gap:7px}
@@ -1651,11 +1650,10 @@
           <p>Ab 5 Treffern in Folge gibt jeder weitere Treffer <b>Combo-Bonus</b>. Daneben tippen oder ein Ziel verpassen setzt die Combo zurück. Am Ende: Gamertag eintragen, Platz in der Rangliste sichern.</p>
         </div>
         <div class="sh-card">
-          <h3>Rangliste</h3>
+          <h3>Rangliste · Top 10 für alle</h3>
           <ol class="rank-list" id="shRankList"></ol>
-          <p class="rank-empty" id="shRankEmpty">Noch keine Einträge – sei der Erste auf dem Thron!</p>
-          <p class="rank-note">Die Rangliste wird nur in diesem Browser auf diesem Gerät gespeichert. Andere Besucher sehen deine Einträge nicht – jeder kämpft auf seinem Handy um die Krone.</p>
-          <button class="sh-small-btn rank-clear" id="shClearBtn" type="button">Rangliste löschen</button>
+          <p class="rank-empty" id="shRankEmpty">Rangliste wird geladen …</p>
+          <p class="rank-note">Gemeinsame Rangliste für alle Besucher – jeder sieht dieselbe Top 10. Trag deinen Score ein: Er wird an Timo geschickt und erscheint nach kurzer Zeit für alle hier in der Liste.</p>
         </div>
       </div>
     </div>
@@ -3638,10 +3636,15 @@
 (function(){
   "use strict";
 
-  /* ---- Shooter-Spiel + Rangliste ----
+  /* ---- Shooter-Spiel + gemeinsame Rangliste ----
      30 Sekunden Ziele antippen (Handy-first, Pointer-Events).
-     Rangliste ehrlich browser-lokal (localStorage): Sie gilt nur
-     auf diesem Geraet, andere Besucher sehen sie nicht. */
+     Die Rangliste ist fuer alle Besucher dieselbe: Die Seite laedt
+     scores.json von derselben Website (wie status.json, mit
+     Cache-Buster) und zeigt die Top 10. Format der Datei:
+     {"scores":[{"name":"Gamertag","score":123}]}
+     Ein eingetragener Score geht per FormSubmit-E-Mail an Timo;
+     danach wird scores.json aktualisiert und der Score erscheint
+     nach kurzer Zeit fuer alle in der Liste. */
   var arena = document.getElementById("shArena");
   if (!arena) return;
   var overlay = document.getElementById("shOverlay");
@@ -3662,10 +3665,8 @@
   var msgEl = document.getElementById("shMsg");
   var rankList = document.getElementById("shRankList");
   var rankEmpty = document.getElementById("shRankEmpty");
-  var clearBtn = document.getElementById("shClearBtn");
 
   var GAME_MS = 30000;
-  var RANK_KEY = "bkwng-shooter-rangliste";
   var playing = false, paused = false, soundOn = true, savedThisRound = false;
   var score = 0, hits = 0, misses = 0, combo = 0, bestCombo = 0;
   var remainMs = GAME_MS, pauseStartedAt = 0, tickTimer = null, spawnTimer = null;
@@ -3921,39 +3922,89 @@
     if (document.hidden && playing && !paused) setPaused(true);
   });
 
-  /* ---- Rangliste (browser-lokal) ---- */
-  function loadRanks(){
-    try {
-      var raw = window.localStorage.getItem(RANK_KEY);
-      var list = raw ? JSON.parse(raw) : [];
-      return Array.isArray(list) ? list : [];
-    } catch (e) { return []; }
+  /* ---- Gemeinsame Rangliste (scores.json, fuer alle sichtbar) ---- */
+  var sharedRanks = [];      /* zuletzt geladene gemeinsame Eintraege */
+  var ranksLoaded = false;   /* erster Ladeversuch abgeschlossen? */
+  var pendingEntry = null;   /* gerade abgeschickter Score (Highlight) */
+
+  function normalizeRanks(data){
+    var list = [];
+    if (Array.isArray(data)) list = data;
+    else if (data && Array.isArray(data.scores)) list = data.scores;
+    else if (data && Array.isArray(data.top10)) list = data.top10;
+    else if (data && Array.isArray(data.rangliste)) list = data.rangliste;
+    var clean = [];
+    list.forEach(function(entry){
+      if (!entry || typeof entry !== "object") return;
+      var name = String(entry.name || entry.Gamertag || entry.gamertag || "").trim().slice(0, 30);
+      var points = Number(
+        entry.score != null ? entry.score :
+        entry.Punkte != null ? entry.Punkte :
+        entry.punkte != null ? entry.punkte : entry.points);
+      if (!name || !isFinite(points) || points < 0) return;
+      clean.push({
+        name: name,
+        score: Math.round(points),
+        hits: entry.hits != null && isFinite(Number(entry.hits)) ? Number(entry.hits) : null,
+        date: entry.date || entry.Datum || null
+      });
+    });
+    clean.sort(function(a, b){ return b.score - a.score; });
+    return clean.slice(0, 10);
   }
-  function storeRanks(list){
-    try { window.localStorage.setItem(RANK_KEY, JSON.stringify(list.slice(0, 20))); } catch (e) {}
-  }
-  function renderRanks(freshId){
-    var list = loadRanks().slice().sort(function(a, b){ return b.score - a.score; });
+
+  function renderRanks(){
     rankList.innerHTML = "";
-    rankEmpty.hidden = list.length > 0;
-    clearBtn.hidden = list.length === 0;
-    list.slice(0, 10).forEach(function(entry, idx){
+    if (!ranksLoaded) {
+      rankEmpty.hidden = false;
+      rankEmpty.textContent = "Rangliste wird geladen …";
+      return;
+    }
+    rankEmpty.hidden = sharedRanks.length > 0;
+    if (!sharedRanks.length) {
+      rankEmpty.textContent = "Noch keine Einträge in der gemeinsamen Rangliste – spiel eine Runde und sei der Erste auf dem Thron!";
+    }
+    sharedRanks.forEach(function(entry, idx){
       var li = document.createElement("li");
-      if (entry.id === freshId) li.className = "fresh";
+      if (pendingEntry && entry.name === pendingEntry.name && entry.score === pendingEntry.score) {
+        li.className = "fresh";
+      }
       var no = document.createElement("span");
       no.className = "rank-no"; no.textContent = idx + 1;
       var name = document.createElement("span");
       name.className = "rank-name"; name.textContent = entry.name;
-      var small = document.createElement("small");
-      var when = entry.date ? new Date(entry.date) : null;
-      small.textContent = entry.hits + " Treffer" +
-        (when && !isNaN(when) ? " · " + when.toLocaleDateString("de-DE") : "");
-      name.appendChild(small);
+      var details = [];
+      if (entry.hits != null) details.push(entry.hits + " Treffer");
+      if (entry.date) {
+        var when = new Date(entry.date);
+        if (!isNaN(when)) details.push(when.toLocaleDateString("de-DE"));
+      }
+      if (details.length) {
+        var small = document.createElement("small");
+        small.textContent = details.join(" · ");
+        name.appendChild(small);
+      }
       var sc = document.createElement("span");
       sc.className = "rank-score"; sc.textContent = entry.score;
       li.appendChild(no); li.appendChild(name); li.appendChild(sc);
       rankList.appendChild(li);
     });
+  }
+
+  function loadSharedRanks(){
+    fetch("scores.json?t=" + Date.now(), {cache:"no-store"})
+      .then(function(r){ if (!r.ok) throw new Error("scores"); return r.json(); })
+      .then(function(data){
+        sharedRanks = normalizeRanks(data);
+        ranksLoaded = true;
+        renderRanks();
+      })
+      .catch(function(){
+        /* Datei fehlt noch oder Abruf schiefgegangen: ehrlich leer
+           zeigen statt alte lokale Eintraege als gemeinsame Liste. */
+        if (!ranksLoaded) { sharedRanks = []; ranksLoaded = true; }
+        renderRanks();
+      });
   }
 
   entryForm.addEventListener("submit", function(ev){
@@ -3968,41 +4019,47 @@
       nameInput.focus();
       return;
     }
-    var entry = { id: Date.now(), name: name, score: score, hits: hits, date: new Date().toISOString() };
-    var list = loadRanks();
-    list.push(entry);
-    list.sort(function(a, b){ return b.score - a.score; });
-    storeRanks(list);
+    var points = score;
     savedThisRound = true;
     saveBtn.disabled = true;
-    saveBtn.textContent = "Eingetragen ✓";
-    var place = list.indexOf(entry) + 1;
-    msgEl.textContent = place <= 10
-      ? "Stark, " + name + "! Platz " + place + " in der Rangliste auf diesem Gerät."
-      : "Eingetragen, " + name + "! Für die Top 10 brauchst du noch ein paar Punkte mehr.";
-    renderRanks(entry.id);
-    buzz(40);
+    saveBtn.textContent = "Wird gesendet …";
+    msgEl.textContent = "Dein Score wird an Timo geschickt …";
+    /* FormSubmit-POST ohne Seitenwechsel: fetch mit no-cors, die
+       Antwort ist undurchsichtig - nur ein Netzwerkfehler laesst
+       die Anfrage scheitern, dann darf erneut gesendet werden. */
+    var formData = new FormData();
+    formData.append("Gamertag", name);
+    formData.append("Punkte", String(points));
+    formData.append("_subject", "Neuer Score – BAUEN? KENNEN WIR NICHT GMBH");
+    formData.append("_template", "table");
+    formData.append("_captcha", "false");
+    fetch("https://formsubmit.co/weltintimo7@gmail.com", {
+      method: "POST",
+      mode: "no-cors",
+      body: formData
+    }).then(function(){
+      pendingEntry = { name: name, score: points };
+      saveBtn.textContent = "Eingetragen ✓";
+      msgEl.textContent = "Stark, " + name + "! Dein Score (" + points +
+        " Punkte) wurde an Timo geschickt und erscheint nach kurzer Zeit für alle in der Rangliste.";
+      buzz(40);
+      loadSharedRanks();
+    }).catch(function(){
+      savedThisRound = false;
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Eintragen";
+      msgEl.textContent = "Senden hat nicht geklappt – prüf deine Internetverbindung und tipp nochmal auf Eintragen.";
+    });
   });
 
-  var clearArmed = false, clearTimer = null;
-  clearBtn.addEventListener("click", function(){
-    if (!clearArmed) {
-      clearArmed = true;
-      clearBtn.textContent = "Wirklich löschen? Nochmal tippen!";
-      clearTimer = window.setTimeout(function(){
-        clearArmed = false;
-        clearBtn.textContent = "Rangliste löschen";
-      }, 3500);
-      return;
-    }
-    window.clearTimeout(clearTimer);
-    clearArmed = false;
-    clearBtn.textContent = "Rangliste löschen";
-    try { window.localStorage.removeItem(RANK_KEY); } catch (e) {}
-    renderRanks(null);
+  renderRanks();
+  loadSharedRanks();
+  /* Alle 30 Sekunden frisch laden, damit neue Scores ohne
+     Neuladen der Seite fuer alle auftauchen. */
+  window.setInterval(loadSharedRanks, 30000);
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) loadSharedRanks();
   });
-
-  renderRanks(null);
   updateHud(GAME_MS);
 })();
 </script>
