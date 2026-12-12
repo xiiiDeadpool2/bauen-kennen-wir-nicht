@@ -885,6 +885,59 @@
   .update-note{color:var(--dim);font-size:.93rem;margin-top:18px}
   .update-note b{color:var(--fire2)}
 
+  /* ---- Zufalls-Landeplatz: kleine Karte, rotes Kreuz ---- */
+  .drop-box{
+    max-width:760px;margin:0 auto;text-align:center;
+    background:
+      radial-gradient(540px 250px at 50% 0%,rgba(34,211,238,.15),transparent 65%),
+      linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid rgba(34,211,238,.45);border-radius:24px;padding:32px 26px 30px;
+    box-shadow:0 0 44px rgba(34,211,238,.12);
+  }
+  .drop-map-wrap{width:min(320px,86vw);margin:4px auto 0}
+  .drop-map{
+    width:100%;height:auto;display:block;border-radius:20px;
+    border:2px solid rgba(103,232,249,.55);
+    box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 34px rgba(34,211,238,.28);
+    background:#0b2a3a;
+  }
+  .drop-map .place-dot{fill:#fff4e8;stroke:rgba(10,5,3,.65);stroke-width:1.4}
+  .drop-cross{opacity:0;pointer-events:none}
+  .drop-cross.show{opacity:1}
+  .drop-cross-inner{transform-box:fill-box;transform-origin:center}
+  .drop-cross.pop .drop-cross-inner{animation:dropPop .55s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes dropPop{
+    0%{transform:scale(2.6) rotate(-14deg);opacity:0}
+    55%{transform:scale(.82) rotate(4deg);opacity:1}
+    100%{transform:scale(1) rotate(0deg);opacity:1}
+  }
+  .drop-ring{fill:none;stroke:#ff2d2d;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+  .drop-cross.pop .drop-ring{animation:dropRing .8s ease-out .08s}
+  @keyframes dropRing{
+    0%{transform:scale(.35);opacity:.95}
+    100%{transform:scale(2.1);opacity:0}
+  }
+  .drop-x{stroke:#ff2d2d;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+  .drop-x-halo{stroke:#fff;stroke-width:11;stroke-linecap:round;opacity:.9}
+  .drop-label{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;
+    letter-spacing:.05em;text-transform:uppercase;fill:#fff;
+    paint-order:stroke;stroke:rgba(10,5,3,.85);stroke-width:4px;stroke-linejoin:round;
+    text-anchor:middle;
+  }
+  .drop-result{
+    min-height:2.1em;margin-top:20px;display:grid;place-items:center;
+    font-family:"Anton",sans-serif;text-transform:uppercase;line-height:1.12;
+    font-size:clamp(1.7rem,5.6vw,2.6rem);color:var(--gold);
+    text-shadow:0 3px 0 rgba(0,0,0,.55),0 0 30px rgba(255,170,0,.35);
+  }
+  .drop-result-sub{color:var(--muted);max-width:500px;margin:2px auto 0;min-height:1.55em}
+  .drop-btn[disabled]{opacity:.55;cursor:wait;transform:none}
+  .drop-count{color:var(--dim);font-size:.95rem;margin-top:14px}
+  .drop-count b{color:var(--fire2);font-variant-numeric:tabular-nums}
+  @media (prefers-reduced-motion:reduce){
+    .drop-cross.pop .drop-cross-inner,.drop-cross.pop .drop-ring{animation:none}
+  }
 
   /* ---- Weihnachts-Modus + Besucher-Zähler ---- */
   #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;display:none}
@@ -1030,6 +1083,7 @@
       <a href="#test">Bau-Test</a>
       <a href="#siege">Siege</a>
       <a href="#gluecksrad">Glücksrad</a>
+      <a href="#landeplatz">Landeplatz</a>
       <a href="#update">Update</a>
       <a href="#clips">Video-Clips</a>
       <a href="#teamabend">Team-Abend</a>
@@ -1351,6 +1405,72 @@
       <p class="wheel-result-sub" id="wheelResultSub">Acht Aufgaben warten. Eine davon wird deine nächste Runde bestimmen.</p>
       <button class="build-btn wheel-spin-btn" id="wheelSpinBtn" type="button">Rad drehen!</button>
       <p class="wheel-count">Drehungen in dieser Sitzung: <b id="wheelCount">0</b></p>
+    </div>
+  </section>
+
+  <section id="landeplatz">
+    <div class="sec-head">
+      <h2>Zufalls-<span class="fire-text">Landeplatz</span></h2>
+      <div class="rule"></div>
+      <p>Keine Lust auf Diskussion im Battle Bus? Knopf drücken, Kreuz abwarten, genau da droppen. Die 14 Orte von Barrier Bay – das Kreuz entscheidet, die GmbH liefert.</p>
+    </div>
+
+    <div class="drop-box">
+      <div class="drop-map-wrap">
+        <svg class="drop-map" id="dropMap" viewBox="0 0 320 320" role="img" aria-label="Kleine stilisierte Karte von Barrier Bay mit 14 möglichen Landeplätzen. Das rote Kreuz zeigt den ausgelosten Ort.">
+          <defs>
+            <linearGradient id="dropWater" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#155e75"/>
+              <stop offset=".55" stop-color="#0e3a52"/>
+              <stop offset="1" stop-color="#08263c"/>
+            </linearGradient>
+            <linearGradient id="dropLand" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#65a30d"/>
+              <stop offset=".55" stop-color="#3f7a1e"/>
+              <stop offset="1" stop-color="#2c5a24"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="320" height="320" fill="url(#dropWater)"/>
+          <path d="M52 58 Q92 22 150 30 Q196 18 238 44 Q286 62 288 112 Q306 152 282 196 Q292 244 248 276 Q206 304 152 292 Q104 306 66 278 Q28 254 38 208 Q18 164 38 124 Q26 86 52 58 Z" fill="url(#dropLand)" stroke="#d9f99d" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M70 92 Q118 62 168 84 Q214 70 248 104 Q226 138 178 132 Q128 146 92 126 Q62 116 70 92 Z" fill="#84cc16" opacity=".38"/>
+          <path d="M58 196 Q104 168 150 190 Q198 172 238 202 Q224 248 172 254 Q116 268 78 240 Q50 224 58 196 Z" fill="#166534" opacity=".45"/>
+          <path d="M150 34 Q138 84 166 122 Q190 156 172 196 Q158 232 178 290" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+          <path d="M48 150 Q112 138 168 158 Q232 176 284 150 M96 54 Q118 128 104 196 Q94 244 116 288 M228 50 Q214 122 238 190 Q254 236 240 282" fill="none" stroke="#fef3c7" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round" opacity=".55"/>
+          <path d="M132 66 L152 38 L172 66 Z M152 66 L168 44 L186 66 Z" fill="#78716c" stroke="#e7e5e4" stroke-width="2" stroke-linejoin="round"/>
+          <g fill="#14532d" opacity=".8">
+            <circle cx="82" cy="104" r="7"/><circle cx="104" cy="164" r="8"/><circle cx="214" cy="126" r="7"/>
+            <circle cx="128" cy="238" r="8"/><circle cx="232" cy="224" r="7"/><circle cx="86" cy="262" r="6"/>
+          </g>
+          <g aria-hidden="true">
+            <circle class="place-dot" cx="160" cy="52" r="4.5"/>
+            <circle class="place-dot" cx="92" cy="78" r="4.5"/>
+            <circle class="place-dot" cx="238" cy="70" r="4.5"/>
+            <circle class="place-dot" cx="205" cy="105" r="4.5"/>
+            <circle class="place-dot" cx="128" cy="122" r="4.5"/>
+            <circle class="place-dot" cx="62" cy="148" r="4.5"/>
+            <circle class="place-dot" cx="262" cy="138" r="4.5"/>
+            <circle class="place-dot" cx="178" cy="158" r="4.5"/>
+            <circle class="place-dot" cx="96" cy="182" r="4.5"/>
+            <circle class="place-dot" cx="222" cy="192" r="4.5"/>
+            <circle class="place-dot" cx="148" cy="214" r="4.5"/>
+            <circle class="place-dot" cx="70" cy="238" r="4.5"/>
+            <circle class="place-dot" cx="196" cy="248" r="4.5"/>
+            <circle class="place-dot" cx="252" cy="262" r="4.5"/>
+          </g>
+          <g class="drop-cross" id="dropCross" aria-hidden="true">
+            <g class="drop-cross-inner">
+              <circle class="drop-ring" cx="0" cy="0" r="17"/>
+              <path class="drop-x-halo" d="M-13 -13 L13 13 M13 -13 L-13 13"/>
+              <path class="drop-x" d="M-13 -13 L13 13 M13 -13 L-13 13"/>
+            </g>
+          </g>
+          <text class="drop-label" id="dropLabel" x="160" y="24" aria-hidden="true"></text>
+        </svg>
+      </div>
+      <p class="drop-result" id="dropResult" role="status" aria-live="polite">Bereit zum Droppen?</p>
+      <p class="drop-result-sub" id="dropResultSub">Ein Klick – und das rote Kreuz zeigt euch, wo die Runde startet.</p>
+      <button class="build-btn drop-btn" id="dropBtn" type="button">Wo landen wir?</button>
+      <p class="drop-count">Ausgeloste Landungen in dieser Sitzung: <b id="dropCount">0</b></p>
     </div>
   </section>
 
@@ -1758,6 +1878,7 @@
     <a href="#test">Bau-Test</a>
     <a href="#siege">Siege</a>
     <a href="#gluecksrad">Glücksrad</a>
+    <a href="#landeplatz">Landeplatz</a>
     <a href="#update">Update</a>
     <a href="#clips">Video-Clips</a>
     <a href="#teamabend">Team-Abend</a>
@@ -3203,6 +3324,89 @@
     else if (rafId === null){ rafId = window.requestAnimationFrame(snowLoop); }
   });
   apply();
+})();
+
+/* ---- Zufalls-Landeplatz: kleines Karten-Kreuz ploppt auf ---- */
+(function(){
+  "use strict";
+  var btn = document.getElementById("dropBtn");
+  var cross = document.getElementById("dropCross");
+  var label = document.getElementById("dropLabel");
+  var result = document.getElementById("dropResult");
+  var sub = document.getElementById("dropResultSub");
+  var countEl = document.getElementById("dropCount");
+  if (!btn || !cross || !label || !result || !sub) return;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var places = [
+    {name:"Signal Summit", x:160, y:52, line:"Hoch droppen, Überblick sichern, Aim an. Der Gipfel gehört der GmbH!"},
+    {name:"Ripe Retreat", x:92, y:78, line:"Entspannt landen, schnell looten – und dann wird es unentspannt für alle anderen."},
+    {name:"Biters Bay", x:238, y:70, line:"An der Bucht wird gebissen. Natürlich nur von euch. Null Gnade!"},
+    {name:"Weeping Waters", x:205, y:105, line:"Die anderen weinen gleich. Ihr landet, lootet und räumt auf."},
+    {name:"Slurp Station", x:128, y:122, line:"Erst Slurp, dann Sieg. Volle Schilde, leere Gegner-Lobby."},
+    {name:"Peely's Point", x:62, y:148, line:"Banana-Power am Rand der Karte. Rutschig wird es nur für die Gegner."},
+    {name:"Ruins Reef", x:262, y:138, line:"Alte Ruinen, neuer Loot, frische Krone. Dropp rein!"},
+    {name:"Rifted Relics", x:178, y:158, line:"Mitten ins Chaos. Genau da fühlt sich die GmbH zu Hause."},
+    {name:"Wallside Watch", x:96, y:182, line:"Wache halten? Kennen wir nicht. Ihr haltet nur den Abzug."},
+    {name:"Flaming Fields", x:222, y:192, line:"Feuer frei auf den Feldern. Passt perfekt zur GmbH."},
+    {name:"Hungry Heights", x:148, y:214, line:"Hungrig auf Kills? Perfekt – hier gibt es Nachschlag."},
+    {name:"Pitcher's Pit", x:70, y:238, line:"Rein in die Grube, raus mit dem Loot. Aim wie ein Laser!"},
+    {name:"Burdies", x:196, y:248, line:"Kleiner Ort, große Ansage: Die GmbH ist gelandet."},
+    {name:"Bluebell Bluffs", x:252, y:262, line:"Blumen gucken könnt ihr später. Erst looten, dann siegen."}
+  ];
+  var lastIndex = -1;
+  var drops = 0;
+  var rolling = false;
+
+  function showPlace(place, pop){
+    cross.setAttribute("transform", "translate(" + place.x + " " + place.y + ")");
+    cross.classList.add("show");
+    label.textContent = place.name;
+    label.setAttribute("x", Math.max(62, Math.min(258, place.x)));
+    label.setAttribute("y", place.y < 58 ? place.y + 34 : place.y - 22);
+    if (pop && !reduceMotion){
+      cross.classList.remove("pop");
+      void cross.getBoundingClientRect();
+      cross.classList.add("pop");
+    }
+  }
+  function pickIndex(){
+    var i;
+    do { i = Math.floor(Math.random() * places.length); } while (places.length > 1 && i === lastIndex);
+    return i;
+  }
+  function finish(index){
+    lastIndex = index;
+    drops += 1;
+    if (countEl) countEl.textContent = String(drops);
+    showPlace(places[index], true);
+    result.textContent = places[index].name + "!";
+    sub.textContent = places[index].line;
+    btn.disabled = false;
+    btn.textContent = "Nochmal droppen?";
+    rolling = false;
+  }
+  btn.addEventListener("click", function(){
+    if (rolling) return;
+    var finalIndex = pickIndex();
+    if (reduceMotion){ finish(finalIndex); return; }
+    rolling = true;
+    btn.disabled = true;
+    btn.textContent = "Suche Landeplatz …";
+    result.textContent = "Kreuz sucht …";
+    sub.textContent = "Der Battle Bus kreist über Barrier Bay …";
+    var steps = 0;
+    var timer = window.setInterval(function(){
+      steps += 1;
+      if (steps >= 11){
+        window.clearInterval(timer);
+        finish(finalIndex);
+        return;
+      }
+      var preview = places[Math.floor(Math.random() * places.length)];
+      showPlace(preview, false);
+      result.textContent = preview.name + " …";
+    }, 95);
+  });
 })();
 </script>
 </body>
