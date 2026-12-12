@@ -1024,6 +1024,165 @@
     .xmas-toggle{transition:none}
   }
 
+  /* ---- Shooter-Spiel + Rangliste ---- */
+  .shooter-box{
+    max-width:860px;margin:0 auto;
+    background:
+      radial-gradient(560px 260px at 50% 0%,rgba(239,68,68,.18),transparent 65%),
+      linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid rgba(239,68,68,.5);border-radius:24px;padding:28px 22px 26px;
+    box-shadow:0 0 44px rgba(239,68,68,.14);
+  }
+  .shooter-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  .sh-cell{
+    text-align:center;border-radius:14px;padding:10px 4px 8px;
+    background:rgba(10,5,3,.62);border:1px solid var(--line);
+  }
+  .sh-cell .sh-num{font-family:"Anton",sans-serif;font-size:clamp(1.45rem,5vw,2rem);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+  .sh-cell.time .sh-num{color:#67e8f9}
+  .sh-cell.combo .sh-num{color:#fca5a5}
+  .sh-cell .sh-lbl{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:var(--dim);margin-top:4px;white-space:nowrap}
+  .sh-timebar{height:10px;border-radius:99px;background:rgba(255,122,26,.16);border:1px solid rgba(255,140,40,.3);overflow:hidden;margin-bottom:14px}
+  .sh-timefill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#ef4444,#ff7a1a,#ffc21c);transition:width .12s linear}
+  .shooter-arena{
+    position:relative;height:min(60vh,500px);min-height:380px;border-radius:20px;overflow:hidden;
+    border:2px solid rgba(255,140,40,.55);cursor:crosshair;touch-action:none;
+    -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+    background:
+      radial-gradient(420px 200px at 78% 12%,rgba(255,194,28,.20),transparent 60%),
+      radial-gradient(520px 300px at 15% 90%,rgba(124,58,237,.30),transparent 62%),
+      linear-gradient(180deg,#2b1206 0%,#1c0b10 46%,#12071f 100%);
+    box-shadow:inset 0 0 70px rgba(0,0,0,.65),0 18px 40px rgba(0,0,0,.5);
+  }
+  .shooter-arena::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(103,232,249,.10) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(103,232,249,.10) 1px,transparent 1px);
+    background-size:44px 44px;
+  }
+  .shooter-arena::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));
+    clip-path:polygon(0 100%,0 62%,14% 34%,27% 58%,42% 22%,56% 52%,70% 28%,84% 56%,100% 36%,100% 100%);
+    background-color:rgba(10,4,2,.72);
+  }
+  .sh-target{
+    position:absolute;z-index:3;border-radius:50%;cursor:crosshair;padding:0;
+    border:3px solid rgba(255,255,255,.9);
+    background:repeating-radial-gradient(circle,#fff 0 16%,#ef4444 16% 36%,#fff 36% 56%,#ef4444 56% 76%,#991b1b 76% 100%);
+    box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 26px rgba(239,68,68,.55);
+    animation:shPop .18s cubic-bezier(.2,1.6,.4,1);
+    touch-action:none;-webkit-tap-highlight-color:transparent;
+  }
+  .sh-target::after{
+    content:"";position:absolute;left:50%;top:50%;width:14%;height:14%;border-radius:50%;
+    transform:translate(-50%,-50%);background:#7f1d1d;box-shadow:0 0 0 2px rgba(255,255,255,.85);
+  }
+  .sh-target.gold{
+    background:repeating-radial-gradient(circle,#fffbeb 0 16%,#ffc21c 16% 36%,#fffbeb 36% 56%,#f59e0b 56% 76%,#b45309 76% 100%);
+    box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 34px rgba(255,194,28,.85);
+  }
+  .sh-target.gold::after{background:#92400e}
+  .sh-target.storm{
+    background:repeating-radial-gradient(circle,#ede9fe 0 16%,#8b5cf6 16% 36%,#ede9fe 36% 56%,#7c3aed 56% 76%,#4c1d95 76% 100%);
+    box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 34px rgba(139,92,246,.8);
+  }
+  .sh-target.storm::after{background:#2e1065}
+  .sh-target.expiring{opacity:.35;transform:scale(.82);transition:opacity .18s ease,transform .18s ease}
+  @keyframes shPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+  .sh-pop{
+    position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%);
+    font-family:"Anton",sans-serif;font-size:1.5rem;color:var(--gold);
+    text-shadow:0 2px 0 rgba(0,0,0,.7),0 0 18px rgba(255,170,0,.8);
+    animation:shFloat .75s ease-out forwards;white-space:nowrap;
+  }
+  .sh-pop.bad{color:#c4b5fd;text-shadow:0 2px 0 rgba(0,0,0,.7),0 0 18px rgba(139,92,246,.9)}
+  @keyframes shFloat{from{opacity:1;margin-top:0}to{opacity:0;margin-top:-56px}}
+  .sh-ripple{
+    position:absolute;z-index:4;width:44px;height:44px;border-radius:50%;pointer-events:none;
+    transform:translate(-50%,-50%);border:3px solid rgba(103,232,249,.9);
+    animation:shRipple .4s ease-out forwards;
+  }
+  @keyframes shRipple{from{transform:translate(-50%,-50%) scale(.25);opacity:1}to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+  .sh-overlay{
+    position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:20px;
+    background:rgba(8,3,2,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    overflow-y:auto;
+  }
+  .sh-overlay[hidden]{display:none}
+  .sh-panel{text-align:center;max-width:430px;width:100%;margin:auto}
+  .sh-panel h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.05}
+  .sh-panel h3 span{color:var(--fire2)}
+  .sh-panel p{color:var(--muted);margin-top:10px}
+  .sh-panel p b{color:var(--gold)}
+  .sh-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:16px;color:var(--muted);font-size:.95rem}
+  .sh-legend i{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-5px;margin-right:6px;border:2px solid rgba(255,255,255,.85)}
+  .sh-legend .lg-normal{background:repeating-radial-gradient(circle,#fff 0 22%,#ef4444 22% 55%,#991b1b 55% 100%)}
+  .sh-legend .lg-gold{background:repeating-radial-gradient(circle,#fffbeb 0 22%,#ffc21c 22% 55%,#b45309 55% 100%)}
+  .sh-legend .lg-storm{background:repeating-radial-gradient(circle,#ede9fe 0 22%,#8b5cf6 22% 55%,#4c1d95 55% 100%)}
+  .sh-final{font-family:"Anton",sans-serif;font-size:clamp(3rem,12vw,4.6rem);line-height:1;color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 36px rgba(255,170,0,.5);margin-top:8px}
+  .sh-entry{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .sh-entry input{
+    flex:1 1 190px;max-width:260px;min-height:52px;padding:12px 14px;border-radius:12px;
+    background:rgba(10,5,3,.8);border:1px solid var(--line);color:var(--text);
+    font-family:"Barlow",sans-serif;font-size:16px;text-align:center;
+  }
+  .sh-entry input:focus{outline:none;border-color:rgba(255,140,40,.8);box-shadow:0 0 0 3px rgba(255,106,0,.3)}
+  .sh-entry input.shake{animation:shake .45s ease;border-color:rgba(248,113,113,.9)}
+  .sh-msg{min-height:1.5em;margin-top:10px;font-weight:600;color:var(--gold);font-size:.96rem}
+  .sh-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .sh-small-btn{
+    min-height:46px;padding:10px 20px;border-radius:12px;cursor:pointer;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.02rem;
+    letter-spacing:.1em;text-transform:uppercase;
+    color:var(--fire2);background:rgba(255,106,0,.10);border:1px solid rgba(255,140,40,.5);
+  }
+  .sh-small-btn:hover{background:rgba(255,106,0,.2);color:#ffd9a8}
+  .sh-small-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .sh-small-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .shooter-bottom{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;margin-top:18px;align-items:start}
+  .sh-card{
+    border:1px solid var(--line);border-radius:18px;padding:20px;
+    background:rgba(10,5,3,.45);
+  }
+  .sh-card h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.4rem;letter-spacing:.06em;text-transform:uppercase}
+  .sh-card p{color:var(--muted);font-size:.96rem;margin-top:8px}
+  .sh-card p b{color:var(--gold)}
+  .rank-list{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .rank-list li{
+    display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;
+    padding:9px 12px;background:rgba(26,13,7,.65);
+  }
+  .rank-list li.fresh{border-color:rgba(255,194,28,.9);box-shadow:0 0 18px rgba(255,170,0,.35)}
+  .rank-no{
+    flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    font-family:"Anton",sans-serif;font-size:1rem;color:#fff3e2;
+    background:rgba(255,106,0,.18);border:1px solid rgba(255,140,40,.5);
+  }
+  .rank-list li:nth-child(1) .rank-no{background:linear-gradient(180deg,#ffe9b0,#ffc21c);color:#1a0d07;border-color:#ffe9b0}
+  .rank-list li:nth-child(2) .rank-no{background:linear-gradient(180deg,#f3f4f6,#9ca3af);color:#1a0d07;border-color:#e5e7eb}
+  .rank-list li:nth-child(3) .rank-no{background:linear-gradient(180deg,#fbbf24,#b45309);color:#1a0d07;border-color:#f59e0b}
+  .rank-name{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+  .rank-name small{display:block;color:var(--dim);font-weight:500;font-size:.85rem}
+  .rank-score{font-family:"Anton",sans-serif;font-size:1.3rem;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rank-empty{color:var(--dim);text-align:center;padding:16px 8px;border:1px dashed rgba(255,140,40,.45);border-radius:12px;margin-top:14px}
+  .rank-note{color:var(--dim);font-size:.88rem;margin-top:12px}
+  .rank-clear{margin-top:12px}
+  @media (max-width:640px){
+    #shooter{scroll-margin-top:310px}
+    .shooter-hud{gap:7px}
+    .sh-cell .sh-lbl{font-size:.68rem;letter-spacing:.03em}
+    .shooter-box{padding:20px 14px 20px}
+    .shooter-bottom{grid-template-columns:1fr}
+    .shooter-arena{min-height:400px}
+    .sh-controls .build-btn,.sh-entry .btn{width:100%;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sh-target,.sh-pop,.sh-ripple{animation:none}
+    .sh-timefill{transition:none}
+  }
+
   @media (max-width:820px){
     .cards{grid-template-columns:1fr}
     .ideas{grid-template-columns:1fr}
@@ -1088,6 +1247,7 @@
       <a href="#test">Bau-Test</a>
       <a href="#siege">Siege</a>
       <a href="#gluecksrad">Glücksrad</a>
+      <a href="#shooter">Shooter</a>
       <a href="#landeplatz">Landeplatz</a>
       <a href="#update">Update</a>
       <a href="#clips">Video-Clips</a>
@@ -1430,6 +1590,74 @@
       <p class="wheel-result-sub" id="wheelResultSub">Acht Aufgaben warten. Eine davon wird deine nächste Runde bestimmen.</p>
       <button class="build-btn wheel-spin-btn" id="wheelSpinBtn" type="button">Rad drehen!</button>
       <p class="wheel-count">Drehungen in dieser Sitzung: <b id="wheelCount">0</b></p>
+    </div>
+  </section>
+
+  <section id="shooter">
+    <div class="sec-head">
+      <h2>Der <span class="fire-text">Shooter</span></h2>
+      <div class="rule"></div>
+      <p>30 Sekunden, null Bauen, nur Aim: Tippe die Ziele ab, bevor sie verschwinden. Gold gibt Extra-Punkte – aber Vorsicht vor den lila Storm-Zielen!</p>
+    </div>
+
+    <div class="shooter-box">
+      <div class="shooter-hud" aria-live="off">
+        <div class="sh-cell"><div class="sh-num" id="shScore">0</div><div class="sh-lbl">Punkte</div></div>
+        <div class="sh-cell time"><div class="sh-num" id="shTime">30</div><div class="sh-lbl">Sekunden</div></div>
+        <div class="sh-cell"><div class="sh-num" id="shHits">0</div><div class="sh-lbl">Treffer</div></div>
+        <div class="sh-cell combo"><div class="sh-num" id="shCombo">×0</div><div class="sh-lbl">Combo</div></div>
+      </div>
+      <div class="sh-timebar" aria-hidden="true"><div class="sh-timefill" id="shTimeFill"></div></div>
+
+      <div class="shooter-arena" id="shArena" role="application" aria-label="Shooter-Spielfeld: Ziele antippen, um Punkte zu sammeln">
+        <div class="sh-overlay" id="shOverlay">
+          <div class="sh-panel" id="shStartPanel">
+            <h3>Bereit, <span>Legende?</span></h3>
+            <p>Tippe in <b>30 Sekunden</b> so viele Ziele ab wie du kannst. Je länger du triffst, desto schneller wird es – und deine Combo gibt Bonus-Punkte.</p>
+            <div class="sh-legend">
+              <span><i class="lg-normal"></i>Ziel: +10</span>
+              <span><i class="lg-gold"></i>Gold: +30</span>
+              <span><i class="lg-storm"></i>Storm: −15</span>
+            </div>
+            <div class="sh-controls">
+              <button class="build-btn" id="shStartBtn" type="button">Spiel starten!</button>
+            </div>
+          </div>
+          <div class="sh-panel" id="shEndPanel" hidden>
+            <h3>Zeit <span>um!</span></h3>
+            <div class="sh-final" id="shFinalScore">0</div>
+            <p id="shFinalText">Punkte. Trag dich in die Rangliste ein!</p>
+            <form class="sh-entry" id="shEntryForm">
+              <input id="shName" type="text" maxlength="20" autocomplete="off" placeholder="Dein Gamertag" aria-label="Dein Gamertag für die Rangliste">
+              <button class="btn btn-fire" id="shSaveBtn" type="submit">Eintragen</button>
+            </form>
+            <p class="sh-msg" id="shMsg" role="status" aria-live="polite"></p>
+            <div class="sh-controls">
+              <button class="build-btn" id="shAgainBtn" type="button">Nochmal spielen!</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sh-controls">
+        <button class="sh-small-btn" id="shPauseBtn" type="button" disabled>Pause</button>
+        <button class="sh-small-btn" id="shSoundBtn" type="button" aria-pressed="true">Sound: An</button>
+      </div>
+
+      <div class="shooter-bottom">
+        <div class="sh-card">
+          <h3>So läuft's</h3>
+          <p><b>Rote Ziele</b> geben 10 Punkte, <b>Gold-Ziele</b> 30 – sie sind kleiner und schneller weg. <b>Lila Storm-Ziele</b> kosten 15 Punkte und killen deine Combo, also Finger weg!</p>
+          <p>Ab 5 Treffern in Folge gibt jeder weitere Treffer <b>Combo-Bonus</b>. Daneben tippen oder ein Ziel verpassen setzt die Combo zurück. Am Ende: Gamertag eintragen, Platz in der Rangliste sichern.</p>
+        </div>
+        <div class="sh-card">
+          <h3>Rangliste</h3>
+          <ol class="rank-list" id="shRankList"></ol>
+          <p class="rank-empty" id="shRankEmpty">Noch keine Einträge – sei der Erste auf dem Thron!</p>
+          <p class="rank-note">Die Rangliste wird nur in diesem Browser auf diesem Gerät gespeichert. Andere Besucher sehen deine Einträge nicht – jeder kämpft auf seinem Handy um die Krone.</p>
+          <button class="sh-small-btn rank-clear" id="shClearBtn" type="button">Rangliste löschen</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1948,6 +2176,7 @@
     <a href="#test">Bau-Test</a>
     <a href="#siege">Siege</a>
     <a href="#gluecksrad">Glücksrad</a>
+    <a href="#shooter">Shooter</a>
     <a href="#landeplatz">Landeplatz</a>
     <a href="#update">Update</a>
     <a href="#clips">Video-Clips</a>
@@ -3402,6 +3631,379 @@
       result.textContent = preview.name + " …";
     }, 95);
   });
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- Shooter-Spiel + Rangliste ----
+     30 Sekunden Ziele antippen (Handy-first, Pointer-Events).
+     Rangliste ehrlich browser-lokal (localStorage): Sie gilt nur
+     auf diesem Geraet, andere Besucher sehen sie nicht. */
+  var arena = document.getElementById("shArena");
+  if (!arena) return;
+  var overlay = document.getElementById("shOverlay");
+  var startPanel = document.getElementById("shStartPanel");
+  var endPanel = document.getElementById("shEndPanel");
+  var scoreEl = document.getElementById("shScore");
+  var timeEl = document.getElementById("shTime");
+  var hitsEl = document.getElementById("shHits");
+  var comboEl = document.getElementById("shCombo");
+  var timeFill = document.getElementById("shTimeFill");
+  var pauseBtn = document.getElementById("shPauseBtn");
+  var soundBtn = document.getElementById("shSoundBtn");
+  var finalScore = document.getElementById("shFinalScore");
+  var finalText = document.getElementById("shFinalText");
+  var entryForm = document.getElementById("shEntryForm");
+  var nameInput = document.getElementById("shName");
+  var saveBtn = document.getElementById("shSaveBtn");
+  var msgEl = document.getElementById("shMsg");
+  var rankList = document.getElementById("shRankList");
+  var rankEmpty = document.getElementById("shRankEmpty");
+  var clearBtn = document.getElementById("shClearBtn");
+
+  var GAME_MS = 30000;
+  var RANK_KEY = "bkwng-shooter-rangliste";
+  var playing = false, paused = false, soundOn = true, savedThisRound = false;
+  var score = 0, hits = 0, misses = 0, combo = 0, bestCombo = 0;
+  var remainMs = GAME_MS, pauseStartedAt = 0, tickTimer = null, spawnTimer = null;
+  var targets = []; /* {el, type, expiresAt, timer} */
+  var audioCtx = null;
+
+  function buzz(ms){ if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
+
+  function beep(freqA, freqB, dur, type, vol, delay){
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay || 0);
+      var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = type || "square";
+      osc.frequency.setValueAtTime(freqA, t);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(freqB, 1), t + dur);
+      gain.gain.setValueAtTime(vol || 0.06, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + dur + 0.02);
+    } catch (e) {}
+  }
+  function sndShot(){ beep(900, 180, 0.09, "square", 0.045); }
+  function sndHit(){ beep(660, 990, 0.1, "triangle", 0.09); }
+  function sndGold(){ beep(880, 880, 0.09, "triangle", 0.09); beep(1174, 1174, 0.09, "triangle", 0.09, 0.08); beep(1568, 1568, 0.14, "triangle", 0.09, 0.16); }
+  function sndStorm(){ beep(220, 70, 0.28, "sawtooth", 0.08); }
+  function sndEnd(){ beep(523, 523, 0.14, "triangle", 0.1); beep(659, 659, 0.14, "triangle", 0.1, 0.14); beep(784, 784, 0.14, "triangle", 0.1, 0.28); beep(1046, 1046, 0.3, "triangle", 0.11, 0.42); }
+
+  function updateHud(remainMs){
+    scoreEl.textContent = score;
+    hitsEl.textContent = hits;
+    comboEl.textContent = "×" + combo;
+    var secs = Math.max(0, Math.ceil(remainMs / 1000));
+    timeEl.textContent = secs;
+    timeFill.style.width = Math.max(0, Math.min(100, remainMs / GAME_MS * 100)) + "%";
+  }
+
+  function progress(){ /* 0 am Anfang, 1 am Ende */
+    return Math.max(0, Math.min(1, 1 - remainMs / GAME_MS));
+  }
+
+  function removeTarget(t){
+    window.clearTimeout(t.timer);
+    if (t.el.parentNode) t.el.parentNode.removeChild(t.el);
+    var i = targets.indexOf(t);
+    if (i >= 0) targets.splice(i, 1);
+  }
+  function clearTargets(){
+    while (targets.length) removeTarget(targets[0]);
+    var pops = arena.querySelectorAll(".sh-pop,.sh-ripple");
+    for (var i = 0; i < pops.length; i++) pops[i].parentNode.removeChild(pops[i]);
+  }
+
+  function popText(x, y, text, bad){
+    var p = document.createElement("div");
+    p.className = "sh-pop" + (bad ? " bad" : "");
+    p.textContent = text;
+    p.style.left = x + "px"; p.style.top = y + "px";
+    arena.appendChild(p);
+    window.setTimeout(function(){ if (p.parentNode) p.parentNode.removeChild(p); }, 800);
+  }
+  function ripple(x, y){
+    var r = document.createElement("div");
+    r.className = "sh-ripple";
+    r.style.left = x + "px"; r.style.top = y + "px";
+    arena.appendChild(r);
+    window.setTimeout(function(){ if (r.parentNode) r.parentNode.removeChild(r); }, 450);
+  }
+
+  function armExpiry(t){
+    window.clearTimeout(t.timer);
+    var life = t.expiresAt - Date.now();
+    if (life > 200) {
+      window.setTimeout(function(){ t.el.classList.add("expiring"); }, life - 180);
+    }
+    t.timer = window.setTimeout(function(){
+      if (!playing || paused) return;
+      removeTarget(t);
+      if (t.type !== "storm" && combo > 0) { combo = 0; updateHud(remainMs); }
+    }, Math.max(life, 0));
+  }
+
+  function spawnTarget(){
+    if (!playing || paused) return;
+    var p = progress();
+    var maxOnScreen = p > 0.55 ? 4 : 3;
+    if (targets.length < maxOnScreen) {
+      var roll = Math.random();
+      var type = roll < 0.12 ? "gold" : (roll < 0.24 ? "storm" : "normal");
+      var size = type === "gold" ? 48 + Math.random() * 10
+               : type === "storm" ? 56 + Math.random() * 12
+               : (76 - p * 22) + Math.random() * 10;
+      var life = type === "gold" ? 950
+               : type === "storm" ? 1150
+               : 1500 - p * 550;
+      var w = arena.clientWidth, h = arena.clientHeight;
+      var x = 8, y = 8, tries = 0, ok = false;
+      while (!ok && tries < 12) {
+        tries++;
+        x = 8 + Math.random() * Math.max(10, w - size - 16);
+        y = 8 + Math.random() * Math.max(10, h - size - 70);
+        ok = true;
+        for (var i = 0; i < targets.length; i++) {
+          var o = targets[i];
+          var dx = (o.x + o.size / 2) - (x + size / 2);
+          var dy = (o.y + o.size / 2) - (y + size / 2);
+          if (Math.sqrt(dx * dx + dy * dy) < (o.size + size) / 2 + 14) { ok = false; break; }
+        }
+      }
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "sh-target" + (type === "normal" ? "" : " " + type);
+      el.setAttribute("aria-label", type === "gold" ? "Gold-Ziel, plus 30 Punkte"
+                        : type === "storm" ? "Storm-Ziel, minus 15 Punkte, nicht antippen"
+                        : "Ziel, plus 10 Punkte");
+      el.style.width = size + "px"; el.style.height = size + "px";
+      el.style.left = x + "px"; el.style.top = y + "px";
+      var t = { el: el, type: type, x: x, y: y, size: size, expiresAt: Date.now() + life, timer: null };
+      el.addEventListener("pointerdown", function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        hitTarget(t);
+      });
+      arena.appendChild(el);
+      targets.push(t);
+      armExpiry(t);
+    }
+    var nextIn = 620 - progress() * 330 + Math.random() * 180;
+    spawnTimer = window.setTimeout(spawnTarget, Math.max(nextIn, 240));
+  }
+
+  function hitTarget(t){
+    if (!playing || paused) return;
+    var cx = t.x + t.size / 2, cy = t.y + t.size / 2;
+    removeTarget(t);
+    sndShot();
+    if (t.type === "storm") {
+      score = Math.max(0, score - 15);
+      combo = 0;
+      popText(cx, cy, "−15 STORM!", true);
+      sndStorm(); buzz(90);
+    } else {
+      hits++;
+      combo++;
+      if (combo > bestCombo) bestCombo = combo;
+      var base = t.type === "gold" ? 30 : 10;
+      var bonus = combo >= 5 ? Math.min((combo - 4) * 2, 20) : 0;
+      score += base + bonus;
+      popText(cx, cy, "+" + (base + bonus) + (bonus ? " COMBO!" : ""), false);
+      if (t.type === "gold") sndGold(); else sndHit();
+      buzz(25);
+    }
+    updateHud(remainMs);
+  }
+
+  arena.addEventListener("pointerdown", function(ev){
+    if (!playing || paused) return;
+    if (ev.target !== arena) return;
+    ev.preventDefault();
+    var rect = arena.getBoundingClientRect();
+    ripple(ev.clientX - rect.left, ev.clientY - rect.top);
+    sndShot();
+    misses++;
+    if (combo > 0) { combo = 0; updateHud(remainMs); }
+  });
+
+  function tick(){
+    if (!playing || paused) return;
+    remainMs -= 100;
+    updateHud(remainMs);
+    if (remainMs <= 0) { endGame(); return; }
+    tickTimer = window.setTimeout(tick, 100);
+  }
+
+  function startGame(){
+    score = 0; hits = 0; misses = 0; combo = 0; bestCombo = 0;
+    savedThisRound = false;
+    playing = true; paused = false;
+    clearTargets();
+    overlay.hidden = true;
+    pauseBtn.disabled = false;
+    pauseBtn.textContent = "Pause";
+    remainMs = GAME_MS;
+    updateHud(GAME_MS);
+    /* Spielfeld unter die klebrige Navigation scrollen, damit
+       Punkte-Anzeige und Ziele auf dem Handy sichtbar sind. */
+    var box = arena.parentNode, nav = document.querySelector(".topnav");
+    var targetY = box.getBoundingClientRect().top + window.pageYOffset -
+      (nav ? nav.offsetHeight + 8 : 8);
+    window.scrollTo({ top: Math.max(targetY, 0),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    sndShot();
+    window.clearTimeout(tickTimer); window.clearTimeout(spawnTimer);
+    tickTimer = window.setTimeout(tick, 100);
+    spawnTarget();
+    window.setTimeout(spawnTarget, 350);
+  }
+
+  function endGame(){
+    playing = false; paused = false;
+    window.clearTimeout(tickTimer); window.clearTimeout(spawnTimer);
+    clearTargets();
+    pauseBtn.disabled = true;
+    pauseBtn.textContent = "Pause";
+    updateHud(0);
+    var shots = hits + misses;
+    var acc = shots ? Math.round(hits / shots * 100) : 0;
+    finalScore.textContent = score;
+    finalText.innerHTML = "Punkte &middot; " + hits + " Treffer &middot; beste Combo ×" + bestCombo +
+      " &middot; Trefferquote " + acc + " %.<br>Trag dich in die Rangliste ein, Legende!";
+    msgEl.textContent = "";
+    saveBtn.disabled = false;
+    saveBtn.textContent = "Eintragen";
+    startPanel.hidden = true;
+    endPanel.hidden = false;
+    overlay.hidden = false;
+    sndEnd(); buzz([60, 60, 120]);
+  }
+
+  function setPaused(on){
+    if (!playing) return;
+    if (on && !paused) {
+      paused = true;
+      pauseStartedAt = Date.now();
+      window.clearTimeout(tickTimer); window.clearTimeout(spawnTimer);
+      for (var i = 0; i < targets.length; i++) window.clearTimeout(targets[i].timer);
+      pauseBtn.textContent = "Weiter";
+    } else if (!on && paused) {
+      paused = false;
+      var shift = Date.now() - pauseStartedAt;
+      for (var j = 0; j < targets.length; j++) {
+        targets[j].expiresAt += shift;
+        targets[j].el.classList.remove("expiring");
+        armExpiry(targets[j]);
+      }
+      pauseBtn.textContent = "Pause";
+      tickTimer = window.setTimeout(tick, 100);
+      spawnTimer = window.setTimeout(spawnTarget, 300);
+    }
+  }
+
+  document.getElementById("shStartBtn").addEventListener("click", startGame);
+  document.getElementById("shAgainBtn").addEventListener("click", startGame);
+  pauseBtn.addEventListener("click", function(){ setPaused(!paused); });
+  soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? "Sound: An" : "Sound: Aus";
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (soundOn) sndHit();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden && playing && !paused) setPaused(true);
+  });
+
+  /* ---- Rangliste (browser-lokal) ---- */
+  function loadRanks(){
+    try {
+      var raw = window.localStorage.getItem(RANK_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function storeRanks(list){
+    try { window.localStorage.setItem(RANK_KEY, JSON.stringify(list.slice(0, 20))); } catch (e) {}
+  }
+  function renderRanks(freshId){
+    var list = loadRanks().slice().sort(function(a, b){ return b.score - a.score; });
+    rankList.innerHTML = "";
+    rankEmpty.hidden = list.length > 0;
+    clearBtn.hidden = list.length === 0;
+    list.slice(0, 10).forEach(function(entry, idx){
+      var li = document.createElement("li");
+      if (entry.id === freshId) li.className = "fresh";
+      var no = document.createElement("span");
+      no.className = "rank-no"; no.textContent = idx + 1;
+      var name = document.createElement("span");
+      name.className = "rank-name"; name.textContent = entry.name;
+      var small = document.createElement("small");
+      var when = entry.date ? new Date(entry.date) : null;
+      small.textContent = entry.hits + " Treffer" +
+        (when && !isNaN(when) ? " · " + when.toLocaleDateString("de-DE") : "");
+      name.appendChild(small);
+      var sc = document.createElement("span");
+      sc.className = "rank-score"; sc.textContent = entry.score;
+      li.appendChild(no); li.appendChild(name); li.appendChild(sc);
+      rankList.appendChild(li);
+    });
+  }
+
+  entryForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (savedThisRound) return;
+    var name = nameInput.value.trim().slice(0, 20);
+    if (!name) {
+      nameInput.classList.remove("shake");
+      void nameInput.offsetWidth;
+      nameInput.classList.add("shake");
+      msgEl.textContent = "Erst Gamertag eintippen, dann Krone abholen!";
+      nameInput.focus();
+      return;
+    }
+    var entry = { id: Date.now(), name: name, score: score, hits: hits, date: new Date().toISOString() };
+    var list = loadRanks();
+    list.push(entry);
+    list.sort(function(a, b){ return b.score - a.score; });
+    storeRanks(list);
+    savedThisRound = true;
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Eingetragen ✓";
+    var place = list.indexOf(entry) + 1;
+    msgEl.textContent = place <= 10
+      ? "Stark, " + name + "! Platz " + place + " in der Rangliste auf diesem Gerät."
+      : "Eingetragen, " + name + "! Für die Top 10 brauchst du noch ein paar Punkte mehr.";
+    renderRanks(entry.id);
+    buzz(40);
+  });
+
+  var clearArmed = false, clearTimer = null;
+  clearBtn.addEventListener("click", function(){
+    if (!clearArmed) {
+      clearArmed = true;
+      clearBtn.textContent = "Wirklich löschen? Nochmal tippen!";
+      clearTimer = window.setTimeout(function(){
+        clearArmed = false;
+        clearBtn.textContent = "Rangliste löschen";
+      }, 3500);
+      return;
+    }
+    window.clearTimeout(clearTimer);
+    clearArmed = false;
+    clearBtn.textContent = "Rangliste löschen";
+    try { window.localStorage.removeItem(RANK_KEY); } catch (e) {}
+    renderRanks(null);
+  });
+
+  renderRanks(null);
+  updateHud(GAME_MS);
 })();
 </script>
 </body>
