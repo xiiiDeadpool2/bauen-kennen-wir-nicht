@@ -1569,7 +1569,7 @@
 
     <ol class="steps">
       <li><span class="no">1</span><b>Clip machen</b>Dein krassester Moment: Victory Royale, Laser-Aim, Clutch – Hauptsache Zero Build.</li>
-      <li><span class="no">2</span><b>Clip einschicken</b>Gamertag eintragen, Video auswählen (max. 25 MB) und absenden – der Clip geht per E-Mail an Timo.</li>
+      <li><span class="no">2</span><b>Clip einschicken</b>Gamertag eintragen, Video auswählen (max. 9 MB) und absenden – der Clip geht per E-Mail an Timo.</li>
       <li><span class="no">3</span><b>Timo entscheidet</b>Ja heißt: Dein Clip wird hier auf der Website angezeigt. Nein heißt: neuer Versuch mit besserem Clip.</li>
     </ol>
 
@@ -1596,8 +1596,10 @@
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" id="cNext" value="https://bauen-kennen-wir-nicht.vercel.app/?clip=gesendet#clips">
+      <input type="hidden" name="Videodatei" id="cVideodatei" value="">
+      <input type="hidden" name="Entscheidung" value="Timo entscheidet: Ja = Clip kommt auf die Website, Nein = Clip bleibt draußen.">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="honest-note"><strong>So geht's:</strong> „Clip einschicken“ schickt dein Video über den Formular-Dienst FormSubmit per E-Mail an Timo – als Anhang, damit er Ja oder Nein entscheiden kann. <strong>Maximal 25 MB</strong> pro Clip, sonst kommt die E-Mail nicht an: also kurz schneiden, nicht die ganze Runde. Ist dein Clip größer, schick ihn Timo per WhatsApp.</p>
+      <p class="honest-note"><strong>So geht's:</strong> „Clip einschicken“ schickt dein Video über den Formular-Dienst FormSubmit per E-Mail an Timo – als Anhang, damit er Ja oder Nein entscheiden kann. <strong>Maximal 9 MB</strong> pro Clip, sonst kommt die E-Mail nicht an: also kurz schneiden, nicht die ganze Runde. Ist dein Clip größer, schick ihn Timo per WhatsApp.</p>
 
       <div class="join-grid">
         <div class="field full">
@@ -1605,13 +1607,13 @@
           <input id="cName" name="Fortnite-Gamertag" type="text" maxlength="40" placeholder="z. B. DerWahreDeadpool" autocomplete="off" required aria-required="true">
         </div>
         <div class="field full">
-          <span id="cVideoLabel" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;color:var(--fire2)">Dein Video-Clip<span class="req">Pflicht · max. 25 MB</span></span>
+          <span id="cVideoLabel" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;color:var(--fire2)">Dein Video-Clip<span class="req">Pflicht · max. 9 MB</span></span>
           <label class="upload-box" id="clipUploadBox" aria-labelledby="cVideoLabel">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z"/></svg>
             <span class="up-title">Video auswählen</span>
-            <span class="up-sub">Dein bester Fortnite-Moment als Video-Datei, maximal 25 MB. Wird als Anhang per E-Mail an Timo geschickt – er entscheidet Ja oder Nein.</span>
+            <span class="up-sub">Dein bester Fortnite-Moment als Video-Datei, maximal 9 MB. Wird als Anhang per E-Mail an Timo geschickt – er entscheidet Ja oder Nein.</span>
             <span class="up-file" id="clipFileName">Noch kein Video ausgewählt</span>
-            <input id="cVideo" name="attachment" type="file" accept="video/*" required aria-required="true" aria-label="Video-Clip auswählen (Pflicht, maximal 25 MB)">
+            <input id="cVideo" name="attachment" type="file" accept="video/*" required aria-required="true" aria-label="Video-Clip auswählen (Pflicht, maximal 9 MB)">
           </label>
           <div class="clip-preview" id="clipPreviewWrap" hidden>
             <video id="cPreview" controls playsinline preload="metadata" aria-label="Vorschau deines ausgewählten Video-Clips"></video>
@@ -1629,7 +1631,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           <span id="clipSendLabel">Clip einschicken</span>
         </button>
-        <span class="join-note">Einschicken geht erst mit Gamertag und Video (max. 25 MB). Der Clip geht dann per E-Mail an Timo – erst nach seinem Ja kommt er hier auf die Website.</span>
+        <span class="join-note">Einschicken geht erst mit Gamertag und Video (max. 9 MB). Der Clip geht dann per E-Mail an Timo – erst nach seinem Ja kommt er hier auf die Website.</span>
       </div>
       <p class="missing-note" id="clipMissing" role="status" aria-live="polite" style="margin:14px 0 0"></p>
       <p class="send-status" id="clipStatus" role="status" aria-live="polite" hidden></p>
@@ -1708,6 +1710,7 @@
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" id="fNext" value="https://bauen-kennen-wir-nicht.vercel.app/?anfrage=gesendet#anfrage">
+      <input type="hidden" name="Bilddatei" id="fBilddatei" value="">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="honest-note"><strong>So geht's:</strong> „Anfrage absenden“ schickt deine Anfrage über den Formular-Dienst FormSubmit per E-Mail an Timo – dein Bild als Anhang. Große Handy-Fotos werden vor dem Senden automatisch verkleinert, damit sie sicher ankommen. <strong>Wichtig für Timo:</strong> Beim allerersten Absenden bekommt er eine Bestätigungs-Mail von FormSubmit. Die muss er einmal bestätigen, sonst kommen keine Anfragen in seinem E-Mail-Fach an.</p>
 
@@ -1919,7 +1922,7 @@
       </details>
       <details>
         <summary>Wie kommt mein Video-Clip auf die Website?</summary>
-        <p>Nur angenommene Spieler schicken Clips ein: oben bei „Video-Clips“ Gamertag eintragen, Video auswählen (maximal 25 MB) und auf „Clip einschicken“ tippen. Der Clip geht per E-Mail an Timo, er entscheidet Ja oder Nein. Erst bei Ja wird dein Clip hier auf der Website angezeigt, mit Video-Player für alle. Bei Nein einfach einen besseren Clip einschicken.</p>
+        <p>Nur angenommene Spieler schicken Clips ein: oben bei „Video-Clips“ Gamertag eintragen, Video auswählen (maximal 9 MB) und auf „Clip einschicken“ tippen. Der Clip geht per E-Mail an Timo, er entscheidet Ja oder Nein. Erst bei Ja wird dein Clip hier auf der Website angezeigt, mit Video-Player für alle. Bei Nein einfach einen besseren Clip einschicken.</p>
       </details>
       <details>
         <summary>Warum wird der Bildschirmrand lila?</summary>
@@ -2414,17 +2417,26 @@
     }
   });
 
-  /* ---- Anfrage senden: Bild verkleinern, AJAX, sonst Form-POST ---- */
+  /* ---- Anfrage senden: Bild verkleinern, dann NATIVER Form-POST ----
+     Wichtig: Der FormSubmit-AJAX-Endpunkt meldet zwar "success", laesst
+     den Datei-Anhang aber fallen (Mail kommt ohne Bild an). Darum geht
+     die Anfrage als normaler multipart-POST raus - der dokumentierte
+     Weg fuer Anhaenge. Das verkleinerte Bild wird vorher in das echte
+     Datei-Feld des Formulars gelegt und geprueft; klappt das nicht und
+     ist das Original zu gross fuer FormSubmit (~10 MB), wird ehrlich
+     ein Fehler gezeigt statt ohne Anhang zu senden. */
   var FORMSUBMIT_EMAIL = "weltintimo7@gmail.com";
+  var ATTACHMENT_MAX_BYTES = 9 * 1024 * 1024;
+  var fBilddatei = document.getElementById("fBilddatei");
 
   function nextUrl(){
-    /* Nach dem Fallback-POST zurück auf die echte Website (Vercel)
-       mit Erfolgshinweis. Fest eingetragen, damit der Spieler immer
-       dort landet, wo die Seite öffentlich lebt. */
+    /* Nach dem POST zurueck auf die echte Website (Vercel) mit
+       Erfolgshinweis. Fest eingetragen, damit der Spieler immer
+       dort landet, wo die Seite oeffentlich lebt. */
     return "https://bauen-kennen-wir-nicht.vercel.app/?anfrage=gesendet#anfrage";
   }
 
-  /* Rückkehr vom Fallback-POST: Erfolg anzeigen und Parameter aus der
+  /* Rueckkehr vom Form-POST: Erfolg anzeigen und Parameter aus der
      Adresse putzen, damit Neuladen nicht nochmal "gesendet" zeigt. */
   (function(){
     try {
@@ -2440,9 +2452,14 @@
     } catch (err) {}
   })();
 
+  function fmtSize(bytes){
+    if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB";
+  }
+
   function loadImageSource(file){
     /* createImageBitmap kann auf dem iPhone auch HEIC lesen und dreht
-       das Bild gleich richtig herum; sonst klassisch über <img>. */
+       das Bild gleich richtig herum; sonst klassisch ueber <img>. */
     if (window.createImageBitmap){
       try {
         return window.createImageBitmap(file, {imageOrientation: "from-image"})
@@ -2462,151 +2479,97 @@
     });
   }
 
-  /* Bild auf max. ca. 1200px verkleinern und als JPEG neu kodieren.
-     Große iPhone-Fotos (HEIC, mehrere MB) werden so ein kleiner Anhang,
-     den FormSubmit sicher annimmt. Klappt das Lesen nicht, geht die
-     Originaldatei raus – der Fallback-POST fängt den Rest ab. */
+  function attachmentName(){
+    var base = (fName.value.trim() || "spieler")
+      .replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
+      .replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue")
+      .replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "spieler";
+    return base + ".jpg";
+  }
+
+  /* Bild auf max. 1200px verkleinern und als JPEG neu kodieren, bei
+     Bedarf in weiteren Stufen kleiner, bis es sicher unter dem
+     Anhang-Limit liegt. Ergebnis:
+       - eine neue File  -> verkleinertes Bild
+       - die Originaldatei -> schon klein genug, unveraendert senden
+       - null            -> Verkleinern ging nicht (Aufrufer entscheidet) */
   function shrinkImage(file){
     return loadImageSource(file).then(function(loaded){
       var source = loaded.source || loaded;
       var w = loaded.width || source.width;
       var h = loaded.height || source.height;
       if (!w || !h) throw new Error("Bildgröße unbekannt");
-      var scale = Math.min(1, 1200 / Math.max(w, h));
-      var canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(w * scale));
-      canvas.height = Math.max(1, Math.round(h * scale));
-      var cctx = canvas.getContext("2d");
-      cctx.fillStyle = "#ffffff";
-      cctx.fillRect(0, 0, canvas.width, canvas.height);
-      cctx.drawImage(source, 0, 0, canvas.width, canvas.height);
-      if (loaded.url) URL.revokeObjectURL(loaded.url);
-      if (source.close) source.close();
-      return new Promise(function(resolve, reject){
-        function done(blob){
-          if (!blob){ reject(new Error("JPEG konnte nicht erstellt werden")); return; }
-          /* Ist das Original schon ein kleines JPG/PNG, nimm lieber das. */
-          if (blob.size >= file.size && /^image\/(jpeg|png|webp)$/.test(file.type || "")){
-            resolve(file);
-            return;
+      var attempts = [
+        {max: 1200, quality: 0.82},
+        {max: 1000, quality: 0.74},
+        {max: 800,  quality: 0.66},
+        {max: 640,  quality: 0.58}
+      ];
+      function encode(step){
+        var scale = Math.min(1, step.max / Math.max(w, h));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        var cctx = canvas.getContext("2d");
+        cctx.fillStyle = "#ffffff";
+        cctx.fillRect(0, 0, canvas.width, canvas.height);
+        cctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        return new Promise(function(resolve, reject){
+          function done(blob){
+            if (!blob){ reject(new Error("JPEG konnte nicht erstellt werden")); return; }
+            resolve(blob);
           }
-          var base = (fName.value.trim() || "spieler").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "spieler";
-          var name = base + ".jpg";
-          try { resolve(new File([blob], name, {type: "image/jpeg"})); }
-          catch (err) { blob.name = name; resolve(blob); }
-        }
-        if (canvas.toBlob) canvas.toBlob(done, "image/jpeg", 0.82);
-        else {
-          try {
-            var dataUrl = canvas.toDataURL("image/jpeg", 0.82);
-            var bin = atob(dataUrl.split(",")[1]);
-            var bytes = new Uint8Array(bin.length);
-            for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-            done(new Blob([bytes], {type: "image/jpeg"}));
-          } catch (err) { reject(err); }
-        }
-      });
-    }).catch(function(){ return file; });
-  }
-
-  function buildFormData(attachmentFile, originalName){
-    /* Multipart aus dem Formular: alle benannten Felder landen exakt so
-       in der FormData, wie der Browser sie kodiert. Kein JSON, keine
-       eigenen Header – Content-Type samt Boundary setzt der Browser. */
-    var data = new FormData(joinForm);
-    data.set("attachment", attachmentFile, attachmentFile.name || "bild.jpg");
-    data.set("_subject", "Neue Anfrage – BAUEN? KENNEN WIR NICHT GMBH");
-    data.set("_template", "table");
-    data.set("_captcha", "false");
-    data.set("_next", nextUrl());
-    data.append("Bilddatei", originalName + " (verkleinert als Anhang dabei)");
-    return data;
-  }
-
-  function sendViaAjax(attachmentFile, originalName){
-    var controller = ("AbortController" in window) ? new AbortController() : null;
-    var timer = controller ? window.setTimeout(function(){ controller.abort(); }, 45000) : null;
-    return fetch("https://formsubmit.co/ajax/" + FORMSUBMIT_EMAIL, {
-      method: "POST",
-      body: buildFormData(attachmentFile, originalName),
-      signal: controller ? controller.signal : undefined
-    }).then(function(res){
-      return res.text().then(function(text){
-        var parsed = null;
-        try { parsed = JSON.parse(text); } catch (err) { parsed = null; }
-        var ok = res.ok && parsed && (parsed.success === true || parsed.success === "true");
-        if (!ok) throw new Error("FormSubmit antwortete nicht mit Erfolg");
-      });
-    }).then(function(){
-      if (timer) window.clearTimeout(timer);
-    }, function(err){
-      if (timer) window.clearTimeout(timer);
-      throw err;
-    });
-  }
-
-  /* Zweiter Weg, falls AJAX scheitert: normaler Form-POST an FormSubmit.
-     Die Seite lädt kurz neu und kommt per _next mit Erfolgshinweis
-     zurück. Das verkleinerte Bild wird in ein verstecktes Formular
-     gelegt; geht das nicht, sendet das Originalformular. */
-  function sendViaFormPost(attachmentFile, originalName){
-    joinSendLabel.textContent = "Sende auf zweitem Weg …";
-    setSendStatus("sending", "Der erste Sende-Weg hat nicht geklappt – kein Problem, deine Anfrage geht jetzt automatisch auf dem zweiten Weg an Timo. Die Seite lädt dafür kurz neu, bitte nicht schließen …");
-    window.setTimeout(function(){
-      try {
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = "https://formsubmit.co/" + FORMSUBMIT_EMAIL;
-        form.enctype = "multipart/form-data";
-        form.style.display = "none";
-        var fields = [
-          ["_subject", "Neue Anfrage – BAUEN? KENNEN WIR NICHT GMBH"],
-          ["_template", "table"],
-          ["_captcha", "false"],
-          ["_next", nextUrl()],
-          ["Fortnite-Gamertag", fName.value.trim()],
-          ["Stil", fStyle.value],
-          ["Modus", fMode.value],
-          ["Rolle", fRole.value],
-          ["Plattform", fPlatform.value],
-          ["Stärke", fSkill.value],
-          ["Baue ich?", fBuild.value],
-          ["Bilddatei", originalName + " (verkleinert als Anhang dabei)"]
-        ];
-        var msg = fMsg.value.trim();
-        if (msg) fields.push(["Nachricht an Timo", msg]);
-        fields.forEach(function(pair){
-          var input = document.createElement("input");
-          input.type = "hidden";
-          input.name = pair[0];
-          input.value = pair[1];
-          form.appendChild(input);
+          if (canvas.toBlob) canvas.toBlob(done, "image/jpeg", step.quality);
+          else {
+            try {
+              var dataUrl = canvas.toDataURL("image/jpeg", step.quality);
+              var bin = atob(dataUrl.split(",")[1]);
+              var bytes = new Uint8Array(bin.length);
+              for (var k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+              done(new Blob([bytes], {type: "image/jpeg"}));
+            } catch (err) { reject(err); }
+          }
         });
-        var fileInput = document.createElement("input");
-        fileInput.type = "file";
-        fileInput.name = "attachment";
-        var dt = new DataTransfer();
-        dt.items.add(attachmentFile);
-        fileInput.files = dt.files;
-        if (!fileInput.files || !fileInput.files.length) throw new Error("Anhang konnte nicht übernommen werden");
-        form.appendChild(fileInput);
-        document.body.appendChild(form);
-        form.submit();
-      } catch (err) {
-        /* Letzter Ausweg: das sichtbare Formular mit der Originaldatei. */
-        try {
-          var nextInput = document.getElementById("fNext");
-          if (nextInput) nextInput.value = nextUrl();
-          joinForm.submit();
-        } catch (err2) {
-          sending = false;
-          joinSendLabel.textContent = "Anfrage absenden";
-          joinSendBtn.disabled = false;
-          joinCopyBtn.disabled = false;
-          setSendStatus("error", "Senden hat nicht geklappt – deine Anfrage ist NICHT bei Timo angekommen. Prüf deine Internetverbindung und versuch es noch einmal. Oder kopier den Text oben und schick ihn zusammen mit deinem Bild per Nachricht an Timo.");
-        }
       }
-    }, 700);
+      function tryStep(idx){
+        return encode(attempts[idx]).then(function(blob){
+          var last = idx >= attempts.length - 1;
+          if (blob.size > 1800 * 1024 && !last) return tryStep(idx + 1);
+          if (loaded.url) URL.revokeObjectURL(loaded.url);
+          if (source.close) source.close();
+          /* Ist das Original schon ein kleines JPG/PNG/WebP/GIF, nimm
+             lieber das unveraendert aus dem Datei-Feld. */
+          if (blob.size >= file.size && file.size <= ATTACHMENT_MAX_BYTES &&
+              /^image\/(jpeg|png|webp|gif)$/.test(file.type || "")){
+            return file;
+          }
+          var name = attachmentName();
+          try { return new File([blob], name, {type: "image/jpeg"}); }
+          catch (err) { blob.name = name; return blob; }
+        });
+      }
+      return tryStep(0);
+    }).catch(function(){ return null; });
+  }
+
+  /* Verkleinertes Bild in das echte Datei-Feld legen und pruefen, ob
+     es wirklich drinliegt (Android Chrome inklusive). */
+  function swapIntoImageInput(file){
+    try {
+      var dt = new DataTransfer();
+      dt.items.add(file);
+      fImage.files = dt.files;
+      var now = fImage.files && fImage.files[0];
+      return !!now && now.size === file.size && now.name === file.name;
+    } catch (err) { return false; }
+  }
+
+  function joinSendError(text){
+    sending = false;
+    joinSendLabel.textContent = "Anfrage absenden";
+    joinSendBtn.disabled = false;
+    joinCopyBtn.disabled = false;
+    setSendStatus("error", text);
   }
 
   joinForm.addEventListener("submit", function(e){
@@ -2621,22 +2584,40 @@
     joinSendBtn.disabled = true;
     joinCopyBtn.disabled = true;
     joinSendLabel.textContent = "Bild wird vorbereitet …";
-    setSendStatus("sending", "Dein Bild wird verkleinert und deine Anfrage an Timo gesendet …");
+    setSendStatus("sending", "Dein Bild wird verkleinert und deine Anfrage an Timo gesendet … Die Seite lädt dafür gleich kurz neu – bitte nicht schließen.");
 
-    shrinkImage(file).then(function(attachmentFile){
+    shrinkImage(file).then(function(prepared){
+      if (prepared && prepared !== file && !swapIntoImageInput(prepared)){
+        /* Verkleinertes Bild liess sich nicht ins Feld legen: kleines
+           Original geht unveraendert raus, grosses wuerde FormSubmit
+           ohne Anhang durchlassen - dann lieber ehrlich abbrechen. */
+        if (file.size > ATTACHMENT_MAX_BYTES){
+          joinSendError("Dein Bild ist zu groß und konnte auf diesem Gerät nicht verkleinert werden – die Anfrage wurde NICHT ohne Bild abgeschickt. Bitte ein kleineres Bild auswählen (JPG oder PNG, maximal 9 MB) und noch einmal absenden.");
+          return;
+        }
+      }
+      if (!prepared && file.size > ATTACHMENT_MAX_BYTES){
+        joinSendError("Dein Bild ist größer als 9 MB und konnte auf diesem Gerät nicht verkleinert werden – die Anfrage wurde NICHT ohne Bild abgeschickt. Bitte ein kleineres Bild auswählen (JPG oder PNG) und noch einmal absenden.");
+        return;
+      }
+      var inInput = fImage.files && fImage.files[0];
+      if (!inInput || !inInput.size){
+        joinSendError("Das Bild konnte nicht übernommen werden – die Anfrage wurde NICHT abgeschickt. Bitte das Bild noch einmal auswählen und erneut absenden.");
+        return;
+      }
+      if (fBilddatei){
+        fBilddatei.value = file.name + " (Anhang: " + inInput.name + ", " + fmtSize(inInput.size) + ")";
+      }
+      var nextInput = document.getElementById("fNext");
+      if (nextInput) nextInput.value = nextUrl();
+      joinForm.method = "POST";
+      joinForm.enctype = "multipart/form-data";
+      joinForm.action = "https://formsubmit.co/" + FORMSUBMIT_EMAIL;
       joinSendLabel.textContent = "Wird gesendet …";
-      return sendViaAjax(attachmentFile, file.name).then(function(){
-        sending = false;
-        sentOk = true;
-        joinSendLabel.textContent = "Anfrage gesendet ✓";
-        joinSendBtn.disabled = true;
-        joinCopyBtn.disabled = false;
-        setSendStatus("success", "Gesendet! Deine Anfrage ist per E-Mail an Timo raus – mit deinem Bild als Anhang. Er entscheidet, ob du ins Team kommst. Falls Timo die Bestätigungs-Mail von FormSubmit noch nicht bestätigt hat, kommt sie erst danach in seinem E-Mail-Fach an.");
-        burst(joinSendBtn);
-      }, function(){
-        /* AJAX gescheitert: automatisch zweiter Weg, keine Fehlermeldung. */
-        sendViaFormPost(attachmentFile, file.name);
-      });
+      setSendStatus("sending", "Deine Anfrage wird mit deinem Bild als Anhang an Timo gesendet … Die Seite lädt kurz neu, bitte nicht schließen.");
+      window.setTimeout(function(){ joinForm.submit(); }, 350);
+    }).catch(function(){
+      joinSendError("Senden hat nicht geklappt – deine Anfrage ist NICHT bei Timo angekommen. Prüf deine Internetverbindung und versuch es noch einmal. Oder kopier den Text oben und schick ihn zusammen mit deinem Bild per Nachricht an Timo.");
     });
   });
 
@@ -2654,7 +2635,7 @@
   var clipSendLabel = document.getElementById("clipSendLabel");
   var clipMissing = document.getElementById("clipMissing");
   var clipStatus = document.getElementById("clipStatus");
-  var CLIP_MAX_BYTES = 25 * 1024 * 1024;
+  var CLIP_MAX_BYTES = 9 * 1024 * 1024; /* FormSubmit-Anhanglimit ~10 MB */
   var clipSending = false;
   var clipSentOk = false;
   var clipPreviewUrl = null;
@@ -2680,7 +2661,7 @@
     var tooBig = !!file && file.size > CLIP_MAX_BYTES;
     clipUploadBox.classList.toggle("has-image", fileOk);
     clipFileName.textContent = file
-      ? file.name + " (" + fmtMB(file.size) + (tooBig ? " – zu groß! Maximal 25 MB" : "") + ")"
+      ? file.name + " (" + fmtMB(file.size) + (tooBig ? " – zu groß! Maximal 9 MB" : "") + ")"
       : "Noch kein Video ausgewählt";
     removeClipBtn.hidden = !file;
     if (file && !tooBig){
@@ -2695,13 +2676,13 @@
     }
     clipSendBtn.disabled = clipSending || clipSentOk || !nameOk || !fileOk;
     if (tooBig){
-      clipMissing.textContent = "Dein Clip ist " + fmtMB(file.size) + " groß – maximal 25 MB gehen per E-Mail. Bitte kürzer schneiden oder Timo per WhatsApp schicken.";
+      clipMissing.textContent = "Dein Clip ist " + fmtMB(file.size) + " groß – maximal 9 MB gehen per E-Mail. Bitte kürzer schneiden oder Timo per WhatsApp schicken.";
     } else if (!nameOk && !file){
       clipMissing.textContent = "Noch fehlt: Gamertag und Video-Clip.";
     } else if (!nameOk){
       clipMissing.textContent = "Noch fehlt: dein Gamertag.";
     } else if (!file){
-      clipMissing.textContent = "Noch fehlt: dein Video-Clip (max. 25 MB).";
+      clipMissing.textContent = "Noch fehlt: dein Video-Clip (max. 9 MB).";
     } else if (!clipSentOk){
       clipMissing.textContent = "Alles da! „Clip einschicken“ schickt ihn per E-Mail an Timo – er entscheidet Ja oder Nein.";
     } else {
@@ -2742,89 +2723,11 @@
     } catch (err) {}
   })();
 
-  function sendClipViaAjax(file){
-    var data = new FormData(clipForm);
-    data.set("attachment", file, file.name || "clip.mp4");
-    data.set("_subject", "Neuer Video-Clip – BAUEN? KENNEN WIR NICHT GMBH");
-    data.set("_template", "table");
-    data.set("_captcha", "false");
-    data.set("_next", clipNextUrl());
-    data.append("Videodatei", file.name + " (" + fmtMB(file.size) + ", als Anhang dabei)");
-    data.append("Entscheidung", "Timo entscheidet: Ja = Clip kommt auf die Website, Nein = Clip bleibt draußen.");
-    var controller = ("AbortController" in window) ? new AbortController() : null;
-    var timer = controller ? window.setTimeout(function(){ controller.abort(); }, 180000) : null;
-    return fetch("https://formsubmit.co/ajax/" + FORMSUBMIT_EMAIL, {
-      method: "POST",
-      body: data,
-      signal: controller ? controller.signal : undefined
-    }).then(function(res){
-      return res.text().then(function(text){
-        var parsed = null;
-        try { parsed = JSON.parse(text); } catch (err) { parsed = null; }
-        var ok = res.ok && parsed && (parsed.success === true || parsed.success === "true");
-        if (!ok) throw new Error("FormSubmit antwortete nicht mit Erfolg");
-      });
-    }).then(function(){
-      if (timer) window.clearTimeout(timer);
-    }, function(err){
-      if (timer) window.clearTimeout(timer);
-      throw err;
-    });
-  }
-
-  /* Zweiter Weg, falls AJAX scheitert: normaler Form-POST an FormSubmit. */
-  function sendClipViaFormPost(file){
-    clipSendLabel.textContent = "Sende auf zweitem Weg …";
-    setClipStatus("sending", "Der erste Sende-Weg hat nicht geklappt – kein Problem, dein Clip geht jetzt automatisch auf dem zweiten Weg an Timo. Die Seite lädt dafür kurz neu, bitte nicht schließen …");
-    window.setTimeout(function(){
-      try {
-        var form = document.createElement("form");
-        form.method = "POST";
-        form.action = "https://formsubmit.co/" + FORMSUBMIT_EMAIL;
-        form.enctype = "multipart/form-data";
-        form.style.display = "none";
-        var fields = [
-          ["_subject", "Neuer Video-Clip – BAUEN? KENNEN WIR NICHT GMBH"],
-          ["_template", "table"],
-          ["_captcha", "false"],
-          ["_next", clipNextUrl()],
-          ["Fortnite-Gamertag", cName.value.trim()],
-          ["Videodatei", file.name + " (" + fmtMB(file.size) + ", als Anhang dabei)"],
-          ["Entscheidung", "Timo entscheidet: Ja = Clip kommt auf die Website, Nein = Clip bleibt draußen."]
-        ];
-        var msg = cMsg.value.trim();
-        if (msg) fields.push(["Nachricht an Timo", msg]);
-        fields.forEach(function(pair){
-          var input = document.createElement("input");
-          input.type = "hidden";
-          input.name = pair[0];
-          input.value = pair[1];
-          form.appendChild(input);
-        });
-        var fileInput = document.createElement("input");
-        fileInput.type = "file";
-        fileInput.name = "attachment";
-        var dt = new DataTransfer();
-        dt.items.add(file);
-        fileInput.files = dt.files;
-        if (!fileInput.files || !fileInput.files.length) throw new Error("Anhang konnte nicht übernommen werden");
-        form.appendChild(fileInput);
-        document.body.appendChild(form);
-        form.submit();
-      } catch (err) {
-        try {
-          var nextInput = document.getElementById("cNext");
-          if (nextInput) nextInput.value = clipNextUrl();
-          clipForm.submit();
-        } catch (err2) {
-          clipSending = false;
-          clipSendLabel.textContent = "Clip einschicken";
-          updateClip();
-          setClipStatus("error", "Senden hat nicht geklappt – dein Clip ist NICHT bei Timo angekommen. Prüf deine Internetverbindung und versuch es noch einmal, oder schick den Clip Timo per WhatsApp.");
-        }
-      }
-    }, 700);
-  }
+  /* Clip senden: NATIVER multipart-POST wie bei der Anfrage. Der
+     FormSubmit-AJAX-Endpunkt laesst Datei-Anhaenge fallen, der normale
+     Formular-POST schickt das Video aus dem echten Datei-Feld als
+     Anhang mit und kommt per _next mit Erfolgshinweis zurueck. */
+  var cVideodatei = document.getElementById("cVideodatei");
 
   clipForm.addEventListener("submit", function(e){
     e.preventDefault();
@@ -2835,23 +2738,22 @@
       return;
     }
     if (file.size > CLIP_MAX_BYTES){
-      setClipStatus("error", "Dein Clip ist " + fmtMB(file.size) + " groß – maximal 25 MB gehen per E-Mail an Timo. Bitte kürzer schneiden oder per WhatsApp schicken.");
+      setClipStatus("error", "Dein Clip ist " + fmtMB(file.size) + " groß – maximal 9 MB gehen als E-Mail-Anhang an Timo, sonst kommt er ohne Video an. Bitte kürzer schneiden oder per WhatsApp schicken.");
       return;
     }
     clipSending = true;
     clipSendBtn.disabled = true;
     clipSendLabel.textContent = "Wird gesendet …";
-    setClipStatus("sending", "Dein Clip wird per E-Mail an Timo gesendet … Bei großen Videos kann das kurz dauern – Seite bitte offen lassen.");
-    sendClipViaAjax(file).then(function(){
-      clipSending = false;
-      clipSentOk = true;
-      clipSendLabel.textContent = "Clip eingeschickt ✓";
-      setClipStatus("success", "Gesendet! Dein Clip ist per E-Mail an Timo raus – als Anhang. Er entscheidet Ja oder Nein: Bei Ja kommt dein Clip hier auf die Website, bei Nein bleibt er draußen.");
-      updateClip();
-      burst(clipSendBtn);
-    }, function(){
-      sendClipViaFormPost(file);
-    });
+    setClipStatus("sending", "Dein Clip wird als Anhang per E-Mail an Timo gesendet … Die Seite lädt dafür kurz neu – bitte nicht schließen. Bei großen Videos kann das einen Moment dauern.");
+    if (cVideodatei){
+      cVideodatei.value = file.name + " (" + fmtMB(file.size) + ", als Anhang dabei)";
+    }
+    var nextInput = document.getElementById("cNext");
+    if (nextInput) nextInput.value = clipNextUrl();
+    clipForm.method = "POST";
+    clipForm.enctype = "multipart/form-data";
+    clipForm.action = "https://formsubmit.co/" + FORMSUBMIT_EMAIL;
+    window.setTimeout(function(){ clipForm.submit(); }, 350);
   });
 
 
