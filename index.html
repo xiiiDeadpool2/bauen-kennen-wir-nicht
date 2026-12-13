@@ -2750,7 +2750,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           <h3>Rangliste · Top 10 für alle</h3>
           <ol class="rank-list" id="shRankList"></ol>
           <p class="rank-empty" id="shRankEmpty">Rangliste wird geladen …</p>
-          <p class="rank-note">Gemeinsame Rangliste für alle Besucher – jeder sieht dieselbe Top 10. Trag deinen Score ein: Er wird an Timo geschickt und erscheint nach kurzer Zeit für alle hier in der Liste.</p>
+          <p class="rank-note">Gemeinsame Rangliste für alle – jeder sieht dieselbe Top 10. Score eintragen: Er wird <b>sofort automatisch</b> gespeichert, ohne E-Mail und ohne Timo-Bestätigung. Pro Gamertag zählt der beste Score.</p>
         </div>
       </div>
 
@@ -5267,68 +5267,67 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     if (ev.key === "Escape" && fsBox.classList.contains("sh-fs")) fsFake(false);
   });
 
-  /* ---- Gemeinsame Rangliste (scores.json, fuer alle sichtbar) ---- */
-  var sharedRanks = [];      /* zuletzt geladene gemeinsame Eintraege */
-  var ranksLoaded = false;   /* erster Ladeversuch abgeschlossen? */
-  var pendingEntry = null;   /* gerade abgeschickter Score (Highlight) */
+  /* ---- Rangliste (Supabase: scores) ---- */
+  var SCORE_URL = "https://ratiyfgsyzyukecfunsz.supabase.co";
+  var SCORE_KEY = "sb_publishable_1aZM03D2XlDUHRcbnqrWLw_0JLfOaSI";
+  var sharedRanks = [], ranksLoaded = false, ranksFailed = false;
+  var pendingEntry = null;
 
-  function normalizeRanks(data){
-    var list = [];
-    if (Array.isArray(data)) list = data;
-    else if (data && Array.isArray(data.scores)) list = data.scores;
-    else if (data && Array.isArray(data.top10)) list = data.top10;
-    else if (data && Array.isArray(data.rangliste)) list = data.rangliste;
-    var clean = [];
-    list.forEach(function(entry){
-      if (!entry || typeof entry !== "object") return;
-      var name = String(entry.name || entry.Gamertag || entry.gamertag || "").trim().slice(0, 30);
-      var points = Number(
-        entry.score != null ? entry.score :
-        entry.Punkte != null ? entry.Punkte :
-        entry.punkte != null ? entry.punkte : entry.points);
-      if (!name || !isFinite(points) || points < 0) return;
-      clean.push({
-        name: name,
-        score: Math.round(points),
-        hits: entry.hits != null && isFinite(Number(entry.hits)) ? Number(entry.hits) : null,
-        date: entry.date || entry.Datum || null
+  function scoresRequest(path, method, body){
+    var headers = { "apikey": SCORE_KEY, "Content-Type": "application/json" };
+    try {
+      var sess = JSON.parse(window.localStorage.getItem("bkwng-login") || "null");
+      if (sess && sess.access_token) headers["Authorization"] = "Bearer " + sess.access_token;
+    } catch (e) {}
+    if (method === "POST") headers["Prefer"] = "resolution=merge-duplicates,return=representation";
+    return fetch(SCORE_URL + path, {
+      method: method, headers: headers,
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function(res){
+      return res.text().then(function(text){
+        var out = null;
+        try { out = text ? JSON.parse(text) : null; } catch (e) {}
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return out;
       });
     });
-    clean.sort(function(a, b){ return b.score - a.score; });
-    return clean.slice(0, 10);
+  }
+
+  function normalizeRanks(data){
+    var byName = {};
+    (Array.isArray(data) ? data : []).forEach(function(entry){
+      if (!entry) return;
+      var name = String(entry.gamertag || "").trim().slice(0, 30);
+      var points = Number(entry.score);
+      if (!name || !isFinite(points) || points < 0) return;
+      var k = name.toLowerCase();
+      if (!byName[k] || points > byName[k].score) byName[k] = { name: name, score: Math.round(points) };
+    });
+    return Object.keys(byName).map(function(k){ return byName[k]; })
+      .sort(function(a, b){ return b.score - a.score; }).slice(0, 10);
   }
 
   function renderRanks(){
     rankList.innerHTML = "";
     if (!ranksLoaded) {
       rankEmpty.hidden = false;
-      rankEmpty.textContent = "Rangliste wird geladen …";
+      rankEmpty.textContent = ranksFailed
+        ? "Rangliste konnte nicht geladen werden – Internet prüfen, sie lädt gleich neu."
+        : "Rangliste wird geladen …";
       return;
     }
     rankEmpty.hidden = sharedRanks.length > 0;
     if (!sharedRanks.length) {
-      rankEmpty.textContent = "Noch keine Einträge in der gemeinsamen Rangliste – spiel eine Runde und sei der Erste auf dem Thron!";
+      rankEmpty.textContent = "Noch keine Einträge – spiel eine Runde und sei der Erste auf dem Thron!";
     }
     sharedRanks.forEach(function(entry, idx){
       var li = document.createElement("li");
-      if (pendingEntry && entry.name === pendingEntry.name && entry.score === pendingEntry.score) {
-        li.className = "fresh";
-      }
+      if (pendingEntry && entry.score === pendingEntry.score &&
+          entry.name.toLowerCase() === pendingEntry.name.toLowerCase()) li.className = "fresh";
       var no = document.createElement("span");
       no.className = "rank-no"; no.textContent = idx + 1;
       var name = document.createElement("span");
       name.className = "rank-name"; name.textContent = entry.name;
-      var details = [];
-      if (entry.hits != null) details.push(entry.hits + " Treffer");
-      if (entry.date) {
-        var when = new Date(entry.date);
-        if (!isNaN(when)) details.push(when.toLocaleDateString("de-DE"));
-      }
-      if (details.length) {
-        var small = document.createElement("small");
-        small.textContent = details.join(" · ");
-        name.appendChild(small);
-      }
       var sc = document.createElement("span");
       sc.className = "rank-score"; sc.textContent = entry.score;
       li.appendChild(no); li.appendChild(name); li.appendChild(sc);
@@ -5337,17 +5336,12 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   }
 
   function loadSharedRanks(){
-    fetch("scores.json?t=" + Date.now(), {cache:"no-store"})
-      .then(function(r){ if (!r.ok) throw new Error("scores"); return r.json(); })
+    return scoresRequest("/rest/v1/scores?select=gamertag,score&order=score.desc&limit=50", "GET")
       .then(function(data){
-        sharedRanks = normalizeRanks(data);
-        ranksLoaded = true;
+        sharedRanks = normalizeRanks(data); ranksLoaded = true; ranksFailed = false;
         renderRanks();
-      })
-      .catch(function(){
-        /* Datei fehlt noch oder Abruf schiefgegangen: ehrlich leer
-           zeigen statt alte lokale Eintraege als gemeinsame Liste. */
-        if (!ranksLoaded) { sharedRanks = []; ranksLoaded = true; }
+      }).catch(function(){
+        if (!ranksLoaded) ranksFailed = true;
         renderRanks();
       });
   }
@@ -5367,33 +5361,39 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     var points = score;
     savedThisRound = true;
     saveBtn.disabled = true;
-    saveBtn.textContent = "Wird gesendet …";
-    msgEl.textContent = "Dein Score wird an Timo geschickt …";
-    /* FormSubmit-POST ohne Seitenwechsel: fetch mit no-cors, die
-       Antwort ist undurchsichtig - nur ein Netzwerkfehler laesst
-       die Anfrage scheitern, dann darf erneut gesendet werden. */
-    var formData = new FormData();
-    formData.append("Gamertag", name);
-    formData.append("Punkte", String(points));
-    formData.append("_subject", "Neuer Score – BAUEN? KENNEN WIR NICHT GMBH");
-    formData.append("_template", "table");
-    formData.append("_captcha", "false");
-    fetch("https://formsubmit.co/weltintimo7@gmail.com", {
-      method: "POST",
-      mode: "no-cors",
-      body: formData
-    }).then(function(){
-      pendingEntry = { name: name, score: points };
+    saveBtn.textContent = "Wird gespeichert …";
+    msgEl.textContent = "Score wird direkt gespeichert …";
+    var pattern = name.replace(/[%_\\]/g, "\\$&");
+    scoresRequest("/rest/v1/scores?select=gamertag,score&gamertag=ilike." +
+      encodeURIComponent(pattern), "GET")
+    .then(function(rows){
+      var best = null;
+      (Array.isArray(rows) ? rows : []).forEach(function(row){
+        if (row && isFinite(Number(row.score)) && (!best || Number(row.score) > best.score)) {
+          best = { name: String(row.gamertag), score: Math.round(Number(row.score)) };
+        }
+      });
+      if (best && best.score >= points) return { kept: best };
+      var tag = best ? best.name : name;
+      return scoresRequest("/rest/v1/scores?on_conflict=gamertag", "POST",
+        { gamertag: tag, score: points })
+        .then(function(){ return { saved: { name: tag, score: points } }; });
+    }).then(function(result){
+      var entry = result.saved || result.kept;
+      pendingEntry = entry;
       saveBtn.textContent = "Eingetragen ✓";
-      msgEl.textContent = "Stark, " + name + "! Dein Score (" + points +
-        " Punkte) wurde an Timo geschickt und erscheint nach kurzer Zeit für alle in der Rangliste.";
+      msgEl.textContent = result.saved
+        ? "Stark, " + entry.name + "! " + points +
+          " Punkte stehen jetzt direkt in der Rangliste – ohne Timo-Bestätigung."
+        : "Bestwert (" + entry.score + " Punkte) bleibt, " + entry.name +
+          " – diese Runde (" + points + ") war niedriger.";
       buzz(40);
       loadSharedRanks();
     }).catch(function(){
       savedThisRound = false;
       saveBtn.disabled = false;
       saveBtn.textContent = "Eintragen";
-      msgEl.textContent = "Senden hat nicht geklappt – prüf deine Internetverbindung und tipp nochmal auf Eintragen.";
+      msgEl.textContent = "Speichern hat nicht geklappt – Internet prüfen und nochmal auf Eintragen tippen.";
     });
   });
 
