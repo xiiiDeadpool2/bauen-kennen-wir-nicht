@@ -1143,6 +1143,65 @@
     .sh-timefill{transition:none}
   }
 
+  /* ---- Anmelden mit E-Mail (Supabase) ---- */
+  .auth-box{
+    max-width:980px;margin:0 auto;
+    background:
+      radial-gradient(520px 240px at 50% 0%,rgba(255,90,0,.20),transparent 65%),
+      linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:24px;padding:34px 28px 30px;
+  }
+  .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .auth-grid[hidden],.auth-user[hidden]{display:none}
+  .auth-card{
+    border:1px solid var(--line);border-radius:18px;padding:24px 22px;
+    background:rgba(10,5,3,.45);
+  }
+  .auth-card h3{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.5rem;
+    letter-spacing:.06em;text-transform:uppercase;line-height:1.15;
+  }
+  .auth-card .auth-sub{color:var(--muted);font-size:.96rem;margin:7px 0 18px}
+  .auth-form{display:grid;gap:14px}
+  .auth-form .btn{justify-content:center;width:100%}
+  .auth-hint{color:var(--dim);font-size:.9rem}
+  .auth-msg{
+    margin-top:18px;border-radius:14px;padding:14px 16px;font-weight:600;
+    border:1px solid var(--line);background:rgba(10,5,3,.5);color:var(--muted);
+  }
+  .auth-msg[hidden]{display:none}
+  .auth-msg.success{border-color:rgba(74,222,128,.65);background:rgba(22,101,52,.22);color:#bbf7d0}
+  .auth-msg.error{border-color:rgba(248,113,113,.7);background:rgba(127,29,29,.25);color:#fecaca}
+  .auth-msg.info{border-color:rgba(255,194,28,.6);color:var(--gold)}
+  .auth-user{text-align:center;padding:8px 6px 2px}
+  .auth-avatar{
+    width:84px;height:84px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+    font-family:"Anton",sans-serif;font-size:2.2rem;color:#fff3e2;
+    background:radial-gradient(circle at 50% 32%,#ffb347,#ff5500 62%,#c22e00);
+    border:3px solid rgba(255,220,150,.75);
+    box-shadow:0 14px 34px rgba(255,90,0,.5),0 0 44px rgba(255,140,0,.4);
+  }
+  .auth-user .auth-hello{
+    font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.1;
+  }
+  .auth-user .auth-hello span{color:var(--fire2)}
+  .auth-user .auth-mail{color:var(--dim);margin-top:6px;overflow-wrap:anywhere}
+  .auth-user p{color:var(--muted);max-width:560px;margin:14px auto 0}
+  .auth-user p b{color:var(--gold)}
+  .auth-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+  .auth-note{
+    max-width:760px;margin:18px auto 0;text-align:center;color:var(--dim);font-size:.93rem;
+  }
+  .auth-note b{color:var(--fire2)}
+  #anmelden{scroll-margin-top:130px}
+  @media (max-width:820px){
+    #anmelden{scroll-margin-top:370px}
+    .auth-grid{grid-template-columns:1fr}
+    .auth-box{padding:28px 18px 24px}
+    .auth-actions .btn{width:100%;justify-content:center}
+  }
+
   @media (max-width:820px){
     .cards{grid-template-columns:1fr}
     .ideas{grid-template-columns:1fr}
@@ -1215,6 +1274,7 @@
       <a href="#clips">Video-Clips</a>
       <a href="#teamabend">Team-Abend</a>
       <a href="#faq">FAQ</a>
+      <a href="#anmelden" id="navAuthLink">Anmelden</a>
       <a class="join" href="#anfrage">Anfrage stellen</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="true" aria-controls="mainNav" title="Obere Leiste aus- oder einblenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span id="navToggleLabel">Leiste ausblenden</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -1297,6 +1357,71 @@
       </div>
     </div>
   </header>
+
+  <section id="anmelden">
+    <div class="sec-head">
+      <h2>Mit E-Mail <span class="fire-text">anmelden</span></h2>
+      <div class="rule"></div>
+      <p>Erstell dir ein Konto mit E-Mail, Passwort und Gamertag – dann kennt die Seite dich. Beim Shooter steht dein Gamertag danach automatisch in der Ranglisten-Eintragung.</p>
+    </div>
+
+    <div class="auth-box">
+      <div class="auth-grid" id="authForms">
+        <div class="auth-card">
+          <h3>Neu hier? Konto erstellen</h3>
+          <p class="auth-sub">Gamertag aussuchen, E-Mail und Passwort dazu – fertig ist dein GmbH-Konto.</p>
+          <form class="auth-form" id="registerForm">
+            <div class="field">
+              <label for="regGamertag">Dein Gamertag<span class="req">Pflicht</span></label>
+              <input id="regGamertag" type="text" maxlength="20" placeholder="z. B. DerWahreDeadpool" autocomplete="nickname" required aria-required="true">
+            </div>
+            <div class="field">
+              <label for="regEmail">E-Mail-Adresse<span class="req">Pflicht</span></label>
+              <input id="regEmail" type="email" placeholder="du@beispiel.de" autocomplete="email" required aria-required="true">
+            </div>
+            <div class="field">
+              <label for="regPassword">Passwort<span class="req">Pflicht</span></label>
+              <input id="regPassword" type="password" minlength="6" placeholder="Mindestens 6 Zeichen" autocomplete="new-password" required aria-required="true">
+            </div>
+            <button class="btn btn-fire" id="registerBtn" type="submit">Konto erstellen</button>
+            <p class="auth-hint">Danach kommt eine Bestätigungs-Mail: Link darin antippen, dann hier anmelden.</p>
+          </form>
+        </div>
+
+        <div class="auth-card">
+          <h3>Schon Konto? Anmelden</h3>
+          <p class="auth-sub">Mit deiner E-Mail und deinem Passwort bist du in Sekunden wieder drin.</p>
+          <form class="auth-form" id="loginForm">
+            <div class="field">
+              <label for="loginEmail">E-Mail-Adresse<span class="req">Pflicht</span></label>
+              <input id="loginEmail" type="email" placeholder="du@beispiel.de" autocomplete="email" required aria-required="true">
+            </div>
+            <div class="field">
+              <label for="loginPassword">Passwort<span class="req">Pflicht</span></label>
+              <input id="loginPassword" type="password" placeholder="Dein Passwort" autocomplete="current-password" required aria-required="true">
+            </div>
+            <button class="btn btn-fire" id="loginBtn" type="submit">Anmelden</button>
+            <p class="auth-hint">Noch keine Bestätigungs-Mail bekommen? Schau auch im Spam-Ordner nach.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="auth-user" id="authUser" hidden>
+        <div class="auth-avatar" id="authAvatar" aria-hidden="true">?</div>
+        <p class="auth-hello">Angemeldet als <span id="authGamertag">–</span></p>
+        <p class="auth-mail" id="authEmail"></p>
+        <p>Stark! Beim <b>Shooter</b> wird dein Gamertag jetzt automatisch eingetragen – einfach spielen und Score abholen.</p>
+        <div class="auth-actions">
+          <a class="btn btn-fire" href="#shooter">Zum Shooter</a>
+          <button class="btn btn-ghost" id="logoutBtn" type="button">Abmelden</button>
+        </div>
+      </div>
+
+      <p class="auth-msg" id="authMsg" role="status" aria-live="polite" hidden></p>
+    </div>
+
+    <p class="auth-note"><b>Wichtig:</b> Angemeldet sein ändert deine Spieler-Karte nicht automatisch. Karten-Änderungen gehen weiter nur per Anfrage und erst nach Timos Ja – und perverse Bilder kommen nicht auf die Seite.</p>
+  </section>
 
   <section id="was">
     <div class="sec-head">
@@ -1709,7 +1834,7 @@
             <div class="sh-final" id="shFinalScore">0</div>
             <p id="shFinalText">Punkte. Trag dich in die Rangliste ein!</p>
             <form class="sh-entry" id="shEntryForm">
-              <input id="shName" type="text" maxlength="20" autocomplete="off" placeholder="Dein Gamertag" aria-label="Dein Gamertag für die Rangliste">
+              <input id="shName" type="text" maxlength="20" autocomplete="off" placeholder="Dein Gamertag" aria-label="Dein Gamertag für die Rangliste" title="Angemeldet? Dann steht dein Gamertag hier automatisch.">
               <button class="btn btn-fire" id="shSaveBtn" type="submit">Eintragen</button>
             </form>
             <p class="sh-msg" id="shMsg" role="status" aria-live="polite"></p>
@@ -2158,6 +2283,7 @@
     <a href="#clips">Video-Clips</a>
     <a href="#teamabend">Team-Abend</a>
     <a href="#ideen">Noch geiler?</a>
+    <a href="#anmelden">Anmelden</a>
     <a href="#anfrage">Anfrage stellen</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -4078,6 +4204,294 @@
     if (!document.hidden) loadSharedRanks();
   });
   updateHud(GAME_MS);
+})();
+</script>
+
+<script>
+/* ---- Anmelden mit E-Mail (Supabase Auth, REST direkt per fetch) ----
+   Der Publishable Key ist oeffentlich und darf in der Seite stehen.
+   Registrieren: POST /auth/v1/signup (Gamertag in den user_metadata)
+   Anmelden:     POST /auth/v1/token?grant_type=password
+   Abmelden:     POST /auth/v1/logout
+   Die Sitzung bleibt auf diesem Geraet gespeichert, bis man sich
+   abmeldet. Angemeldet traegt der Shooter den Gamertag automatisch
+   in die Ranglisten-Eintragung ein. Karten-Aenderungen bleiben
+   trotzdem nur Anfrage + Timos Ja. */
+(function(){
+  var SUPABASE_URL = "https://ratiyfgsyzyukecfunsz.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_1aZM03D2XlDUHRcbnqrWLw_0JLfOaSI";
+  var STORE_KEY = "bkwng-login";
+
+  var formsBox = document.getElementById("authForms");
+  var userBox = document.getElementById("authUser");
+  var msgEl = document.getElementById("authMsg");
+  var navLink = document.getElementById("navAuthLink");
+  var shooterName = document.getElementById("shName");
+  if (!formsBox || !userBox || !msgEl) return;
+
+  var registerForm = document.getElementById("registerForm");
+  var loginForm = document.getElementById("loginForm");
+  var registerBtn = document.getElementById("registerBtn");
+  var loginBtn = document.getElementById("loginBtn");
+  var logoutBtn = document.getElementById("logoutBtn");
+  var session = null; /* {access_token, refresh_token, expires_at, email, gamertag} */
+
+  function showMsg(text, kind){
+    msgEl.textContent = text;
+    msgEl.className = "auth-msg" + (kind ? " " + kind : "");
+    msgEl.hidden = !text;
+  }
+
+  function gamertagOf(user){
+    var meta = (user && user.user_metadata) || {};
+    var tag = String(meta.gamertag || meta.Gamertag || "").trim();
+    if (tag) return tag.slice(0, 20);
+    var mail = String((user && user.email) || "");
+    return mail ? mail.split("@")[0].slice(0, 20) : "Legende";
+  }
+
+  function saveSession(data){
+    var user = data.user || {};
+    session = {
+      access_token: data.access_token || "",
+      refresh_token: data.refresh_token || "",
+      expires_at: data.expires_at ||
+        Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+      email: user.email || data.email || "",
+      gamertag: data.gamertag || gamertagOf(user)
+    };
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(session)); } catch (e) {}
+    render();
+  }
+
+  function clearSession(){
+    var oldTag = session && session.gamertag;
+    session = null;
+    try { window.localStorage.removeItem(STORE_KEY); } catch (e) {}
+    if (shooterName && oldTag && shooterName.value.trim() === oldTag) {
+      shooterName.value = "";
+    }
+    render();
+  }
+
+  function render(){
+    var loggedIn = !!(session && session.access_token);
+    formsBox.hidden = loggedIn;
+    userBox.hidden = !loggedIn;
+    if (loggedIn) {
+      document.getElementById("authGamertag").textContent = session.gamertag;
+      document.getElementById("authEmail").textContent = session.email;
+      document.getElementById("authAvatar").textContent =
+        (session.gamertag.charAt(0) || "?").toUpperCase();
+      if (navLink) navLink.textContent = "✓ " + session.gamertag;
+      if (shooterName) shooterName.value = session.gamertag.slice(0, 20);
+    } else if (navLink) {
+      navLink.textContent = "Anmelden";
+    }
+  }
+
+  function authRequest(path, body, accessToken){
+    var headers = {
+      "apikey": SUPABASE_KEY,
+      "Content-Type": "application/json"
+    };
+    if (accessToken) headers["Authorization"] = "Bearer " + accessToken;
+    return fetch(SUPABASE_URL + path, {
+      method: "POST",
+      headers: headers,
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function(res){
+      return res.text().then(function(text){
+        var data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch (e) {}
+        if (!res.ok) {
+          var err = new Error(data.error_description || data.msg ||
+            data.message || data.error || ("HTTP " + res.status));
+          err.data = data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function friendlyError(err){
+    var raw = String((err && err.message) || err || "");
+    var low = raw.toLowerCase();
+    if (low.indexOf("invalid login credentials") !== -1)
+      return "E-Mail oder Passwort falsch – bitte nochmal prüfen.";
+    if (low.indexOf("email not confirmed") !== -1)
+      return "Fast! Bitte erst den Link in der Bestätigungs-Mail antippen, dann hier anmelden.";
+    if (low.indexOf("already registered") !== -1 || low.indexOf("already exists") !== -1)
+      return "Für diese E-Mail gibt es schon ein Konto – einfach rechts anmelden.";
+    if (low.indexOf("password") !== -1 && low.indexOf("at least") !== -1)
+      return "Das Passwort ist zu kurz – mindestens 6 Zeichen, Legende.";
+    if (low.indexOf("valid email") !== -1 || low.indexOf("invalid email") !== -1)
+      return "Diese E-Mail-Adresse sieht nicht richtig aus – bitte prüfen.";
+    if (low.indexOf("rate limit") !== -1 || low.indexOf("too many") !== -1)
+      return "Zu viele Versuche hintereinander – kurz warten und nochmal probieren.";
+    if (low.indexOf("failed to fetch") !== -1 || low.indexOf("network") !== -1)
+      return "Keine Verbindung zum Anmelde-Dienst – Internet prüfen und nochmal versuchen.";
+    return "Das hat nicht geklappt (" + raw + "). Bitte nochmal versuchen.";
+  }
+
+  function setBusy(btn, busy, busyText, normalText){
+    btn.disabled = busy;
+    btn.textContent = busy ? busyText : normalText;
+  }
+
+  /* ---- Registrieren ---- */
+  registerForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var gamertag = document.getElementById("regGamertag").value.trim().slice(0, 20);
+    var email = document.getElementById("regEmail").value.trim();
+    var password = document.getElementById("regPassword").value;
+    if (!gamertag || !email || password.length < 6) {
+      showMsg("Bitte Gamertag, E-Mail und ein Passwort mit mindestens 6 Zeichen eintragen.", "error");
+      return;
+    }
+    setBusy(registerBtn, true, "Konto wird erstellt …", "Konto erstellen");
+    showMsg("", "");
+    authRequest("/auth/v1/signup?redirect_to=" +
+        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/#anmelden"), {
+      email: email,
+      password: password,
+      data: { gamertag: gamertag },
+      user_metadata: { gamertag: gamertag }
+    }).then(function(data){
+      setBusy(registerBtn, false, "", "Konto erstellen");
+      document.getElementById("regPassword").value = "";
+      if (data.access_token) {
+        saveSession(data);
+        showMsg("Willkommen in der GmbH, " + session.gamertag +
+          "! Du bist angemeldet – dein Gamertag steht beim Shooter schon bereit.", "success");
+      } else if (data.user && Array.isArray(data.user.identities) &&
+                 data.user.identities.length === 0) {
+        showMsg("Für diese E-Mail gibt es schon ein Konto – einfach rechts anmelden.", "info");
+        document.getElementById("loginEmail").value = email;
+      } else {
+        showMsg("Fast geschafft, " + gamertag + "! Wir haben dir eine Bestätigungs-Mail an " +
+          email + " geschickt. Tipp den Link darin an (auch wenn danach eine komische Seite kommt) " +
+          "und melde dich dann hier rechts an.", "success");
+        document.getElementById("loginEmail").value = email;
+        document.getElementById("loginPassword").focus();
+      }
+    }).catch(function(err){
+      setBusy(registerBtn, false, "", "Konto erstellen");
+      showMsg(friendlyError(err), "error");
+    });
+  });
+
+  /* ---- Anmelden ---- */
+  loginForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email = document.getElementById("loginEmail").value.trim();
+    var password = document.getElementById("loginPassword").value;
+    if (!email || !password) {
+      showMsg("Bitte E-Mail und Passwort eintragen.", "error");
+      return;
+    }
+    setBusy(loginBtn, true, "Anmelden läuft …", "Anmelden");
+    showMsg("", "");
+    authRequest("/auth/v1/token?grant_type=password", {
+      email: email,
+      password: password
+    }).then(function(data){
+      setBusy(loginBtn, false, "", "Anmelden");
+      document.getElementById("loginPassword").value = "";
+      saveSession(data);
+      showMsg("Willkommen zurück, " + session.gamertag +
+        "! Du bist angemeldet – ab zum Shooter, dein Gamertag steht schon drin.", "success");
+    }).catch(function(err){
+      setBusy(loginBtn, false, "", "Anmelden");
+      showMsg(friendlyError(err), "error");
+    });
+  });
+
+  /* ---- Abmelden ---- */
+  logoutBtn.addEventListener("click", function(){
+    var token = session && session.access_token;
+    var tag = session && session.gamertag;
+    setBusy(logoutBtn, true, "Abmelden läuft …", "Abmelden");
+    var done = function(){
+      setBusy(logoutBtn, false, "", "Abmelden");
+      clearSession();
+      showMsg("Abgemeldet" + (tag ? ", " + tag : "") +
+        ". Bis zum nächsten Drop – Bauen bleibt verboten!", "info");
+    };
+    if (token) {
+      authRequest("/auth/v1/logout", null, token).then(done, done);
+    } else {
+      done();
+    }
+  });
+
+  /* ---- Sitzung wiederherstellen ---- */
+  function restoreFromStorage(){
+    var raw = null;
+    try { raw = window.localStorage.getItem(STORE_KEY); } catch (e) {}
+    if (!raw) { render(); return; }
+    var stored = null;
+    try { stored = JSON.parse(raw); } catch (e) {}
+    if (!stored || !stored.access_token) { render(); return; }
+    var now = Math.floor(Date.now() / 1000);
+    if (stored.expires_at && stored.expires_at > now + 60) {
+      session = stored;
+      render();
+      return;
+    }
+    if (!stored.refresh_token) { clearSession(); return; }
+    /* Abgelaufen: mit Refresh-Token erneuern, sonst abmelden. */
+    authRequest("/auth/v1/token?grant_type=refresh_token", {
+      refresh_token: stored.refresh_token
+    }).then(function(data){
+      if (!data.user) data.user = { email: stored.email,
+        user_metadata: { gamertag: stored.gamertag } };
+      saveSession(data);
+    }).catch(function(){
+      clearSession();
+      showMsg("Deine Anmeldung ist abgelaufen – bitte einfach nochmal anmelden.", "info");
+    });
+  }
+
+  /* Rückkehr aus der Bestätigungs-Mail: Tokens stehen im Hash. */
+  function restoreFromHash(){
+    var hash = window.location.hash || "";
+    if (hash.indexOf("access_token=") === -1) return false;
+    var params = {};
+    hash.replace(/^#/, "").split("&").forEach(function(pair){
+      var kv = pair.split("=");
+      if (kv[0]) params[decodeURIComponent(kv[0])] =
+        decodeURIComponent((kv[1] || "").replace(/\+/g, " "));
+    });
+    if (!params.access_token) return false;
+    try { window.history.replaceState(null, "", "#anmelden"); } catch (e) {}
+    fetch(SUPABASE_URL + "/auth/v1/user", {
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + params.access_token
+      }
+    }).then(function(res){
+      if (!res.ok) throw new Error("user");
+      return res.json();
+    }).then(function(user){
+      saveSession({
+        access_token: params.access_token,
+        refresh_token: params.refresh_token || "",
+        expires_at: params.expires_at ? parseInt(params.expires_at, 10) : 0,
+        expires_in: params.expires_in ? parseInt(params.expires_in, 10) : 3600,
+        user: user
+      });
+      showMsg("E-Mail bestätigt – willkommen in der GmbH, " + session.gamertag +
+        "! Du bist angemeldet.", "success");
+    }).catch(function(){
+      showMsg("E-Mail bestätigt! Jetzt einfach hier mit E-Mail und Passwort anmelden.", "success");
+      render();
+    });
+    return true;
+  }
+
+  if (!restoreFromHash()) restoreFromStorage();
 })();
 </script>
 </body>
