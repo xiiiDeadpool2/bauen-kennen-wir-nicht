@@ -646,6 +646,36 @@
   }
   .player-facts dd{color:var(--text);font-weight:600;font-size:.95rem;text-align:right}
 
+
+  /* ---- Rank-Badge + Karte anpassen (nur auf Anfrage) ---- */
+  .rank-line{margin-top:12px}
+  .rank-badge{
+    display:inline-flex;align-items:center;gap:7px;padding:6px 15px;border-radius:999px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;font-size:.95rem;color:var(--muted);
+    border:1px dashed rgba(216,191,169,.55);background:rgba(10,5,3,.5);
+  }
+  .rank-badge.rank-bronze{color:#f0b27a;border:1px solid rgba(205,127,50,.8);background:rgba(120,53,15,.35);box-shadow:0 0 16px rgba(205,127,50,.3)}
+  .rank-badge.rank-silber{color:#e5e7eb;border:1px solid rgba(209,213,219,.8);background:rgba(75,85,99,.35);box-shadow:0 0 16px rgba(209,213,219,.28)}
+  .rank-badge.rank-gold{color:#ffe9b0;border:1px solid rgba(255,194,28,.85);background:rgba(146,64,14,.38);box-shadow:0 0 18px rgba(255,194,28,.38)}
+  .rank-badge.rank-platin{color:#a5f3fc;border:1px solid rgba(103,232,249,.75);background:rgba(14,116,144,.32);box-shadow:0 0 16px rgba(103,232,249,.3)}
+  .rank-badge.rank-diamant{color:#cffafe;border:1px solid rgba(34,211,238,.9);background:rgba(8,145,178,.38);box-shadow:0 0 20px rgba(34,211,238,.45)}
+  .rank-badge.rank-elite{color:#ddd6fe;border:1px solid rgba(167,139,250,.85);background:rgba(76,29,149,.4);box-shadow:0 0 18px rgba(139,92,246,.42)}
+  .rank-badge.rank-champion{color:#fecdd3;border:1px solid rgba(251,113,133,.85);background:rgba(136,19,55,.4);box-shadow:0 0 18px rgba(244,63,94,.42)}
+  .rank-badge.rank-unreal{color:#fff;border:1px solid rgba(240,171,252,.9);background:linear-gradient(90deg,rgba(124,58,237,.55),rgba(219,39,119,.55),rgba(255,106,0,.5));box-shadow:0 0 22px rgba(217,70,239,.5)}
+  .card-edit{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;
+    padding:9px 18px;border-radius:12px;text-decoration:none;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1rem;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--fire2);
+    background:rgba(255,106,0,.10);border:1px solid rgba(255,140,40,.5);
+    transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  .card-edit:hover{background:linear-gradient(180deg,#ff8a1e,#e63e00);color:#fff8f0;transform:translateY(-2px)}
+  .card-edit:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .edit-preview-rank{margin-top:14px}
+  .edit-preview-note{color:var(--dim);font-size:.9rem;margin:14px 18px 0}
+
   .vr-box{
     max-width:760px;margin:0 auto;text-align:center;
     background:
@@ -1242,6 +1272,7 @@
       <a href="#start">Start</a>
       <a href="#lobby">Lobby</a>
       <a href="#spieler">Spieler</a>
+      <a href="#karte-anpassen">Karte anpassen</a>
       <a href="#regeln">Regeln</a>
       <a href="#test">Bau-Test</a>
       <a href="#siege">Siege</a>
@@ -1372,7 +1403,7 @@
     <div class="sec-head">
       <h2>Unsere <span class="fire-text">Spieler</span></h2>
       <div class="rule"></div>
-      <p>Das Fortnite-Team der GmbH für Zero Build. Aufgenommen wird nur, wen Timo nach der Anfrage freigibt – Bauen bleibt trotzdem verboten.</p>
+      <p>Das Fortnite-Team der GmbH für Zero Build. Aufgenommen wird nur, wen Timo nach der Anfrage freigibt – Bauen bleibt trotzdem verboten. Jede Karte zeigt ihren Rank – aktuell steht er noch überall auf „noch offen“, bis Timo ihn einträgt.</p>
     </div>
 
     <div class="roster">
@@ -1382,6 +1413,7 @@
         <div class="avatar" aria-hidden="true">T</div>
         <h3>Timo</h3>
         <span class="role">Admin &amp; Geschäftsführer</span>
+        <p class="rank-line"><span class="rank-badge rank-offen">◆ Rank: noch offen</span></p>
         <p>Chef der GmbH, Squad-Leader und dein Ansprechpartner. Er prüft jede Anfrage und entscheidet, wer in die Fortnite-Lobby kommt.</p>
         <div class="meters" aria-label="Timos Stärken">
           <div class="meter"><span class="m-lbl">Aim</span><span class="m-bar"><span class="m-fill" style="display:block;width:95%"></span></span><span class="m-val">95</span></div>
@@ -1390,6 +1422,7 @@
           <div class="meter zero"><span class="m-lbl">Bauen</span><span class="m-bar"><span class="m-fill" style="display:block;width:2%"></span></span><span class="m-val">0</span></div>
         </div>
         <p class="price">Preis: <b>Unbezahlbar</b></p>
+        <a class="card-edit" href="#karte-anpassen" data-edit-player="Timo">✎ Karte anpassen anfragen</a>
       </article>
       <article class="skin-card legendary">
         <p class="rarity">Legendär – Gold &amp; Feuer</p>
@@ -1399,9 +1432,11 @@
         </div>
         <h3>DerWahreDeadpool</h3>
         <span class="role">Sniper · Angenommen</span>
+        <p class="rank-line"><span class="rank-badge rank-offen">◆ Rank: noch offen</span></p>
         <p>Von Timo angenommen und jetzt Teil der GmbH: Sniper auf der PlayStation, Aim wie ein Laser. Bauen? Nie im Leben.</p>
         <dl class="player-facts" aria-label="Angaben von DerWahreDeadpool">
           <div><dt>Stil</dt><dd>Legendär – Gold &amp; Feuer</dd></div>
+          <div><dt>Rank</dt><dd>Noch offen</dd></div>
           <div><dt>Modus</dt><dd>Zero Build Battle Royale</dd></div>
           <div><dt>Rolle</dt><dd>Sniper – Aim wie ein Laser</dd></div>
           <div><dt>Plattform</dt><dd>PlayStation</dd></div>
@@ -1409,6 +1444,7 @@
           <div><dt>Bauen</dt><dd>Nie im Leben</dd></div>
         </dl>
         <p class="price">Status: <b>Angenommen</b></p>
+        <a class="card-edit" href="#karte-anpassen" data-edit-player="DerWahreDeadpool">✎ Karte anpassen anfragen</a>
       </article>
       <article class="skin-card epic">
         <p class="rarity">Schlichter Profi-Style · Neu dabei</p>
@@ -1419,9 +1455,11 @@
         </div>
         <h3>Demonhearth5</h3>
         <span class="role">Rusher · Angenommen</span>
+        <p class="rank-line"><span class="rank-badge rank-offen">◆ Rank: noch offen</span></p>
         <p>Von Timo angenommen und jetzt Teil der GmbH: Rusher auf der PlayStation, immer nach vorne. Bauen? Was ist Bauen?</p>
         <dl class="player-facts" aria-label="Angaben von Demonhearth5">
           <div><dt>Stil</dt><dd>Schlichter Profi-Style</dd></div>
+          <div><dt>Rank</dt><dd>Noch offen</dd></div>
           <div><dt>Modus</dt><dd>Zero Build Battle Royale</dd></div>
           <div><dt>Rolle</dt><dd>Rusher – immer nach vorne</dd></div>
           <div><dt>Plattform</dt><dd>PlayStation</dd></div>
@@ -1429,6 +1467,7 @@
           <div><dt>Bauen</dt><dd>Was ist Bauen?</dd></div>
         </dl>
         <p class="price">Status: <b>Angenommen</b></p>
+        <a class="card-edit" href="#karte-anpassen" data-edit-player="Demonhearth5">✎ Karte anpassen anfragen</a>
       </article>
       <article class="skin-card legendary">
         <p class="rarity">Goldketten-Style</p>
@@ -1439,9 +1478,11 @@
         </div>
         <h3>Weißbrot420</h3>
         <span class="role">Support · Angenommen</span>
+        <p class="rank-line"><span class="rank-badge rank-offen">◆ Rank: noch offen</span></p>
         <p>Von Timo angenommen und jetzt Teil der GmbH: Support auf der PlayStation, heilt, belebt wieder und hält das Team zusammen. Bauen? Was ist Bauen?</p>
         <dl class="player-facts" aria-label="Angaben von Weißbrot420">
           <div><dt>Stil</dt><dd>Goldketten-Style</dd></div>
+          <div><dt>Rank</dt><dd>Noch offen</dd></div>
           <div><dt>Modus</dt><dd>Zero Build Battle Royale</dd></div>
           <div><dt>Rolle</dt><dd>Support – Heilen &amp; Wiederbeleben</dd></div>
           <div><dt>Plattform</dt><dd>PlayStation</dd></div>
@@ -1449,9 +1490,135 @@
           <div><dt>Bauen</dt><dd>Was ist Bauen?</dd></div>
         </dl>
         <p class="price">Status: <b>Angenommen</b></p>
+        <a class="card-edit" href="#karte-anpassen" data-edit-player="Weißbrot420">✎ Karte anpassen anfragen</a>
       </article>
     </div>
-    <p class="roster-note">Weitere Spieler erscheinen hier, sobald Timo ihre Anfrage angenommen hat.</p>
+    <p class="roster-note">Weitere Spieler erscheinen hier, sobald Timo ihre Anfrage angenommen hat. Deine Karte soll anders aussehen – Rank, Stil, Rolle oder Bild? <a href="#karte-anpassen" style="color:var(--fire2);font-weight:600">Änderung anfragen</a> – geändert wird nur, wenn Timo Ja sagt.</p>
+  </section>
+
+  <section id="karte-anpassen">
+    <div class="sec-head">
+      <h2>Karte <span class="fire-text">anpassen</span></h2>
+      <div class="rule"></div>
+      <p>Nur für angenommene Spieler – und nur auf Anfrage: Rank, Stil/Farbe, Rolle oder ein neues Bild für deine Spieler-Karte wünschst du dir hier. <b>Nichts ändert sich automatisch.</b> Die Anfrage geht per E-Mail an Timo, er entscheidet Ja oder Nein – erst bei Ja wird deine Karte auf der Website angepasst.</p>
+    </div>
+
+    <ol class="steps">
+      <li><span class="no">1</span><b>Wunsch auswählen</b>Gamertag eintragen und auswählen, was sich ändern soll: Rank (ehrlich!), Stil/Farbe, Rolle oder neues Bild.</li>
+      <li><span class="no">2</span><b>Anfrage absenden</b>Dein Wunsch geht per E-Mail an Timo, ein neues Bild als Anhang. Die Vorschau rechts zeigt nur, wie es aussehen könnte.</li>
+      <li><span class="no">3</span><b>Timo entscheidet</b>Ja heißt: Deine Karte wird angepasst. Nein heißt: Karte bleibt, wie sie ist. Null Gnade, auch beim Rank.</li>
+    </ol>
+
+    <div class="join-box">
+      <form id="editForm" action="https://formsubmit.co/weltintimo7@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="Karte anpassen – BAUEN? KENNEN WIR NICHT GMBH">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" id="eNext" value="https://bauen-kennen-wir-nicht.vercel.app/?karte=gesendet#karte-anpassen">
+      <input type="hidden" name="Bilddatei" id="eBilddatei" value="Kein neues Bild">
+      <input type="hidden" name="Entscheidung" value="Nur auf Anfrage: Timo entscheidet Ja oder Nein. Erst bei Ja wird die Spieler-Karte auf der Website angepasst, nichts ändert sich automatisch.">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="honest-note"><strong>So geht's:</strong> „Änderung anfragen“ schickt deinen Wunsch über den Formular-Dienst FormSubmit per E-Mail an Timo – ein neues Bild als Anhang, große Handy-Fotos werden vorher automatisch verkleinert. <strong>Wichtig:</strong> Deine Karte ändert sich dadurch noch nicht. Erst wenn Timo Ja sagt, trägt er Rank, Stil, Rolle oder Bild auf der Website ein. Beim Rank gilt: ehrlich angeben, was du im Spiel hast – Unreal wünschen zählt nicht.</p>
+
+      <div class="join-layout">
+        <div class="join-grid">
+          <div class="field full">
+            <label for="eName">Dein Fortnite-Gamertag<span class="req">Pflicht</span></label>
+            <input id="eName" name="Fortnite-Gamertag" type="text" maxlength="40" placeholder="z. B. DerWahreDeadpool" autocomplete="off" list="ePlayers" required aria-required="true">
+            <datalist id="ePlayers">
+              <option value="Timo"></option>
+              <option value="DerWahreDeadpool"></option>
+              <option value="Demonhearth5"></option>
+              <option value="Weißbrot420"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="eRank">Gewünschter Rank</label>
+            <select id="eRank" name="Gewünschter Rank">
+              <option selected>Keine Änderung</option>
+              <option>Bronze</option>
+              <option>Silber</option>
+              <option>Gold</option>
+              <option>Platin</option>
+              <option>Diamant</option>
+              <option>Elite</option>
+              <option>Champion</option>
+              <option>Unreal</option>
+              <option>Noch offen / Rank entfernen</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eStyle">Gewünschter Stil / Farbe</label>
+            <select id="eStyle" name="Gewünschter Stil/Farbe">
+              <option selected>Keine Änderung</option>
+              <option>Legendär – Gold &amp; Feuer</option>
+              <option>Episch – Storm-Lila</option>
+              <option>Selten – Loot-Cyan</option>
+              <option>Rot-Schwarz Masken-Style</option>
+              <option>Totenkopf-Style</option>
+              <option>Goldketten-Style</option>
+              <option>Neon-Style</option>
+              <option>Schlichter Profi-Style</option>
+              <option>Eigene Farbe (unten beschreiben)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eRole">Gewünschte Rolle</label>
+            <select id="eRole" name="Gewünschte Rolle">
+              <option selected>Keine Änderung</option>
+              <option>Rusher – immer nach vorne</option>
+              <option>Sniper – Aim wie ein Laser</option>
+              <option>Support – Heilen &amp; Wiederbeleben</option>
+              <option>Loot-Scout – findet alles</option>
+              <option>Ansagen &amp; Rotation</option>
+              <option>Clutcher – rettet die Runde</option>
+            </select>
+          </div>
+          <div class="field full">
+            <span id="eImageLabel" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;color:var(--fire2)">Neues Bild (freiwillig)</span>
+            <label class="upload-box" id="editUploadBox" aria-labelledby="eImageLabel">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
+              <span class="up-title">Neues Bild auswählen</span>
+              <span class="up-sub">Nur wenn dein Karten-Bild wechseln soll. Wird als Anhang an Timo geschickt – große Handy-Fotos verkleinert die Seite vorher automatisch.</span>
+              <span class="up-file" id="editFileName">Kein neues Bild – dein altes bleibt</span>
+              <input id="eImage" name="attachment" type="file" accept="image/*,.heic,.heif" aria-label="Neues Bild für deine Spieler-Karte auswählen (freiwillig)">
+            </label>
+            <button class="remove-img-btn" id="removeEditImgBtn" type="button" hidden>Bild entfernen</button>
+          </div>
+          <div class="field full">
+            <label for="eMsg">Sonstige Änderungswünsche (freiwillig)</label>
+            <input id="eMsg" name="Sonstige Änderungswünsche" type="text" maxlength="200" placeholder="z. B. Stärke ändern, Plattform jetzt PC, eigene Farbe: Neon-Grün …" autocomplete="off">
+          </div>
+        </div>
+
+        <aside class="request-preview" aria-label="Vorschau deiner angepassten Karte">
+          <p class="preview-rarity" id="editPreviewStyle">Vorschau · Noch nicht live</p>
+          <div class="preview-img-wrap" id="editPreviewWrap">
+            <span class="ph" id="editPreviewPlaceholder" aria-hidden="true">?</span>
+            <img id="ePreview" alt="Vorschau deines neuen Karten-Bildes" hidden>
+          </div>
+          <h3 id="editPreviewName">Dein Gamertag</h3>
+          <p class="edit-preview-rank"><span class="rank-badge rank-offen" id="editPreviewRank">◆ Rank: noch offen</span></p>
+          <p class="preview-meta" id="editPreviewMeta">Wähl links Rank, Stil oder Rolle aus – hier siehst du, wie deine Karte aussehen könnte.</p>
+          <ul class="checklist" id="editChecklist">
+            <li data-check="name"><span class="check-dot">○</span>Gamertag eingetragen</li>
+            <li data-check="change"><span class="check-dot">○</span>Mindestens eine Änderung ausgewählt</li>
+          </ul>
+          <p class="edit-preview-note">Diese Vorschau ändert nichts an deiner echten Karte. Live geht die Änderung erst, wenn Timo deine Anfrage mit Ja absegnet.</p>
+        </aside>
+      </div>
+
+      <div class="join-actions">
+        <button class="btn btn-fire" id="editSendBtn" type="submit" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <span id="editSendLabel">Änderung anfragen</span>
+        </button>
+        <span class="join-note">Anfragen geht mit Gamertag plus mindestens einer Änderung. Der Wunsch landet per E-Mail bei Timo – deine Karte bleibt so lange unverändert, bis er Ja sagt.</span>
+      </div>
+      <p class="missing-note" id="editMissing" role="status" aria-live="polite" style="margin:14px 0 0"></p>
+      <p class="send-status" id="editStatus" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
   </section>
 
   <section id="regeln">
@@ -2151,6 +2318,10 @@
         <p>Nur angenommene Spieler schicken Clips ein: oben bei „Video-Clips“ Gamertag eintragen, Video auswählen (maximal 9 MB) und auf „Clip einschicken“ tippen. Der Clip geht per E-Mail an Timo, er entscheidet Ja oder Nein. Erst bei Ja wird dein Clip hier auf der Website angezeigt, mit Video-Player für alle. Bei Nein einfach einen besseren Clip einschicken.</p>
       </details>
       <details>
+        <summary>Kann ich meine Spieler-Karte anpassen lassen?</summary>
+        <p>Ja – aber nur auf Anfrage und nur als angenommener Spieler: oben bei „Karte anpassen“ Gamertag eintragen und Rank, Stil/Farbe, Rolle oder ein neues Bild auswählen. Die Anfrage geht per E-Mail an Timo, er entscheidet Ja oder Nein. Nichts ändert sich automatisch – erst bei seinem Ja wird deine Karte angepasst. Aktuell steht der Rank auf allen Karten noch auf „noch offen“.</p>
+      </details>
+      <details>
         <summary>Warum wird der Bildschirmrand lila?</summary>
         <p>Das ist der Storm! Je weiter du nach unten scrollst, desto näher kommt er – wie im Spiel. Unten rechts schaltest du ihn an und aus: Bei „Storm: An“ hörst du dazu leise Wind und Donner, bei „Storm: Aus“ ist er weg.</p>
       </details>
@@ -2170,6 +2341,7 @@
   <nav class="foot-nav" aria-label="Fußzeilen-Navigation">
     <a href="#start">Start</a>
     <a href="#spieler">Spieler</a>
+    <a href="#karte-anpassen">Karte anpassen</a>
     <a href="#regeln">Regeln</a>
     <a href="#test">Bau-Test</a>
     <a href="#siege">Siege</a>
@@ -2706,8 +2878,8 @@
     });
   }
 
-  function attachmentName(){
-    var base = (fName.value.trim() || "spieler")
+  function attachmentName(nameOverride){
+    var base = ((nameOverride || fName.value).trim() || "spieler")
       .replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
       .replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue")
       .replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || "spieler";
@@ -2720,7 +2892,7 @@
        - eine neue File  -> verkleinertes Bild
        - die Originaldatei -> schon klein genug, unveraendert senden
        - null            -> Verkleinern ging nicht (Aufrufer entscheidet) */
-  function shrinkImage(file){
+  function shrinkImage(file, nameOverride){
     return loadImageSource(file).then(function(loaded){
       var source = loaded.source || loaded;
       var w = loaded.width || source.width;
@@ -2770,7 +2942,7 @@
               /^image\/(jpeg|png|webp|gif)$/.test(file.type || "")){
             return file;
           }
-          var name = attachmentName();
+          var name = attachmentName(nameOverride);
           try { return new File([blob], name, {type: "image/jpeg"}); }
           catch (err) { blob.name = name; return blob; }
         });
@@ -2781,15 +2953,16 @@
 
   /* Verkleinertes Bild in das echte Datei-Feld legen und pruefen, ob
      es wirklich drinliegt (Android Chrome inklusive). */
-  function swapIntoImageInput(file){
+  function swapIntoInput(input, file){
     try {
       var dt = new DataTransfer();
       dt.items.add(file);
-      fImage.files = dt.files;
-      var now = fImage.files && fImage.files[0];
+      input.files = dt.files;
+      var now = input.files && input.files[0];
       return !!now && now.size === file.size && now.name === file.name;
     } catch (err) { return false; }
   }
+  function swapIntoImageInput(file){ return swapIntoInput(fImage, file); }
 
   function joinSendError(text){
     sending = false;
@@ -2983,6 +3156,213 @@
     window.setTimeout(function(){ clipForm.submit(); }, 350);
   });
 
+
+
+  /* ---- Karte anpassen: nur auf Anfrage, Timo entscheidet ----
+     Wie Anfrage/Clip als NATIVER multipart-POST per FormSubmit an Timo
+     (Betreff "Karte anpassen – ..."), neues Bild optional als Anhang
+     und vorher verkleinert. Die Vorschau aendert nichts an der echten
+     Karte; live geht eine Aenderung erst nach Timos Ja. */
+  var editForm = document.getElementById("editForm");
+  var eName = document.getElementById("eName");
+  var eRank = document.getElementById("eRank");
+  var eStyle = document.getElementById("eStyle");
+  var eRole = document.getElementById("eRole");
+  var eImage = document.getElementById("eImage");
+  var eMsg = document.getElementById("eMsg");
+  var editUploadBox = document.getElementById("editUploadBox");
+  var editFileName = document.getElementById("editFileName");
+  var removeEditImgBtn = document.getElementById("removeEditImgBtn");
+  var editSendBtn = document.getElementById("editSendBtn");
+  var editSendLabel = document.getElementById("editSendLabel");
+  var editMissing = document.getElementById("editMissing");
+  var editStatus = document.getElementById("editStatus");
+  var editPreviewName = document.getElementById("editPreviewName");
+  var editPreviewRank = document.getElementById("editPreviewRank");
+  var editPreviewMeta = document.getElementById("editPreviewMeta");
+  var editPreviewStyle = document.getElementById("editPreviewStyle");
+  var editPreviewWrap = document.getElementById("editPreviewWrap");
+  var editPreviewPlaceholder = document.getElementById("editPreviewPlaceholder");
+  var ePreview = document.getElementById("ePreview");
+  var editSending = false;
+  var editSentOk = false;
+  var editPreviewUrl = null;
+  var RANK_CLASSES = {
+    "Bronze": "rank-bronze", "Silber": "rank-silber", "Gold": "rank-gold",
+    "Platin": "rank-platin", "Diamant": "rank-diamant", "Elite": "rank-elite",
+    "Champion": "rank-champion", "Unreal": "rank-unreal"
+  };
+
+  function editFile(){ return (eImage.files && eImage.files[0]) || null; }
+  function setEditStatus(kind, text){
+    editStatus.hidden = false;
+    editStatus.className = "send-status " + kind;
+    editStatus.textContent = text;
+  }
+  function updateEdit(){
+    var file = editFile();
+    var nameOk = eName.value.trim().length > 0;
+    var rankChange = eRank.value !== "Keine Änderung";
+    var styleChange = eStyle.value !== "Keine Änderung";
+    var roleChange = eRole.value !== "Keine Änderung";
+    var changeOk = rankChange || styleChange || roleChange || !!file || eMsg.value.trim().length > 0;
+
+    editPreviewName.textContent = nameOk ? eName.value.trim() : "Dein Gamertag";
+    editPreviewPlaceholder.textContent = nameOk ? eName.value.trim().charAt(0).toUpperCase() : "?";
+    if (rankChange && RANK_CLASSES[eRank.value]){
+      editPreviewRank.className = "rank-badge " + RANK_CLASSES[eRank.value];
+      editPreviewRank.textContent = "◆ Rank: " + eRank.value;
+    } else {
+      editPreviewRank.className = "rank-badge rank-offen";
+      editPreviewRank.textContent = "◆ Rank: noch offen";
+    }
+    editPreviewStyle.textContent = styleChange ? eStyle.value + " · Vorschau" : "Vorschau · Noch nicht live";
+    var meta = [];
+    if (roleChange) meta.push("Rolle: " + eRole.value);
+    if (styleChange) meta.push("Stil: " + eStyle.value);
+    if (file) meta.push("Neues Bild ausgewählt");
+    editPreviewMeta.textContent = meta.length
+      ? meta.join(" · ") + " – so könnte deine Karte aussehen, wenn Timo Ja sagt."
+      : "Wähl links Rank, Stil oder Rolle aus – hier siehst du, wie deine Karte aussehen könnte.";
+
+    editUploadBox.classList.toggle("has-image", !!file);
+    editFileName.textContent = file
+      ? file.name + " (" + fmtSize(file.size) + ")"
+      : "Kein neues Bild – dein altes bleibt";
+    removeEditImgBtn.hidden = !file;
+    if (file){
+      if (editPreviewUrl) URL.revokeObjectURL(editPreviewUrl);
+      editPreviewUrl = URL.createObjectURL(file);
+      ePreview.onerror = function(){
+        ePreview.hidden = true;
+        editPreviewPlaceholder.hidden = false;
+        editPreviewWrap.classList.remove("has-image");
+      };
+      ePreview.onload = function(){
+        ePreview.hidden = false;
+        editPreviewPlaceholder.hidden = true;
+        editPreviewWrap.classList.add("has-image");
+      };
+      ePreview.src = editPreviewUrl;
+    } else {
+      ePreview.hidden = true;
+      ePreview.removeAttribute("src");
+      editPreviewPlaceholder.hidden = false;
+      editPreviewWrap.classList.remove("has-image");
+      if (editPreviewUrl){ URL.revokeObjectURL(editPreviewUrl); editPreviewUrl = null; }
+    }
+
+    var items = document.querySelectorAll("#editChecklist li");
+    items.forEach(function(li){
+      var done = li.getAttribute("data-check") === "name" ? nameOk : changeOk;
+      li.classList.toggle("done", done);
+      li.querySelector(".check-dot").textContent = done ? "✓" : "○";
+    });
+
+    editSendBtn.disabled = editSending || editSentOk || !nameOk || !changeOk;
+    if (!nameOk && !changeOk) editMissing.textContent = "Noch fehlt: dein Gamertag und mindestens eine Änderung (Rank, Stil, Rolle, Bild oder Wunsch).";
+    else if (!nameOk) editMissing.textContent = "Noch fehlt: dein Gamertag.";
+    else if (!changeOk) editMissing.textContent = "Noch fehlt: mindestens eine Änderung – wähl Rank, Stil oder Rolle, ein neues Bild oder schreib deinen Wunsch auf.";
+    else if (!editSentOk) editMissing.textContent = "Alles da! „Änderung anfragen“ schickt deinen Wunsch per E-Mail an Timo – geändert wird erst nach seinem Ja.";
+    else editMissing.textContent = "";
+  }
+  function resetEditSent(){
+    if (editSentOk && !editSending){
+      editSentOk = false;
+      editSendLabel.textContent = "Änderung anfragen";
+      editStatus.hidden = true;
+    }
+  }
+  [eName, eMsg].forEach(function(el){
+    el.addEventListener("input", function(){ resetEditSent(); updateEdit(); });
+  });
+  [eRank, eStyle, eRole, eImage].forEach(function(el){
+    el.addEventListener("change", function(){ resetEditSent(); updateEdit(); });
+  });
+  removeEditImgBtn.addEventListener("click", function(){
+    eImage.value = "";
+    resetEditSent();
+    updateEdit();
+  });
+  /* Knopf auf jeder Spieler-Karte: Gamertag gleich vorausfuellen. */
+  document.querySelectorAll("[data-edit-player]").forEach(function(link){
+    link.addEventListener("click", function(){
+      eName.value = link.getAttribute("data-edit-player");
+      resetEditSent();
+      updateEdit();
+    });
+  });
+  updateEdit();
+
+  /* Rueckkehr vom Form-POST (?karte=gesendet): Erfolg anzeigen. */
+  (function(){
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("karte") === "gesendet"){
+        editSentOk = true;
+        editSendLabel.textContent = "Anfrage gesendet ✓";
+        setEditStatus("success", "Gesendet! Deine Änderungs-Anfrage ist per E-Mail an Timo raus. Deine Karte bleibt unverändert, bis er Ja sagt – dann trägt er Rank, Stil, Rolle oder Bild hier auf der Website ein.");
+        updateEdit();
+        if (window.history && window.history.replaceState){
+          window.history.replaceState(null, "", "#karte-anpassen");
+        }
+      }
+    } catch (err) {}
+  })();
+
+  function editSendError(text){
+    editSending = false;
+    editSendLabel.textContent = "Änderung anfragen";
+    editSendBtn.disabled = false;
+    setEditStatus("error", text);
+  }
+  function submitEditForm(file, inInput){
+    var eBilddatei = document.getElementById("eBilddatei");
+    if (eBilddatei){
+      eBilddatei.value = file
+        ? file.name + " (Anhang: " + inInput.name + ", " + fmtSize(inInput.size) + ")"
+        : "Kein neues Bild";
+    }
+    var nextInput = document.getElementById("eNext");
+    if (nextInput) nextInput.value = "https://bauen-kennen-wir-nicht.vercel.app/?karte=gesendet#karte-anpassen";
+    editForm.method = "POST";
+    editForm.enctype = "multipart/form-data";
+    editForm.action = "https://formsubmit.co/" + FORMSUBMIT_EMAIL;
+    editSendLabel.textContent = "Wird gesendet …";
+    setEditStatus("sending", "Deine Änderungs-Anfrage wird per E-Mail an Timo gesendet … Die Seite lädt kurz neu, bitte nicht schließen.");
+    window.setTimeout(function(){ editForm.submit(); }, 350);
+  }
+
+  editForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (editSending || editSentOk || editSendBtn.disabled) return;
+    var file = editFile();
+    editSending = true;
+    editSendBtn.disabled = true;
+    if (!file){ submitEditForm(null, null); return; }
+    editSendLabel.textContent = "Bild wird vorbereitet …";
+    setEditStatus("sending", "Dein neues Bild wird verkleinert und deine Anfrage an Timo gesendet … Die Seite lädt dafür gleich kurz neu – bitte nicht schließen.");
+    shrinkImage(file, eName.value).then(function(prepared){
+      if (prepared && prepared !== file && !swapIntoInput(eImage, prepared)){
+        if (file.size > ATTACHMENT_MAX_BYTES){
+          editSendError("Dein Bild ist zu groß und konnte auf diesem Gerät nicht verkleinert werden – die Anfrage wurde NICHT ohne Bild abgeschickt. Bitte ein kleineres Bild auswählen (JPG oder PNG, maximal 9 MB) und noch einmal anfragen.");
+          return;
+        }
+      }
+      if (!prepared && file.size > ATTACHMENT_MAX_BYTES){
+        editSendError("Dein Bild ist größer als 9 MB und konnte auf diesem Gerät nicht verkleinert werden – die Anfrage wurde NICHT ohne Bild abgeschickt. Bitte ein kleineres Bild auswählen (JPG oder PNG) und noch einmal anfragen.");
+        return;
+      }
+      var inInput = eImage.files && eImage.files[0];
+      if (!inInput || !inInput.size){
+        editSendError("Das Bild konnte nicht übernommen werden – die Anfrage wurde NICHT abgeschickt. Bitte das Bild noch einmal auswählen und erneut anfragen.");
+        return;
+      }
+      submitEditForm(file, inInput);
+    }).catch(function(){
+      editSendError("Senden hat nicht geklappt – deine Anfrage ist NICHT bei Timo angekommen. Prüf deine Internetverbindung und versuch es noch einmal.");
+    });
+  });
 
   /* ---- Victory-Royale-Zähler ---- */
   var vrBtn = document.getElementById("vrBtn");
