@@ -1401,7 +1401,7 @@
   @keyframes shStripe{to{background-position:60px 0}}
   .sh-feverbar span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:.8rem;white-space:nowrap;overflow:hidden;color:#fff3e2;text-shadow:0 1px 3px #000,0 0 10px rgba(255,120,0,.8)}
   .shooter-arena{background:radial-gradient(460px 220px at 78% 8%,rgba(255,194,28,.26),transparent 60%),radial-gradient(560px 320px at 12% 95%,rgba(255,61,0,.34),transparent 62%),radial-gradient(420px 260px at 88% 92%,rgba(124,58,237,.32),transparent 62%),linear-gradient(180deg,#331407 0%,#200a08 46%,#12071f 100%)}
-  .shooter-arena.fever{border-color:#ffc21c;box-shadow:inset 0 0 90px rgba(255,120,0,.55),0 0 55px rgba(255,160,0,.65);animation:shFeverShake .28s linear infinite}
+  .shooter-arena.fever{border-color:#ffc21c;box-shadow:inset 0 0 90px rgba(255,120,0,.55),0 0 55px rgba(255,160,0,.65)}
   @keyframes shFeverShake{0%,100%{transform:translate(0,0)}25%{transform:translate(.7px,-.7px)}75%{transform:translate(-.7px,.7px)}}
   .shooter-arena.shake{animation:shShake .32s ease}
   @keyframes shShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}45%{transform:translate(6px,-4px)}70%{transform:translate(-4px,-2px)}}
@@ -1420,7 +1420,7 @@
   .sh-flash.go{animation:shFlash .35s ease-out}
   .sh-flash.storm{background:radial-gradient(circle,transparent 25%,rgba(139,92,246,.7))}
   @keyframes shFlash{0%{opacity:1}100%{opacity:0}}
-  .sh-target{animation:shPop .18s cubic-bezier(.2,1.6,.4,1),shDrift 1.1s ease-in-out infinite alternate}
+  .sh-target{animation:shPop .18s cubic-bezier(.2,1.6,.4,1)}
   @keyframes shDrift{from{margin-left:0;margin-top:0}to{margin-left:var(--dx,8px);margin-top:var(--dy,-7px)}}
   .sh-target::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px dashed rgba(255,180,90,.75);animation:shSpin 2.6s linear infinite}
   @keyframes shSpin{to{transform:rotate(360deg)}}
@@ -1476,6 +1476,59 @@
   @media (prefers-reduced-motion:reduce){
     .sh-target,.sh-banner.go,.sh-part,.sh-hitmark,.sh-confetti,.sh-feverbar i,.bp-fill,.bp-reward::before,.bp-reward.claimable,.bp-icon,.bp-icon::before,.bp-badge,.bp-badge::after,.skin-card.bp-has-frame,.bp-preview.bp-has-frame,.skin-card.bp-fx-flames::after,.bp-preview.bp-fx-flames::after,.skin-card.bp-fx-orbit::after,.bp-preview.bp-fx-orbit::after,.skin-card.bp-fx-electric,.bp-preview.bp-fx-electric,.bp-toast,.bp-confetti,.shooter-arena.fever,.shooter-arena.shake{animation:none}
   }
+
+
+  /* ---- Zero-Build-Arena (2. Spiel) + Performance ---- */
+  .anim-off,.anim-off *{animation-play-state:paused!important}
+  #zerobuild{scroll-margin-top:130px}
+  .zb-box{max-width:860px;margin:0 auto;position:relative;border:1px solid rgba(34,211,238,.55);border-radius:24px;padding:24px 20px 22px;background:radial-gradient(560px 260px at 50% 0%,rgba(34,211,238,.16),transparent 65%),linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 0 44px rgba(34,211,238,.14)}
+  .zb-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+  .zb-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .zb-bar{height:20px;border-radius:99px;overflow:hidden;position:relative;background:rgba(10,5,3,.7);border:1px solid var(--line)}
+  .zb-bar i{position:absolute;inset:0;width:100%;transform-origin:left;background:linear-gradient(90deg,#16a34a,#4ade80)}
+  .zb-bar.shield i{background:linear-gradient(90deg,#0369a1,#22d3ee)}
+  .zb-bar span{position:absolute;inset:0;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;color:#fff;text-shadow:0 1px 3px #000}
+  .zb-stage{position:relative;border-radius:20px;overflow:hidden;border:2px solid rgba(34,211,238,.5);background:#17351f;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  #zbCanvas{display:block;width:100%;height:min(62vh,520px);min-height:400px;cursor:crosshair}
+  .zb-feed{position:absolute;top:10px;right:10px;z-index:5;display:grid;gap:6px;justify-items:end;pointer-events:none;max-width:56%}
+  .zb-feed div{background:rgba(8,3,2,.78);border:1px solid rgba(255,180,90,.45);border-radius:10px;padding:5px 10px;font-size:.86rem;font-weight:600;color:#fff3e2}
+  .zb-feed b{color:var(--gold)}
+  .zb-banner{position:absolute;left:0;right:0;top:26%;z-index:6;text-align:center;pointer-events:none;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(1.7rem,7vw,3.2rem);line-height:1.05;color:#ffc21c;text-shadow:0 3px 0 #7c2d12,0 0 30px rgba(255,140,0,.9);opacity:0;padding:0 14px}
+  .zb-banner.go{animation:shBanner 1.6s cubic-bezier(.16,1.4,.3,1) forwards}
+  .zb-weapon{position:absolute;left:10px;top:10px;z-index:5;pointer-events:none;background:rgba(8,3,2,.78);border:1px solid rgba(34,211,238,.55);border-radius:12px;padding:7px 12px;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a5f3fc}
+  .zb-weapon small{display:block;color:var(--dim);letter-spacing:.1em}
+  .zb-touch{position:absolute;inset:auto 0 0 0;z-index:7;display:flex;justify-content:space-between;align-items:flex-end;padding:14px;pointer-events:none}
+  .zb-stick{pointer-events:auto;width:118px;height:118px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(8,3,2,.35);position:relative;touch-action:none}
+  .zb-stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(255,179,71,.85);border:2px solid #fff3e2}
+  .zb-btns{pointer-events:auto;display:flex;align-items:flex-end;gap:10px}
+  .zb-fire{width:96px;height:96px;border-radius:50%;border:3px solid #ffd9a8;background:radial-gradient(circle at 50% 35%,#ffb347,#ff5500 65%,#c22e00);color:#fff;font-family:"Anton",sans-serif;font-size:1.05rem;text-transform:uppercase;cursor:pointer;touch-action:none}
+  .zb-fire:active{transform:scale(.94)}
+  .zb-dash{width:64px;height:64px;border-radius:50%;border:2px solid rgba(165,243,252,.8);background:rgba(3,105,161,.75);color:#ecfeff;font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;cursor:pointer;touch-action:none}
+  .zb-dash[disabled]{opacity:.4}
+  .zb-overlay{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:20px;background:rgba(8,3,2,.76);overflow-y:auto}
+  .zb-overlay[hidden]{display:none}
+  .zb-overlay .sh-final{font-size:clamp(2.4rem,9vw,3.4rem)}
+  .zb-overlay .sh-panel h3{font-size:clamp(1.6rem,6vw,2.3rem)}
+  .zb-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:14px;color:var(--muted);font-size:.95rem}
+  .zb-box:fullscreen,.zb-box.zb-fs{max-width:none;width:100%;height:100%;border-radius:0;border:none;display:flex;flex-direction:column;overflow:hidden;background:#160a05;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .zb-box.zb-fs{position:fixed;inset:0;z-index:9999;height:100dvh}
+  .zb-box:fullscreen .zb-bottom,.zb-box.zb-fs .zb-bottom{display:none}
+  .zb-box:fullscreen .zb-stage,.zb-box.zb-fs .zb-stage{flex:1 1 auto}
+  .zb-box:fullscreen #zbCanvas,.zb-box.zb-fs #zbCanvas{height:100%;min-height:0}
+  .zb-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;align-items:start}
+  @media (max-width:640px){
+    #zerobuild{scroll-margin-top:300px}
+    .zb-box{padding:20px 12px}
+    .zb-hud{gap:7px}
+    #zbCanvas{height:62vh;min-height:440px}
+    .zb-overlay{padding:14px}
+    .zb-overlay .sh-panel p{margin-top:6px;font-size:.95rem}
+    .zb-legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:.85rem;text-align:left;margin-top:10px}
+    .zb-bottom{grid-template-columns:1fr}
+    .zb-stick{width:104px;height:104px}
+    .zb-fire{width:88px;height:88px}
+  }
+  @media (prefers-reduced-motion:reduce){.zb-banner.go{animation:none;opacity:1}}
 
   /* ---- Anmelden mit E-Mail (Supabase) ---- */
   .auth-box{
@@ -1656,6 +1709,35 @@
     .btn,.card,.idea,.skin-card,.sound-btn,.poll-opt,.build-btn,.topnav nav a,.motion-toggle,.want-btn,.storm-toggle,.nav-toggle{transition:none}
     .poll-opt .poll-fill{transition:none}
   }
+
+  /* ---- Null-Bau-Spielhalle: Start-Menue fuer beide Spiele ---- */
+  #spiele{scroll-margin-top:130px}
+  .gm-box{max-width:920px;margin:0 auto;border:2px solid rgba(255,194,28,.65);border-radius:26px;padding:26px 22px 22px;background:radial-gradient(560px 260px at 15% 0%,rgba(255,90,0,.24),transparent 62%),radial-gradient(560px 260px at 85% 0%,rgba(34,211,238,.18),transparent 62%),linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 0 52px rgba(255,140,0,.22)}
+  .gm-sign{text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-size:1rem}
+  .gm-sign b{color:#fff3e2}
+  .gm-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .gm-card{border:1px solid var(--line);border-radius:20px;padding:24px 22px;text-align:center;background:rgba(10,5,3,.5);display:flex;flex-direction:column;align-items:center}
+  .gm-card.arena{border-color:rgba(34,211,238,.5)}
+  .gm-tag{padding:3px 13px;border-radius:999px;border:1px solid rgba(255,180,90,.55);color:var(--gold);font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+  .gm-card.arena .gm-tag{border-color:rgba(103,232,249,.55);color:#67e8f9}
+  .gm-icon{width:74px;height:74px;margin:18px auto 6px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(255,179,71,.4),rgba(255,85,0,.16));border:2px solid rgba(255,180,90,.6);box-shadow:0 0 30px rgba(255,120,0,.35)}
+  .gm-card.arena .gm-icon{background:radial-gradient(circle at 50% 35%,rgba(103,232,249,.35),rgba(3,105,161,.18));border-color:rgba(103,232,249,.6);box-shadow:0 0 30px rgba(34,211,238,.3)}
+  .gm-icon svg{width:40px;height:40px}
+  .gm-card h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.55rem,4.5vw,2.1rem);line-height:1.08;margin-top:10px}
+  .gm-card h3 span{color:var(--fire2)}
+  .gm-card.arena h3 span{color:#67e8f9}
+  .gm-card p{color:var(--muted);margin-top:9px;font-size:.98rem;flex:1}
+  .gm-card p b{color:var(--gold)}
+  .gm-meta{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;list-style:none;margin-top:15px}
+  .gm-meta li{padding:4px 11px;border-radius:999px;background:rgba(255,106,0,.1);border:1px solid rgba(255,140,40,.4);font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-size:.88rem;color:var(--muted)}
+  .gm-play{margin-top:19px;width:100%}
+  .gm-look{margin-top:11px;color:var(--fire2);font-weight:600;font-size:.95rem}
+  .gm-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-top:20px;text-align:center}
+  .gm-foot .gm-note{width:100%;color:var(--dim);font-size:.93rem}
+  .gm-foot .gm-note b{color:var(--gold)}
+  a.sh-small-btn{display:inline-flex;align-items:center;text-decoration:none}
+  .gm-kicker{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:.92rem;margin-bottom:8px}
+  @media (max-width:640px){#spiele{scroll-margin-top:300px}.gm-grid{grid-template-columns:1fr}.gm-box{padding:22px 14px 18px}}
 </style>
 </head>
 <body>
@@ -1678,7 +1760,7 @@
       <a href="#regeln">Regeln</a>
       <a href="#test">Bau-Test</a>
       <a href="#siege">Siege</a>
-      <a href="#shooter">Shooter</a>
+      <a href="#spiele">Spielhalle</a>
       <a href="#battlepass">Battle Pass</a>
       <a href="#update">Update</a>
       <a href="#clips">Video-Clips</a>
@@ -2331,9 +2413,46 @@
   </section>
 
 
+
+  <section id="spiele">
+    <div class="sec-head">
+      <h2>Die Null-Bau-<span class="fire-text">Spielhalle</span></h2>
+      <div class="rule"></div>
+      <p><b>Feierabend? Kennen wir nicht.</b> Das ist das Start-Menü der GmbH: Spiel aussuchen, Knopf drücken, losballern. Der Bauen-Knopf wurde ausgebaut und liegt jetzt im Keller – neben den Wänden.</p>
+    </div>
+    <div class="gm-box">
+      <p class="gm-sign">🎮 Start-Menü · <b>2 Spiele · 0 Wände · 100 % Aim</b></p>
+      <div class="gm-grid">
+        <article class="gm-card">
+          <span class="gm-tag">Spiel 1 · Der Aim-Test</span>
+          <div class="gm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb347" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#ffb347"/></svg></div>
+          <h3>30 Sekunden <span>Mauerfrei</span></h3>
+          <p>Der Shooter der GmbH: Ziele abknallen, Combo aufbauen, <b>FEVER-MODUS</b> zünden. Wer eine Wand sucht, hat schon verloren.</p>
+          <ul class="gm-meta"><li>30 Sekunden</li><li>Combo &amp; Fever</li><li>Rangliste</li><li>XP für Battle Pass</li></ul>
+          <button class="build-btn gm-play" type="button" data-gm-start="shooter">▶ Jetzt ballern!</button>
+          <a class="gm-look" href="#shooter">Erst mal gucken, nicht schießen</a>
+        </article>
+        <article class="gm-card arena">
+          <span class="gm-tag">Spiel 2 · Das große Match</span>
+          <div class="gm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20c0-6 3-10 7-10s7 4 7 10M12 10V4M9 6l3-2 3 2"/></svg></div>
+          <h3>Drop ohne <span>Dach</span></h3>
+          <p>Die Zero-Build-Arena: <b>25 Spieler droppen</b>, Truhen looten, Storm überleben, Victory Royale holen. Dach gibt's keins – wir bauen ja nicht.</p>
+          <ul class="gm-meta"><li>25 Spieler</li><li>Loot &amp; Storm</li><li>Mit Ton</li><li>XP für Battle Pass</li></ul>
+          <button class="build-btn gm-play" type="button" data-gm-start="arena">▶ Droppen &amp; los!</button>
+          <a class="gm-look" href="#zerobuild">Erst mal gucken, nicht droppen</a>
+        </article>
+      </div>
+      <div class="gm-foot">
+        <a class="sh-small-btn" href="#battlepass">🎁 Zum Battle Pass</a>
+        <a class="sh-small-btn" href="#anmelden">Anmelden &amp; XP sichern</a>
+        <p class="gm-note">Angemeldet ist <b>jeder Punkt 1 XP</b> für den gratis Battle Pass – egal, welches Spiel du nimmst. Bauen gibt 0 XP. Für immer.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="shooter">
     <div class="sec-head">
-      <h2>Der <span class="fire-text">Shooter</span></h2>
+      <h2>30 Sekunden <span class="fire-text">Mauerfrei</span></h2>
       <div class="rule"></div>
       <p>30 Sekunden, null Bauen, nur Aim – jetzt EXTREM: Feuerbälle, Zeit-Bonus, Combo-Banner und <b>FEVER-MODUS mit doppelten Punkten</b> ab Combo ×10! Aber Vorsicht vor den lila Storm-Zielen! <b>Angemeldet ist jeder Punkt 1 XP</b> für den gratis Battle Pass mit Belohnungen für deine Spieler-Karte.</p>
     </div>
@@ -2354,7 +2473,8 @@
         <div class="sh-banner" id="shBanner" aria-hidden="true"></div>
         <div class="sh-overlay" id="shOverlay">
           <div class="sh-panel" id="shStartPanel">
-            <h3>Bereit, <span>Legende?</span></h3>
+            <p class="gm-kicker">🎮 Null-Bau-Spielhalle · Spiel 1</p>
+            <h3>30 Sekunden <span>Mauerfrei!</span></h3>
             <p>Tippe in <b>30 Sekunden</b> so viele Ziele ab wie du kannst. Combo aufbauen, <b>FEVER-MODUS</b> zünden, doppelte Punkte abräumen!</p>
             <div class="sh-legend">
               <span><i class="lg-normal"></i>Ziel: +10</span>
@@ -2364,8 +2484,10 @@
               <span><i class="lg-storm"></i>Storm: −15</span>
             </div>
             <div class="sh-controls">
-              <button class="build-btn" id="shStartBtn" type="button">Spiel starten!</button>
+              <button class="build-btn" id="shStartBtn" type="button">▶ Jetzt ballern!</button>
               <button class="sh-small-btn sh-fs-btn" type="button" aria-pressed="false">⛶ Vollbild</button>
+              <a class="sh-small-btn" href="#zerobuild">Spiel 2: Drop ohne Dach</a>
+              <a class="sh-small-btn" href="#spiele">Zum Start-Menü</a>
             </div>
           </div>
           <div class="sh-panel" id="shEndPanel" hidden>
@@ -2381,6 +2503,7 @@
             <p class="sh-msg" id="bpEarnMsg" role="status" aria-live="polite"></p>
             <div class="sh-controls">
               <button class="build-btn" id="shAgainBtn" type="button">Nochmal spielen!</button>
+              <a class="sh-small-btn" href="#spiele">Zum Start-Menü</a>
             </div>
           </div>
         </div>
@@ -2411,11 +2534,11 @@
         <div class="bp-head">
           <span class="bp-free">Gratis · nur angemeldet</span>
           <h3>Battle <span>Pass</span></h3>
-          <p class="bp-sub"><b>100 Stufen wie in Fortnite!</b> Jeder Shooter-Punkt ist <b>1 XP</b>, solange du angemeldet bist. XP sammeln, Stufen freischalten, <b>extrem animierte Belohnungen</b> abholen – Flammen-, Orbit- und Blitz-Effekte, pulsierende Rahmen, Abzeichen mit Glanz – und dann selbst aussuchen, ob sie auf deiner Spieler-Karte drauf sind oder nicht. Wegmachen geht jederzeit im Menü – was drauf ist, sehen <b>alle Besucher</b> auf deiner Spieler-Karte.</p>
+          <p class="bp-sub"><b>100 Stufen wie in Fortnite!</b> Jeder Punkt aus Shooter und Zero-Build-Arena ist <b>1 XP</b>, solange du angemeldet bist. XP sammeln, Stufen freischalten, <b>extrem animierte Belohnungen</b> abholen – Flammen-, Orbit- und Blitz-Effekte, pulsierende Rahmen, Abzeichen mit Glanz – und dann selbst aussuchen, ob sie auf deiner Spieler-Karte drauf sind oder nicht. Wegmachen geht jederzeit im Menü – was drauf ist, sehen <b>alle Besucher</b> auf deiner Spieler-Karte.</p>
         </div>
 
         <div class="bp-locked" id="bpLocked">
-          <p>Der Battle Pass kostet <b>0 Euro und 0 V-Bucks</b> – aber er geht <b>nur angemeldet</b>, damit deine XP und Belohnungen zu deinem Gamertag gehören. Meld dich an, spiel den Shooter und hol dir auf <b>100 Stufen</b> Rahmen, Effekte und Abzeichen für deine Karte – bis zum GMBH-UNREAL-Rahmen auf Stufe 100.</p>
+          <p>Der Battle Pass kostet <b>0 Euro und 0 V-Bucks</b> – aber er geht <b>nur angemeldet</b>, damit deine XP und Belohnungen zu deinem Gamertag gehören. Meld dich an, spiel den Shooter oder die Zero-Build-Arena und hol dir auf <b>100 Stufen</b> Rahmen, Effekte und Abzeichen für deine Karte – bis zum GMBH-UNREAL-Rahmen auf Stufe 100.</p>
           <a class="btn btn-fire" href="#anmelden">Anmelden &amp; XP sammeln</a>
         </div>
 
@@ -2460,6 +2583,95 @@
     </div>
   </section>
 
+
+
+  <section id="zerobuild">
+    <div class="sec-head">
+      <h2>Drop ohne <span class="fire-text">Dach</span></h2>
+      <div class="rule"></div>
+      <p>Das große Spiel wie Fortnite – nur ohne Bauen, versteht sich: <b>25 Spieler droppen</b>, du lootest Truhen, sammelst bessere Waffen und Schild, der <b>lila Storm</b> zieht immer enger zu und am Ende bleibt einer übrig. <b>Victory Royale!</b> Mit Ton, Kill-Feed und – angemeldet – <b>jeder Punkt als XP für den Battle Pass</b>.</p>
+    </div>
+
+    <div class="zb-box" id="zbBox">
+      <div class="zb-hud" aria-live="off">
+        <div class="sh-cell"><div class="sh-num" id="zbPlayers">25</div><div class="sh-lbl">Spieler übrig</div></div>
+        <div class="sh-cell"><div class="sh-num" id="zbKills">0</div><div class="sh-lbl">Kills</div></div>
+        <div class="sh-cell time"><div class="sh-num" id="zbStormTime">–</div><div class="sh-lbl">Storm</div></div>
+        <div class="sh-cell combo"><div class="sh-num" id="zbScore">0</div><div class="sh-lbl">Punkte = XP</div></div>
+      </div>
+      <div class="zb-bars" aria-live="off">
+        <div class="zb-bar"><i id="zbHpFill"></i><span id="zbHpText">Leben 100</span></div>
+        <div class="zb-bar shield"><i id="zbShieldFill"></i><span id="zbShieldText">Schild 0</span></div>
+      </div>
+
+      <div class="zb-stage" id="zbStage">
+        <canvas id="zbCanvas" aria-label="Zero-Build-Arena Spielfeld: Mit Joystick oder WASD laufen, mit Feuer-Knopf schießen"></canvas>
+        <div class="zb-weapon"><small>Waffe</small><span id="zbWeapon">Pistole</span></div>
+        <div class="zb-feed" id="zbFeed" aria-live="polite"></div>
+        <div class="zb-banner" id="zbBanner" aria-hidden="true"></div>
+        <div class="zb-touch">
+          <div class="zb-stick" id="zbStick" aria-label="Joystick zum Laufen"><i id="zbStickKnob"></i></div>
+          <div class="zb-btns">
+            <button class="zb-dash" id="zbDashBtn" type="button">Dash</button>
+            <button class="zb-fire" id="zbFireBtn" type="button">Feuer!</button>
+          </div>
+        </div>
+        <div class="zb-overlay" id="zbOverlay">
+          <div class="sh-panel" id="zbStartPanel">
+            <p class="gm-kicker">🎮 Null-Bau-Spielhalle · Spiel 2</p>
+            <h3>Drop ohne <span>Dach!</span></h3>
+            <p><b>25 Spieler, ein Sieger.</b> Loot Truhen für bessere Waffen, trink Schild-Tränke, bleib im Kreis – und knall die Gegner ab, bevor der Storm dich frisst.</p>
+            <div class="zb-legend">
+              <span>🕹️ Joystick / WASD: Laufen</span>
+              <span>🔥 Feuer-Knopf: Schießen</span>
+              <span>💨 Dash: Sprint</span>
+              <span>📦 Truhe: +40 &amp; Waffe</span>
+              <span>💀 Kill: +120</span>
+              <span>👑 Victory: +500</span>
+            </div>
+            <p><b>Angemeldet sind alle Punkte XP</b> für den gratis Battle Pass.</p>
+            <div class="sh-controls">
+              <button class="build-btn" id="zbStartBtn" type="button">▶ Droppen &amp; los!</button>
+              <button class="sh-small-btn zb-fs-btn" type="button" aria-pressed="false">⛶ Vollbild</button>
+              <a class="sh-small-btn" href="#shooter">Spiel 1: 30 Sekunden Mauerfrei</a>
+              <a class="sh-small-btn" href="#spiele">Zum Start-Menü</a>
+            </div>
+          </div>
+          <div class="sh-panel" id="zbEndPanel" hidden>
+            <h3 id="zbEndTitle">Vorbei!</h3>
+            <div class="sh-final" id="zbFinalScore">0</div>
+            <div class="sh-rank-title" id="zbPlace"></div>
+            <p id="zbFinalText"></p>
+            <p class="sh-msg" id="zbEarnMsg" role="status" aria-live="polite"></p>
+            <div class="sh-controls">
+              <button class="build-btn" id="zbAgainBtn" type="button">Nochmal droppen!</button>
+              <a class="sh-small-btn" href="#battlepass" style="display:inline-flex;align-items:center;text-decoration:none">Zum Battle Pass</a>
+              <a class="sh-small-btn" href="#spiele">Zum Start-Menü</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sh-controls">
+        <button class="sh-small-btn" id="zbPauseBtn" type="button" disabled>Pause</button>
+        <button class="sh-small-btn" id="zbSoundBtn" type="button" aria-pressed="true">Sound: An</button>
+        <button class="sh-small-btn zb-fs-btn" type="button" aria-pressed="false">⛶ Vollbild</button>
+      </div>
+
+      <div class="zb-bottom">
+        <div class="sh-card">
+          <h3>So läuft's</h3>
+          <p><b>Handy:</b> linker Joystick zum Laufen, <b>FEUER</b> gedrückt halten zum Schießen (zielt automatisch auf den nächsten Gegner), <b>Dash</b> für den Sprint. <b>PC:</b> WASD oder Pfeile, Maus zum Zielen und Klicken, Shift für Dash.</p>
+          <p><b>Truhen</b> geben bessere Waffen: Pistole → Sturmgewehr → Schrotflinte → Sniper → legendäre GmbH-Kanone. Blaue Tränke geben Schild, grüne Medkits heilen.</p>
+        </div>
+        <div class="sh-card">
+          <h3>Punkte &amp; XP</h3>
+          <p>Kill <b>+120</b>, Truhe <b>+40</b>, jede Sekunde überleben <b>+4</b>, Top 10 bis <b>+250</b> und <b>Victory Royale +500</b>. Angemeldet zählt alles als XP für den Battle Pass – genau wie beim Shooter.</p>
+          <p>Der <b>Storm</b> wird immer enger und tut weh. Wer draußen steht, verliert Leben. Also: rein in den Kreis, Aim an, Bauen aus!</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="update">
     <div class="sec-head">
@@ -2850,7 +3062,7 @@
       </details>
       <details>
         <summary>Wie geht der gratis Battle Pass?</summary>
-        <p>Anmelden, Shooter spielen, Punkte sammeln: Jeder Punkt ist 1 XP. Mit genug XP schaltest du wie in Fortnite 100 Stufen mit Rahmen, Effekten und Abzeichen für deine Spieler-Karte frei – alle 10 Stufen wartet ein besonderer Meilenstein-Rahmen, auf Stufe 100 der GMBH-UNREAL-Rahmen. Abholen, auf die Karte legen – oder im Battle-Pass-Menü wieder wegmachen. Du entscheidest, was drauf ist – und alle Besucher sehen es auf deiner Spieler-Karte. Kosten: null, wie unsere Wände.</p>
+        <p>Anmelden, Shooter oder Zero-Build-Arena spielen, Punkte sammeln: Jeder Punkt ist 1 XP. Mit genug XP schaltest du wie in Fortnite 100 Stufen mit Rahmen, Effekten und Abzeichen für deine Spieler-Karte frei – alle 10 Stufen wartet ein besonderer Meilenstein-Rahmen, auf Stufe 100 der GMBH-UNREAL-Rahmen. Abholen, auf die Karte legen – oder im Battle-Pass-Menü wieder wegmachen. Du entscheidest, was drauf ist – und alle Besucher sehen es auf deiner Spieler-Karte. Kosten: null, wie unsere Wände.</p>
       </details>
       <details>
         <summary>Warum wird der Bildschirmrand lila?</summary>
@@ -2941,8 +3153,10 @@
     /* Wurzel-Kurve: schon nach kurzem Scrollen deutlich sichtbar,
        nicht erst ganz unten auf der langen Seite. */
     var eased = Math.sqrt(p);
-    stormOverlay.style.opacity = (0.55 + eased * 0.45).toFixed(3);
-    stormOverlay.style.setProperty("--storm-open", (68 - eased * 32).toFixed(1) + "%");
+    var op = (0.55 + eased * 0.45).toFixed(2);
+    var open = Math.round(68 - eased * 32) + "%";
+    if (stormOverlay._op !== op) { stormOverlay._op = op; stormOverlay.style.opacity = op; }
+    if (stormOverlay._open !== open) { stormOverlay._open = open; stormOverlay.style.setProperty("--storm-open", open); }
   }
   function setStormUI(){
     if (stormToggle) stormToggle.setAttribute("aria-pressed", stormOn ? "true" : "false");
@@ -3034,7 +3248,7 @@
   var canvas = document.getElementById("embers");
   var ctx = canvas.getContext("2d");
   var W = 0, H = 0, sparks = [];
-  var COUNT = reduceMotion ? 0 : 70;
+  var COUNT = reduceMotion ? 0 : 30;
 
   function resize(){
     W = canvas.width = window.innerWidth;
@@ -3053,7 +3267,11 @@
       alpha: 0.35 + Math.random() * 0.6
     };
   }
-  function tick(){
+  var lastEmberTs = 0;
+  function tick(ts){
+    requestAnimationFrame(tick);
+    if (document.hidden || (ts && ts - lastEmberTs < 33)) return;
+    lastEmberTs = ts || 0;
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < sparks.length; i++){
       var s = sparks[i];
@@ -3065,12 +3283,8 @@
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fillStyle = "hsla(" + s.hue + ",100%,58%," + (s.alpha * flicker).toFixed(3) + ")";
-      ctx.shadowColor = "rgba(255,106,0,.9)";
-      ctx.shadowBlur = 9;
       ctx.fill();
     }
-    ctx.shadowBlur = 0;
-    requestAnimationFrame(tick);
   }
   if (COUNT > 0){
     resize();
@@ -3114,7 +3328,7 @@
     if (reduceMotion || !sparks.length) return;
     var rect = (fromEl || btn).getBoundingClientRect();
     var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-    for (var i = 0; i < 16; i++){
+    for (var i = 0; i < 8; i++){
       var s = spawn(false);
       s.x = cx; s.y = cy;
       var a = Math.random() * Math.PI * 2, sp = 1 + Math.random() * 2.6;
@@ -3123,7 +3337,7 @@
       s.r = 1.2 + Math.random() * 2.4;
       sparks.push(s);
     }
-    if (sparks.length > 220) sparks.splice(0, sparks.length - 220);
+    if (sparks.length > 90) sparks.splice(0, sparks.length - 90);
   }
 
   var copyBtn = document.getElementById("copyBtn");
@@ -4360,7 +4574,7 @@
     window.setTimeout(function(){ if (hm.parentNode) hm.parentNode.removeChild(hm); }, 360);
   }
   function confettiRain(){
-    for (var i = 0; i < 46; i++) {
+    for (var i = 0; i < 18; i++) {
       var c = document.createElement("span");
       c.className = "sh-confetti";
       c.style.left = Math.random() * 98 + "%";
@@ -4486,7 +4700,7 @@
       score = Math.max(0, score - 15);
       combo = 0;
       popText(cx, cy, "−15 STORM!", true, true);
-      burst(cx, cy, 8); flash(true); shakeArena();
+      burst(cx, cy, 5); flash(true); shakeArena();
       sndStorm(); buzz(110);
     } else {
       hits++;
@@ -4508,7 +4722,7 @@
         popText(cx, cy, "+" + pts + (fever ? " FEVER ×2!" : bonus ? " COMBO!" : ""),
                 false, t.type !== "normal" || fever);
       }
-      burst(cx, cy, t.type === "fire" ? 24 : t.type === "normal" ? 11 : 17);
+      burst(cx, cy, t.type === "fire" ? 10 : t.type === "normal" ? 6 : 8);
       if (t.type === "fire") { flash(false); shakeArena(); sndFire(); }
       else if (t.type === "gold") sndGold();
       else if (t.type !== "time") sndHit();
@@ -5746,6 +5960,8 @@
   var previewEl = document.getElementById("bpPreview");
   var previewNote = document.getElementById("bpPreviewNote");
   var earnEl = document.getElementById("bpEarnMsg");
+  var earnEl2 = document.getElementById("zbEarnMsg");
+  function setEarn(t){ if (earnEl) earnEl.textContent = t; if (earnEl2) earnEl2.textContent = t; }
   var pageSel = document.getElementById("bpPage");
   var prevBtn = document.getElementById("bpPrev");
   var nextPageBtn = document.getElementById("bpNextPage");
@@ -6556,15 +6772,13 @@
   document.addEventListener("bkwng-shooter-end", function(ev){
     var score = Math.max(0, Math.floor(Number(ev.detail && ev.detail.score) || 0));
     if (!me || !data) {
-      if (earnEl) {
-        earnEl.textContent = score > 0
-          ? "Angemeldet wären das " + score + " XP für den gratis Battle Pass gewesen – meld dich an und sammel Belohnungen für deine Karte!"
-          : "";
-      }
+      setEarn(score > 0
+        ? "Angemeldet wären das " + score + " XP für den gratis Battle Pass gewesen – meld dich an und sammel Belohnungen für deine Karte!"
+        : "");
       return;
     }
     if (score <= 0) {
-      if (earnEl) earnEl.textContent = "0 Punkte = 0 XP für den Battle Pass. Nochmal, Legende!";
+      setEarn("0 Punkte = 0 XP für den Battle Pass. Nochmal, Legende!");
       return;
     }
     var beforeXp = data.xp;
@@ -6581,10 +6795,10 @@
       text += " Neu bereit zum Abholen: " +
         fresh.slice(0, 3).map(function(r){ return r.name; }).join(", ") +
         (fresh.length > 3 ? " und " + (fresh.length - 3) + " weitere" : "") +
-        " – runter zum Battle Pass!";
+        " – ab zum Battle Pass!";
     }
     if (fresh.length) render();
-    if (earnEl) earnEl.textContent = text;
+    setEarn(text);
     setMsg(text);
   });
 
@@ -6627,6 +6841,920 @@
     }
   } catch (e) {}
   setMe(startTag);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* Performance: schwere CSS-Animationen (Battle Pass, Spieler-Karten)
+     pausieren, solange sie nicht auf dem Bildschirm sind. */
+  if ("IntersectionObserver" in window) {
+    var animIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        en.target.classList.toggle("anim-off", !en.isIntersecting);
+      });
+    }, { rootMargin: "120px" });
+    ["battlepass", "spieler"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) animIO.observe(el);
+    });
+  }
+
+  /* ---- Zero-Build-Arena: Fortnite-aehnliches Battle Royale ----
+     Ein einziges Canvas, keine DOM-Ziele, gedeckelte Partikel und
+     Pixel-Dichte -> laeuft auch auf dem Handy ruckelfrei.
+     Punkte gehen wie beim Shooter als XP an den Battle Pass
+     (Event bkwng-shooter-end, nur angemeldet zaehlt es). */
+  var canvas = document.getElementById("zbCanvas");
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var box = document.getElementById("zbBox");
+  var overlay = document.getElementById("zbOverlay");
+  var startPanel = document.getElementById("zbStartPanel");
+  var endPanel = document.getElementById("zbEndPanel");
+  var feedEl = document.getElementById("zbFeed");
+  var bannerEl = document.getElementById("zbBanner");
+  var pauseBtn = document.getElementById("zbPauseBtn");
+  var soundBtn = document.getElementById("zbSoundBtn");
+  var hud = {
+    players: document.getElementById("zbPlayers"),
+    kills: document.getElementById("zbKills"),
+    storm: document.getElementById("zbStormTime"),
+    score: document.getElementById("zbScore"),
+    hpFill: document.getElementById("zbHpFill"),
+    hpText: document.getElementById("zbHpText"),
+    shFill: document.getElementById("zbShieldFill"),
+    shText: document.getElementById("zbShieldText"),
+    weapon: document.getElementById("zbWeapon")
+  };
+
+  var WORLD = 1600;
+  var WEAPONS = [
+    { name: "Pistole", dmg: 13, rate: 270, range: 360, speed: 560, pellets: 1, spread: 0.05, pitch: 900 },
+    { name: "Sturmgewehr", dmg: 14, rate: 145, range: 440, speed: 640, pellets: 1, spread: 0.07, pitch: 700 },
+    { name: "Schrotflinte", dmg: 10, rate: 640, range: 270, speed: 600, pellets: 5, spread: 0.24, pitch: 420 },
+    { name: "Sniper", dmg: 58, rate: 880, range: 680, speed: 900, pellets: 1, spread: 0.005, pitch: 520 },
+    { name: "👑 GmbH-Kanone", dmg: 23, rate: 115, range: 500, speed: 700, pellets: 1, spread: 0.045, pitch: 620 }
+  ];
+  var NAMES = ["BauBot99","StormKlaus","LootLena","AimAndy","WandWilli","KreisKalle",
+    "DropDieter","NoBuildNina","PistolenPaul","SchildSusi","TruhenTom","ZoneZoe",
+    "KopfschussKai","RusherRudi","SniperSven","LootLord","StormSteffi","AimAnna",
+    "BauBauer","VictoryVera","KanonenKurt","DashDana","HealHeinz","FinalFritz"];
+  var BOT_COLORS = ["#38bdf8","#a78bfa","#f472b6","#4ade80","#facc15","#fb7185","#2dd4bf","#e879f9"];
+
+  var playing = false, paused = false, soundOn = true, ended = false;
+  var rafId = null, lastTs = 0, gameMs = 0;
+  var player, bots, bullets, parts, chests, loots, trees, rocks, houses, patches;
+  var kills, chestsOpened, playersLeft, spawnedTotal, nameIdx, elimTimer, hurtFlash;
+  var storm, camX = 0, camY = 0, viewW = 800, viewH = 500;
+  var keys = {}, joy = { x: 0, y: 0, id: null };
+  var fireHeld = false, mouseFire = false, mouseX = 0, mouseY = 0, mouseSeen = false;
+  var dashUntil = 0, dashReadyAt = 0, lastShotAt = -9999;
+  var hudCache = {};
+  var audioCtx = null, masterGain = null;
+
+  function rand(a, b){ return a + Math.random() * (b - a); }
+  function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+  function dist2(ax, ay, bx, by){ var dx = ax - bx, dy = ay - by; return dx * dx + dy * dy; }
+  function buzz(ms){ if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
+
+  /* ---- Ton: alles synthetisch per WebAudio, keine Dateien ---- */
+  function audio(){
+    if (!soundOn) return null;
+    try {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.55;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(fA, fB, dur, type, vol, delay){
+    var ac = audio(); if (!ac) return;
+    var t = ac.currentTime + (delay || 0);
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = type || "square";
+    o.frequency.setValueAtTime(fA, t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(fB, 1), t + dur);
+    g.gain.setValueAtTime(vol || 0.08, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(masterGain);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noiseSnd(dur, vol, freq){
+    var ac = audio(); if (!ac) return;
+    var len = Math.floor(ac.sampleRate * dur);
+    var buf = ac.createBuffer(1, len, ac.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var src = ac.createBufferSource(); src.buffer = buf;
+    var f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = freq || 2400;
+    var g = ac.createGain(); g.gain.value = vol;
+    src.connect(f); f.connect(g); g.connect(masterGain);
+    src.start();
+  }
+  function sndShot(w){ noiseSnd(0.07, 0.13, 3200); tone(w.pitch, 140, 0.07, "square", 0.035); }
+  function sndHit(){ tone(760, 1180, 0.06, "triangle", 0.07); }
+  function sndKill(){ [659, 880, 1318].forEach(function(f, i){ tone(f, f, 0.12, "triangle", 0.1, i * 0.07); }); noiseSnd(0.18, 0.1, 1800); }
+  function sndChest(){ [523, 659, 784, 1046].forEach(function(f, i){ tone(f, f, 0.13, "triangle", 0.1, i * 0.08); }); }
+  function sndLoot(){ tone(880, 1320, 0.12, "sine", 0.1); tone(1320, 1760, 0.14, "sine", 0.08, 0.08); }
+  function sndHurt(){ tone(220, 90, 0.16, "sawtooth", 0.09); }
+  function sndStormWarn(){ tone(196, 98, 0.7, "sawtooth", 0.1); tone(147, 73, 0.8, "sawtooth", 0.08, 0.25); noiseSnd(0.7, 0.06, 700); }
+  function sndDash(){ noiseSnd(0.22, 0.09, 1200); }
+  function sndVictory(){ [523, 659, 784, 1046, 784, 1046, 1318].forEach(function(f, i){ tone(f, f, 0.24, "triangle", 0.12, i * 0.15); }); noiseSnd(0.5, 0.08, 3000); }
+  function sndDeath(){ [392, 330, 262, 196].forEach(function(f, i){ tone(f, f * 0.94, 0.26, "triangle", 0.1, i * 0.18); }); }
+
+  /* ---- Welt aufbauen ---- */
+  function setupWorld(){
+    player = { x: WORLD / 2, y: WORLD / 2, r: 16, hp: 100, shield: 0, weapon: 0, angle: -Math.PI / 2, speed: 215 };
+    bots = []; bullets = []; parts = []; chests = []; loots = [];
+    trees = []; rocks = []; houses = []; patches = [];
+    kills = 0; chestsOpened = 0; playersLeft = 25; spawnedTotal = 0;
+    nameIdx = Math.floor(Math.random() * NAMES.length);
+    elimTimer = rand(9000, 13000); hurtFlash = 0; gameMs = 0; ended = false;
+    dashUntil = 0; dashReadyAt = 0; lastShotAt = -9999;
+    storm = { x: WORLD / 2, y: WORLD / 2, r: 1150, fromR: 1150, toR: 1150,
+      fromX: WORLD / 2, fromY: WORLD / 2, toX: WORLD / 2, toY: WORLD / 2,
+      phase: 0, state: "wait", timer: 14000, dmg: 2 };
+    var i, x, y;
+    for (i = 0; i < 70; i++) patches.push({ x: rand(0, WORLD), y: rand(0, WORLD), r: rand(40, 130), c: i % 2 ? "#1d4429" : "#14301d" });
+    for (i = 0; i < 46; i++) trees.push({ x: rand(50, WORLD - 50), y: rand(50, WORLD - 50), r: rand(24, 40) });
+    for (i = 0; i < 16; i++) rocks.push({ x: rand(60, WORLD - 60), y: rand(60, WORLD - 60), r: rand(20, 36) });
+    for (i = 0; i < 8; i++) {
+      x = rand(120, WORLD - 280); y = rand(120, WORLD - 280);
+      if (dist2(x, y, WORLD / 2, WORLD / 2) < 220 * 220) { x += 320; }
+      houses.push({ x: x, y: y, w: rand(110, 160), h: rand(90, 130) });
+    }
+    for (i = 0; i < 11; i++) chests.push({ x: rand(90, WORLD - 90), y: rand(90, WORLD - 90), open: false });
+    for (i = 0; i < 12; i++) loots.push({ x: rand(80, WORLD - 80), y: rand(80, WORLD - 80), type: i % 2 ? "shield" : "heal" });
+    for (i = 0; i < 4; i++) spawnBot();
+    feedEl.innerHTML = "";
+    hudCache = {};
+    updateHud(true);
+  }
+  function nextName(){ var n = NAMES[nameIdx % NAMES.length]; nameIdx++; return n; }
+  function spawnBot(){
+    if (spawnedTotal >= 24) return;
+    var a = rand(0, Math.PI * 2), d = rand(630, 790);
+    var x = clamp(player.x + Math.cos(a) * d, 50, WORLD - 50);
+    var y = clamp(player.y + Math.sin(a) * d, 50, WORLD - 50);
+    /* Nicht mitten im Storm spawnen lassen. */
+    var sd = Math.sqrt(dist2(x, y, storm.x, storm.y));
+    if (sd > storm.r - 60 && sd > 0) {
+      x = storm.x + (x - storm.x) / sd * Math.max(storm.r - 90, 60);
+      y = storm.y + (y - storm.y) / sd * Math.max(storm.r - 90, 60);
+    }
+    spawnedTotal++;
+    bots.push({ x: x, y: y, r: 16, hp: 65 + Math.min(45, spawnedTotal * 2),
+      name: nextName(), color: BOT_COLORS[spawnedTotal % BOT_COLORS.length],
+      angle: 0, speed: rand(104, 134), shootAt: gameMs + rand(1400, 2400),
+      strafe: Math.random() < 0.5 ? 1 : -1, strafeAt: gameMs + rand(900, 2000),
+      wanderA: rand(0, Math.PI * 2) });
+  }
+
+  function scoreNow(){
+    return kills * 120 + chestsOpened * 40 + Math.floor(gameMs / 1000) * 4;
+  }
+  function setHud(key, el, text){
+    if (hudCache[key] !== text) { hudCache[key] = text; el.textContent = text; }
+  }
+  function updateHud(force){
+    if (!player) return;
+    setHud("p", hud.players, String(Math.max(playersLeft, 1)));
+    setHud("k", hud.kills, String(kills));
+    setHud("s", hud.score, String(scoreNow()));
+    var secs = Math.max(0, Math.ceil(storm.timer / 1000));
+    setHud("st", hud.storm, storm.state === "wait" ? secs + "s" : "⚡ Zieht zu!");
+    setHud("w", hud.weapon, WEAPONS[player.weapon].name);
+    var hp = Math.max(0, Math.ceil(player.hp)), sh = Math.max(0, Math.ceil(player.shield));
+    setHud("hp", hud.hpText, "Leben " + hp);
+    setHud("sh", hud.shText, "Schild " + sh);
+    if (force || hudCache.hpW !== hp) { hudCache.hpW = hp; hud.hpFill.style.transform = "scaleX(" + hp / 100 + ")"; }
+    if (force || hudCache.shW !== sh) { hudCache.shW = sh; hud.shFill.style.transform = "scaleX(" + sh / 100 + ")"; }
+  }
+  function feed(html){
+    var d = document.createElement("div");
+    d.innerHTML = html;
+    feedEl.appendChild(d);
+    while (feedEl.children.length > 4) feedEl.removeChild(feedEl.firstChild);
+    window.setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 4200);
+  }
+  function banner(text){
+    bannerEl.textContent = text;
+    bannerEl.className = "zb-banner";
+    void bannerEl.offsetWidth;
+    bannerEl.classList.add("go");
+  }
+  function burst(x, y, color, n){
+    for (var i = 0; i < n && parts.length < 80; i++) {
+      var a = rand(0, Math.PI * 2), sp = rand(40, 230);
+      parts.push({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: rand(0.25, 0.55), max: 0.55, color: color, r: rand(2, 4.5) });
+    }
+  }
+
+  /* ---- Kollision ---- */
+  function collide(e){
+    e.x = clamp(e.x, e.r, WORLD - e.r);
+    e.y = clamp(e.y, e.r, WORLD - e.r);
+    var i, o, dx, dy, d, min;
+    for (i = 0; i < rocks.length; i++) {
+      o = rocks[i]; dx = e.x - o.x; dy = e.y - o.y; min = e.r + o.r * 0.8;
+      d = Math.sqrt(dx * dx + dy * dy);
+      if (d > 0 && d < min) { e.x = o.x + dx / d * min; e.y = o.y + dy / d * min; }
+    }
+    for (i = 0; i < trees.length; i++) {
+      o = trees[i]; dx = e.x - o.x; dy = e.y - o.y; min = e.r + 9;
+      d = Math.sqrt(dx * dx + dy * dy);
+      if (d > 0 && d < min) { e.x = o.x + dx / d * min; e.y = o.y + dy / d * min; }
+    }
+    for (i = 0; i < houses.length; i++) {
+      o = houses[i];
+      var nx = clamp(e.x, o.x, o.x + o.w), ny = clamp(e.y, o.y, o.y + o.h);
+      dx = e.x - nx; dy = e.y - ny; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < e.r) {
+        if (d === 0) { e.y = o.y - e.r; }
+        else { e.x = nx + dx / d * e.r; e.y = ny + dy / d * e.r; }
+      }
+    }
+  }
+  function bulletBlocked(x, y){
+    var i, o;
+    for (i = 0; i < rocks.length; i++) { o = rocks[i]; if (dist2(x, y, o.x, o.y) < o.r * o.r * 0.64) return true; }
+    for (i = 0; i < houses.length; i++) { o = houses[i]; if (x > o.x && x < o.x + o.w && y > o.y && y < o.y + o.h) return true; }
+    return false;
+  }
+
+  /* ---- Kampf ---- */
+  function nearestBot(maxDist){
+    var best = null, bestD = maxDist * maxDist;
+    for (var i = 0; i < bots.length; i++) {
+      var d = dist2(player.x, player.y, bots[i].x, bots[i].y);
+      if (d < bestD) { bestD = d; best = bots[i]; }
+    }
+    return best;
+  }
+  function tryShoot(){
+    var w = WEAPONS[player.weapon];
+    if (gameMs - lastShotAt < w.rate || bullets.length > 70) return;
+    lastShotAt = gameMs;
+    var angle = player.angle;
+    if (mouseFire && mouseSeen) {
+      angle = Math.atan2(camY + mouseY - player.y, camX + mouseX - player.x);
+    } else {
+      var target = nearestBot(w.range + 70);
+      if (target) angle = Math.atan2(target.y - player.y, target.x - player.x);
+    }
+    player.angle = angle;
+    for (var i = 0; i < w.pellets; i++) {
+      var a = angle + rand(-w.spread, w.spread);
+      bullets.push({ x: player.x + Math.cos(a) * 22, y: player.y + Math.sin(a) * 22,
+        vx: Math.cos(a) * w.speed, vy: Math.sin(a) * w.speed,
+        dmg: w.dmg, friendly: true, left: w.range });
+    }
+    burst(player.x + Math.cos(angle) * 26, player.y + Math.sin(angle) * 26, "#ffc21c", 2);
+    sndShot(w);
+  }
+  function damagePlayer(dmg){
+    if (ended) return;
+    var rest = dmg;
+    if (player.shield > 0) {
+      var absorbed = Math.min(player.shield, rest);
+      player.shield -= absorbed; rest -= absorbed;
+    }
+    player.hp -= rest;
+    hurtFlash = 0.35;
+    sndHurt(); buzz(45);
+    if (player.hp <= 0) { player.hp = 0; endGame(false); }
+  }
+  function killBot(bot, idx){
+    bots.splice(idx, 1);
+    kills++; playersLeft--;
+    burst(bot.x, bot.y, bot.color, 14);
+    burst(bot.x, bot.y, "#ffc21c", 6);
+    player.hp = Math.min(100, player.hp + 20);
+    feed("💀 <b>Du</b> hast <b>" + bot.name + "</b> eliminiert! +120 &amp; +20 Leben");
+    sndKill(); buzz([35, 40, 70]);
+    if (Math.random() < 0.65) {
+      loots.push({ x: bot.x, y: bot.y, type: Math.random() < 0.55 ? "shield" : "heal" });
+    }
+    if (playersLeft <= 1) { endGame(true); return; }
+    if (kills === 1) banner("Erster Kill! 🔥");
+    else if (playersLeft === 10) banner("Top 10! 👑");
+    else if (playersLeft === 5) banner("Top 5! 🔥");
+    else if (playersLeft === 2) banner("1 gegen 1! 💀");
+    if (spawnedTotal < 24 && playersLeft - 1 > bots.length) spawnBot();
+  }
+
+  /* ---- Storm ---- */
+  var STORM_PHASES = [
+    { wait: 14000, shrink: 16000, r: 780, dmg: 2 },
+    { wait: 9000, shrink: 14000, r: 480, dmg: 4 },
+    { wait: 7000, shrink: 12000, r: 270, dmg: 6 },
+    { wait: 6000, shrink: 11000, r: 130, dmg: 8 },
+    { wait: 5000, shrink: 10000, r: 45, dmg: 11 }
+  ];
+  function updateStorm(dtMs){
+    storm.timer -= dtMs;
+    if (storm.state === "wait" && storm.timer <= 0) {
+      var ph = STORM_PHASES[Math.min(storm.phase, STORM_PHASES.length - 1)];
+      storm.state = "shrink"; storm.timer = ph.shrink;
+      storm.fromR = storm.r; storm.toR = ph.r;
+      storm.fromX = storm.x; storm.fromY = storm.y;
+      var maxShift = Math.max(0, (storm.r - ph.r) * 0.55);
+      storm.toX = clamp(storm.x + rand(-maxShift, maxShift), ph.r, WORLD - ph.r);
+      storm.toY = clamp(storm.y + rand(-maxShift, maxShift), ph.r, WORLD - ph.r);
+      storm.dmg = ph.dmg;
+      banner("⚡ Der Storm zieht zu!");
+      feed("⚡ <b>Storm</b> wird enger – rein in den Kreis!");
+      sndStormWarn(); buzz(80);
+    } else if (storm.state === "shrink") {
+      var ph2 = STORM_PHASES[Math.min(storm.phase, STORM_PHASES.length - 1)];
+      var p = clamp(1 - storm.timer / ph2.shrink, 0, 1);
+      storm.r = storm.fromR + (storm.toR - storm.fromR) * p;
+      storm.x = storm.fromX + (storm.toX - storm.fromX) * p;
+      storm.y = storm.fromY + (storm.toY - storm.fromY) * p;
+      if (storm.timer <= 0) {
+        storm.phase++;
+        storm.state = "wait";
+        storm.timer = storm.phase < STORM_PHASES.length
+          ? STORM_PHASES[storm.phase].wait : 4000;
+        if (storm.phase >= STORM_PHASES.length) {
+          /* Endkreis: langsam weiter zuziehen, bis einer uebrig ist. */
+          storm.phase = STORM_PHASES.length - 1;
+          STORM_PHASES[storm.phase].r = Math.max(18, storm.r - 35);
+        }
+      }
+    }
+    /* Schaden ausserhalb des Kreises */
+    if (dist2(player.x, player.y, storm.x, storm.y) > storm.r * storm.r) {
+      player.hp -= storm.dmg * dtMs / 1000;
+      hurtFlash = Math.max(hurtFlash, 0.18);
+      if (player.hp <= 0) { player.hp = 0; endGame(false); }
+    }
+  }
+
+  /* ---- Update ---- */
+  function update(dt){
+    var dtMs = dt * 1000;
+    gameMs += dtMs;
+    /* Spieler bewegen */
+    var mx = joy.x, my = joy.y;
+    if (keys.left) mx -= 1;
+    if (keys.right) mx += 1;
+    if (keys.up) my -= 1;
+    if (keys.down) my += 1;
+    var ml = Math.sqrt(mx * mx + my * my);
+    if (ml > 1) { mx /= ml; my /= ml; ml = 1; }
+    var speed = player.speed * (gameMs < dashUntil ? 2.15 : 1);
+    if (ml > 0.08) {
+      player.x += mx * speed * dt;
+      player.y += my * speed * dt;
+      if (!fireHeld && !mouseFire) player.angle = Math.atan2(my, mx);
+      if (gameMs < dashUntil && Math.random() < 0.7) {
+        parts.push({ x: player.x, y: player.y, vx: -mx * 60, vy: -my * 60,
+          life: 0.3, max: 0.3, color: "#22d3ee", r: 4 });
+      }
+    }
+    collide(player);
+    if (fireHeld || mouseFire || keys.fire) tryShoot();
+    if (hurtFlash > 0) hurtFlash -= dt;
+
+    updateStorm(dtMs);
+    if (ended) return;
+
+    /* Gegner untereinander: Spielerzahl sinkt auch ohne dich. */
+    elimTimer -= dtMs;
+    if (elimTimer <= 0) {
+      elimTimer = rand(8000, 12500);
+      if (playersLeft > bots.length + 3 && playersLeft > 6) {
+        playersLeft--;
+        feed("💀 <b>" + nextName() + "</b> hat <b>" + nextName() + "</b> eliminiert");
+        if (playersLeft === 10) banner("Top 10! 👑");
+      }
+    }
+
+    /* Bots */
+    for (var i = bots.length - 1; i >= 0; i--) {
+      var b = bots[i];
+      var dx = player.x - b.x, dy = player.y - b.y;
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var inStorm = dist2(b.x, b.y, storm.x, storm.y) > storm.r * storm.r;
+      if (inStorm) b.hp -= storm.dmg * dt;
+      var tx, ty;
+      if (inStorm) { tx = storm.x - b.x; ty = storm.y - b.y; }
+      else if (d < 480) { tx = dx; ty = dy; }
+      else {
+        if (Math.random() < 0.004) b.wanderA = Math.atan2(storm.y - b.y, storm.x - b.x) + rand(-0.8, 0.8);
+        tx = Math.cos(b.wanderA); ty = Math.sin(b.wanderA);
+      }
+      var tl = Math.sqrt(tx * tx + ty * ty) || 1;
+      tx /= tl; ty /= tl;
+      var wantDist = d < 300 && !inStorm ? -0.55 : 1; /* Abstand halten */
+      var sx = 0, sy = 0;
+      if (d < 420 && !inStorm) {
+        if (gameMs > b.strafeAt) { b.strafe *= -1; b.strafeAt = gameMs + rand(800, 1900); }
+        sx = -dy / d * b.strafe * 0.75; sy = dx / d * b.strafe * 0.75;
+      }
+      b.x += (tx * wantDist + sx) * b.speed * dt;
+      b.y += (ty * wantDist + sy) * b.speed * dt;
+      b.angle = Math.atan2(dy, dx);
+      collide(b);
+      if (d < 320 && gameMs >= b.shootAt && bullets.length < 80) {
+        b.shootAt = gameMs + rand(1000, 1600);
+        var ba = Math.atan2(dy, dx) + rand(-0.2, 0.2);
+        bullets.push({ x: b.x + Math.cos(ba) * 22, y: b.y + Math.sin(ba) * 22,
+          vx: Math.cos(ba) * 430, vy: Math.sin(ba) * 430,
+          dmg: rand(3.5, 6.5), friendly: false, left: 380 });
+        tone(520, 160, 0.06, "square", 0.02);
+      }
+      if (b.hp <= 0) { /* Storm hat ihn geholt */
+        bots.splice(i, 1); playersLeft--;
+        feed("⚡ Der <b>Storm</b> hat <b>" + b.name + "</b> geholt");
+        if (playersLeft <= 1) { endGame(true); return; }
+        if (spawnedTotal < 24 && playersLeft - 1 > bots.length) spawnBot();
+      }
+    }
+
+    /* Kugeln */
+    for (var j = bullets.length - 1; j >= 0; j--) {
+      var bl = bullets[j];
+      var step = Math.sqrt(bl.vx * bl.vx + bl.vy * bl.vy) * dt;
+      bl.x += bl.vx * dt; bl.y += bl.vy * dt; bl.left -= step;
+      var dead = bl.left <= 0 || bl.x < 0 || bl.y < 0 || bl.x > WORLD || bl.y > WORLD || bulletBlocked(bl.x, bl.y);
+      if (!dead && bl.friendly) {
+        for (var k = bots.length - 1; k >= 0; k--) {
+          if (dist2(bl.x, bl.y, bots[k].x, bots[k].y) < 20 * 20) {
+            bots[k].hp -= bl.dmg;
+            burst(bl.x, bl.y, "#fca5a5", 3);
+            sndHit();
+            dead = true;
+            if (bots[k].hp <= 0) killBot(bots[k], k);
+            break;
+          }
+        }
+      } else if (!dead && !bl.friendly) {
+        if (dist2(bl.x, bl.y, player.x, player.y) < 19 * 19) {
+          dead = true;
+          damagePlayer(bl.dmg);
+          if (ended) return;
+        }
+      }
+      if (dead) bullets.splice(j, 1);
+    }
+
+    /* Truhen + Loot einsammeln */
+    for (var c = 0; c < chests.length; c++) {
+      var ch = chests[c];
+      if (!ch.open && dist2(player.x, player.y, ch.x, ch.y) < 42 * 42) {
+        ch.open = true; chestsOpened++;
+        burst(ch.x, ch.y, "#ffc21c", 12);
+        sndChest(); buzz(60);
+        if (player.weapon < WEAPONS.length - 1) {
+          player.weapon++;
+          banner("📦 " + WEAPONS[player.weapon].name + "!");
+          feed("📦 Truhe! Neue Waffe: <b>" + WEAPONS[player.weapon].name + "</b> +40");
+        } else {
+          player.shield = Math.min(100, player.shield + 50);
+          player.hp = Math.min(100, player.hp + 30);
+          banner("📦 Voller Loot!");
+          feed("📦 Truhe! <b>+Schild &amp; Heilung</b> +40");
+        }
+      }
+    }
+    for (var l = loots.length - 1; l >= 0; l--) {
+      var lt = loots[l];
+      if (dist2(player.x, player.y, lt.x, lt.y) < 34 * 34) {
+        if (lt.type === "shield" && player.shield >= 100) continue;
+        if (lt.type === "heal" && player.hp >= 100) continue;
+        if (lt.type === "shield") { player.shield = Math.min(100, player.shield + 50); feed("🧪 <b>Schild-Trank</b> +50 Schild"); }
+        else { player.hp = Math.min(100, player.hp + 45); feed("🩹 <b>Medkit</b> +45 Leben"); }
+        burst(lt.x, lt.y, lt.type === "shield" ? "#22d3ee" : "#4ade80", 7);
+        sndLoot(); buzz(30);
+        loots.splice(l, 1);
+      }
+    }
+
+    /* Partikel */
+    for (var p = parts.length - 1; p >= 0; p--) {
+      var pt = parts[p];
+      pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+      pt.vx *= 0.92; pt.vy *= 0.92;
+      pt.life -= dt;
+      if (pt.life <= 0) parts.splice(p, 1);
+    }
+    updateHud(false);
+  }
+
+  /* ---- Zeichnen (ohne Schatten/Blur = schnell) ---- */
+  function draw(){
+    viewW = canvas.clientWidth; viewH = canvas.clientHeight;
+    camX = clamp(player.x - viewW / 2, 0, Math.max(0, WORLD - viewW));
+    camY = clamp(player.y - viewH / 2, 0, Math.max(0, WORLD - viewH));
+    if (viewW >= WORLD) camX = (WORLD - viewW) / 2;
+    if (viewH >= WORLD) camY = (WORLD - viewH) / 2;
+    ctx.fillStyle = "#1a3d24";
+    ctx.fillRect(0, 0, viewW, viewH);
+    ctx.save();
+    ctx.translate(-camX, -camY);
+    var i, o;
+    for (i = 0; i < patches.length; i++) {
+      o = patches[i];
+      if (o.x + o.r < camX || o.y + o.r < camY || o.x - o.r > camX + viewW || o.y - o.r > camY + viewH) continue;
+      ctx.fillStyle = o.c;
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+    }
+    /* Welt-Rand */
+    ctx.strokeStyle = "rgba(255,194,28,.7)"; ctx.lineWidth = 4;
+    ctx.strokeRect(0, 0, WORLD, WORLD);
+    /* Haeuser */
+    for (i = 0; i < houses.length; i++) {
+      o = houses[i];
+      ctx.fillStyle = "#5b3a26"; ctx.fillRect(o.x, o.y, o.w, o.h);
+      ctx.fillStyle = "#8a4b2a"; ctx.fillRect(o.x + 8, o.y + 8, o.w - 16, o.h - 16);
+      ctx.strokeStyle = "#3d2716"; ctx.lineWidth = 3; ctx.strokeRect(o.x + 8, o.y + 8, o.w - 16, o.h - 16);
+    }
+    /* Felsen */
+    for (i = 0; i < rocks.length; i++) {
+      o = rocks[i];
+      ctx.fillStyle = "#6b7280";
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#9ca3af";
+      ctx.beginPath(); ctx.arc(o.x - o.r * 0.25, o.y - o.r * 0.25, o.r * 0.55, 0, Math.PI * 2); ctx.fill();
+    }
+    /* Truhen */
+    for (i = 0; i < chests.length; i++) {
+      o = chests[i];
+      ctx.fillStyle = o.open ? "#6b4a1f" : "#b45309";
+      ctx.fillRect(o.x - 17, o.y - 12, 34, 24);
+      ctx.fillStyle = o.open ? "#8a6a35" : "#ffc21c";
+      ctx.fillRect(o.x - 17, o.y - 12, 34, 7);
+      if (!o.open) {
+        ctx.fillStyle = "#fff3e2";
+        ctx.font = "bold 15px Barlow, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("?", o.x, o.y + 8);
+      }
+    }
+    /* Loot */
+    for (i = 0; i < loots.length; i++) {
+      o = loots[i];
+      ctx.fillStyle = o.type === "shield" ? "#22d3ee" : "#4ade80";
+      ctx.beginPath(); ctx.arc(o.x, o.y, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#082f1d";
+      ctx.font = "bold 13px Barlow, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(o.type === "shield" ? "S" : "+", o.x, o.y + 5);
+    }
+    /* Baeume */
+    for (i = 0; i < trees.length; i++) {
+      o = trees[i];
+      if (o.x + o.r < camX || o.y + o.r < camY || o.x - o.r > camX + viewW || o.y - o.r > camY + viewH) continue;
+      ctx.fillStyle = "#1e7a3c";
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#2fa84f";
+      ctx.beginPath(); ctx.arc(o.x - o.r * 0.2, o.y - o.r * 0.2, o.r * 0.62, 0, Math.PI * 2); ctx.fill();
+    }
+    /* Bots */
+    for (i = 0; i < bots.length; i++) drawFighter(bots[i], bots[i].color, false);
+    /* Spieler */
+    drawFighter(player, "#ff6a00", true);
+    /* Kugeln */
+    ctx.lineWidth = 3; ctx.lineCap = "round";
+    for (i = 0; i < bullets.length; i++) {
+      o = bullets[i];
+      ctx.strokeStyle = o.friendly ? "#ffe9b0" : "#fca5a5";
+      ctx.beginPath();
+      ctx.moveTo(o.x - o.vx * 0.018, o.y - o.vy * 0.018);
+      ctx.lineTo(o.x, o.y);
+      ctx.stroke();
+    }
+    /* Partikel */
+    for (i = 0; i < parts.length; i++) {
+      o = parts[i];
+      ctx.globalAlpha = clamp(o.life / o.max, 0, 1);
+      ctx.fillStyle = o.color;
+      ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    /* Storm: alles ausserhalb des Kreises lila */
+    ctx.beginPath();
+    ctx.rect(camX - 4, camY - 4, viewW + 8, viewH + 8);
+    ctx.arc(storm.x, storm.y, storm.r, 0, Math.PI * 2, true);
+    ctx.fillStyle = "rgba(109,40,217,.46)";
+    ctx.fill("evenodd");
+    ctx.strokeStyle = "#c4b5fd"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(storm.x, storm.y, storm.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+
+    if (hurtFlash > 0) {
+      ctx.fillStyle = "rgba(239,68,68," + clamp(hurtFlash, 0, 0.35).toFixed(3) + ")";
+      ctx.fillRect(0, 0, viewW, viewH);
+    }
+    drawMinimap();
+  }
+  function drawFighter(e, color, isPlayer){
+    /* Waffe */
+    ctx.strokeStyle = "#1f2937"; ctx.lineWidth = 6; ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(e.x + Math.cos(e.angle) * 10, e.y + Math.sin(e.angle) * 10);
+    ctx.lineTo(e.x + Math.cos(e.angle) * 30, e.y + Math.sin(e.angle) * 30);
+    ctx.stroke();
+    /* Koerper */
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = isPlayer ? "#fff3e2" : "rgba(0,0,0,.45)";
+    ctx.lineWidth = isPlayer ? 3.5 : 2;
+    ctx.stroke();
+    ctx.fillStyle = "#fde68a";
+    ctx.beginPath(); ctx.arc(e.x, e.y, 8, 0, Math.PI * 2); ctx.fill();
+    if (isPlayer) {
+      ctx.fillStyle = "#111827";
+      ctx.fillRect(e.x - 8, e.y - 4, 16, 5); /* Sonnenbrille, GmbH-Style */
+    }
+    if (!isPlayer) {
+      /* Name + Lebensbalken */
+      ctx.font = "600 12px Barlow, sans-serif"; ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(0,0,0,.55)";
+      var w = ctx.measureText(e.name).width + 10;
+      ctx.fillRect(e.x - w / 2, e.y - 42, w, 16);
+      ctx.fillStyle = "#fff3e2";
+      ctx.fillText(e.name, e.x, e.y - 30);
+      ctx.fillStyle = "rgba(0,0,0,.6)";
+      ctx.fillRect(e.x - 22, e.y - 25, 44, 6);
+      ctx.fillStyle = e.hp > 35 ? "#4ade80" : "#f87171";
+      ctx.fillRect(e.x - 22, e.y - 25, 44 * clamp(e.hp / 100, 0, 1), 6);
+    }
+  }
+  function drawMinimap(){
+    var s = 78, x = viewW / 2 - s / 2, y = 10, k = s / WORLD;
+    ctx.fillStyle = "rgba(8,3,2,.62)";
+    ctx.fillRect(x, y, s, s);
+    ctx.strokeStyle = "rgba(255,180,90,.6)"; ctx.lineWidth = 1.5;
+    ctx.strokeRect(x, y, s, s);
+    ctx.strokeStyle = "#c4b5fd"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x + storm.x * k, y + storm.y * k, storm.r * k, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#ffc21c";
+    ctx.beginPath(); ctx.arc(x + player.x * k, y + player.y * k, 3.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  /* ---- Spielschleife ---- */
+  function loop(ts){
+    if (!playing || paused) return;
+    rafId = requestAnimationFrame(loop);
+    var dt = Math.min((ts - lastTs) / 1000, 0.033);
+    lastTs = ts;
+    if (dt > 0) update(dt);
+    if (!ended) draw();
+  }
+  function startGame(){
+    audio(); /* Ton per Tap freischalten */
+    setupWorld();
+    playing = true; paused = false; ended = false;
+    overlay.hidden = true;
+    pauseBtn.disabled = false;
+    pauseBtn.textContent = "Pause";
+    banner("🪂 Drop! 25 Spieler!");
+    feed("🪂 <b>Du</b> bist gedroppt – viel Glück, Legende!");
+    tone(392, 784, 0.3, "triangle", 0.1);
+    noiseSnd(0.35, 0.07, 900);
+    if (!document.fullscreenElement && !box.classList.contains("zb-fs")) {
+      var nav = document.querySelector(".topnav");
+      var targetY = box.getBoundingClientRect().top + window.pageYOffset -
+        (nav ? nav.offsetHeight + 8 : 8);
+      window.scrollTo({ top: Math.max(targetY, 0),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    cancelAnimationFrame(rafId);
+    lastTs = performance.now();
+    rafId = requestAnimationFrame(loop);
+  }
+  function endGame(victory){
+    if (ended) return;
+    ended = true; playing = false;
+    cancelAnimationFrame(rafId);
+    pauseBtn.disabled = true;
+    var place = victory ? 1 : Math.max(2, playersLeft);
+    var bonus = victory ? 500 : place <= 3 ? 250 : place <= 5 ? 150 : place <= 10 ? 75 : 0;
+    var total = scoreNow() + bonus;
+    draw();
+    document.getElementById("zbEndTitle").innerHTML = victory
+      ? "👑 Victory <span>Royale!</span>" : "Eliminiert! 💀";
+    document.getElementById("zbFinalScore").textContent = total;
+    document.getElementById("zbPlace").textContent = victory
+      ? "#1 von 25 – die GmbH gewinnt!"
+      : "Platz #" + place + " von 25";
+    document.getElementById("zbFinalText").innerHTML =
+      "Punkte &middot; " + kills + " Kills (+" + kills * 120 + ") &middot; " +
+      chestsOpened + " Truhen (+" + chestsOpened * 40 + ") &middot; " +
+      Math.floor(gameMs / 1000) + " Sek. überlebt (+" + Math.floor(gameMs / 1000) * 4 + ")" +
+      (bonus ? " &middot; Platz-Bonus (+" + bonus + ")" : "") +
+      "<br>" + (victory ? "Null Bauen. Null Gnade. Nur Aim. 👑" : "Nochmal droppen, Legende – der Sieg wartet!");
+    var earn = document.getElementById("zbEarnMsg");
+    if (earn) earn.textContent = "";
+    startPanel.hidden = true;
+    endPanel.hidden = false;
+    overlay.hidden = false;
+    if (victory) { sndVictory(); buzz([70, 60, 70, 60, 160]); }
+    else { sndDeath(); buzz(160); }
+    /* Battle Pass: Punkte als XP melden (nur angemeldet zählt er). */
+    try {
+      document.dispatchEvent(new CustomEvent("bkwng-shooter-end", {
+        detail: { score: total }
+      }));
+    } catch (e) {}
+    updateHud(true);
+  }
+  function setPaused(on){
+    if (!playing) return;
+    paused = on;
+    pauseBtn.textContent = on ? "Weiter" : "Pause";
+    if (on) { cancelAnimationFrame(rafId); banner("Pause ⏸"); }
+    else { lastTs = performance.now(); rafId = requestAnimationFrame(loop); }
+  }
+
+  /* ---- Steuerung ---- */
+  var stick = document.getElementById("zbStick");
+  var knob = document.getElementById("zbStickKnob");
+  function stickMove(ev){
+    var r = stick.getBoundingClientRect();
+    var dx = ev.clientX - (r.left + r.width / 2);
+    var dy = ev.clientY - (r.top + r.height / 2);
+    var max = r.width / 2 - 8;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    if (d > max) { dx = dx / d * max; dy = dy / d * max; }
+    joy.x = dx / max; joy.y = dy / max;
+    knob.style.transform = "translate(" + dx + "px," + dy + "px)";
+  }
+  function stickEnd(){
+    joy.x = 0; joy.y = 0; joy.id = null;
+    knob.style.transform = "";
+  }
+  stick.addEventListener("pointerdown", function(ev){
+    ev.preventDefault();
+    joy.id = ev.pointerId;
+    try { stick.setPointerCapture(ev.pointerId); } catch (e) {}
+    stickMove(ev);
+  });
+  stick.addEventListener("pointermove", function(ev){
+    if (joy.id === ev.pointerId) stickMove(ev);
+  });
+  stick.addEventListener("pointerup", stickEnd);
+  stick.addEventListener("pointercancel", stickEnd);
+
+  var fireBtn = document.getElementById("zbFireBtn");
+  function fireOn(ev){ ev.preventDefault(); fireHeld = true; audio(); }
+  function fireOff(){ fireHeld = false; }
+  fireBtn.addEventListener("pointerdown", fireOn);
+  fireBtn.addEventListener("pointerup", fireOff);
+  fireBtn.addEventListener("pointercancel", fireOff);
+  fireBtn.addEventListener("pointerleave", fireOff);
+  fireBtn.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
+
+  var dashBtn = document.getElementById("zbDashBtn");
+  function tryDash(){
+    if (!playing || paused || gameMs < dashReadyAt) return;
+    dashUntil = gameMs + 210;
+    dashReadyAt = gameMs + 2400;
+    dashBtn.disabled = true;
+    window.setTimeout(function(){ dashBtn.disabled = false; }, 2400);
+    sndDash(); buzz(25);
+  }
+  dashBtn.addEventListener("pointerdown", function(ev){ ev.preventDefault(); tryDash(); });
+
+  canvas.addEventListener("pointerdown", function(ev){
+    if (ev.pointerType !== "mouse") return;
+    var r = canvas.getBoundingClientRect();
+    mouseX = ev.clientX - r.left; mouseY = ev.clientY - r.top;
+    mouseSeen = true; mouseFire = true; audio();
+  });
+  canvas.addEventListener("pointermove", function(ev){
+    if (ev.pointerType !== "mouse") return;
+    var r = canvas.getBoundingClientRect();
+    mouseX = ev.clientX - r.left; mouseY = ev.clientY - r.top;
+    mouseSeen = true;
+  });
+  window.addEventListener("pointerup", function(){ mouseFire = false; });
+
+  document.addEventListener("keydown", function(ev){
+    var k = ev.key.toLowerCase();
+    if (!playing) return;
+    if (k === "w" || k === "arrowup") keys.up = true;
+    else if (k === "s" || k === "arrowdown") keys.down = true;
+    else if (k === "a" || k === "arrowleft") keys.left = true;
+    else if (k === "d" || k === "arrowright") keys.right = true;
+    else if (k === " ") keys.fire = true;
+    else if (k === "shift") tryDash();
+    else return;
+    ev.preventDefault();
+  });
+  document.addEventListener("keyup", function(ev){
+    var k = ev.key.toLowerCase();
+    if (k === "w" || k === "arrowup") keys.up = false;
+    else if (k === "s" || k === "arrowdown") keys.down = false;
+    else if (k === "a" || k === "arrowleft") keys.left = false;
+    else if (k === "d" || k === "arrowright") keys.right = false;
+    else if (k === " ") keys.fire = false;
+  });
+
+  document.getElementById("zbStartBtn").addEventListener("click", startGame);
+  document.getElementById("zbAgainBtn").addEventListener("click", startGame);
+  pauseBtn.addEventListener("click", function(){ setPaused(!paused); });
+  soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? "Sound: An" : "Sound: Aus";
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    if (soundOn) sndLoot();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden && playing && !paused) setPaused(true);
+  });
+
+  /* ---- Vollbild (wie beim Shooter, mit iPhone-Fallback) ---- */
+  var fsBtns = document.querySelectorAll(".zb-fs-btn");
+  function fsActive(){
+    return !!(document.fullscreenElement || document.webkitFullscreenElement ||
+              box.classList.contains("zb-fs"));
+  }
+  function fsSync(){
+    var on = fsActive();
+    for (var i = 0; i < fsBtns.length; i++) {
+      fsBtns[i].textContent = on ? "⛶ Vollbild aus" : "⛶ Vollbild";
+      fsBtns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    window.setTimeout(fitCanvas, 60);
+  }
+  function fsFake(on){
+    box.classList.toggle("zb-fs", on);
+    document.body.style.overflow = on ? "hidden" : "";
+    fsSync();
+  }
+  function fsToggle(){
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) { try { exit.call(document); } catch (e) {} }
+      return;
+    }
+    if (box.classList.contains("zb-fs")) { fsFake(false); return; }
+    var req = box.requestFullscreen || box.webkitRequestFullscreen;
+    if (!req) { fsFake(true); return; }
+    try {
+      var p = req.call(box);
+      if (p && p.catch) p.catch(function(){ fsFake(true); });
+    } catch (e) { fsFake(true); }
+  }
+  for (var f = 0; f < fsBtns.length; f++) fsBtns[f].addEventListener("click", fsToggle);
+  document.addEventListener("fullscreenchange", fsSync);
+  document.addEventListener("webkitfullscreenchange", fsSync);
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && box.classList.contains("zb-fs")) fsFake(false);
+  });
+
+  /* ---- Canvas-Groesse: Pixel-Dichte gedeckelt (Performance) ---- */
+  function fitCanvas(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!playing && player) draw();
+  }
+  window.addEventListener("resize", fitCanvas);
+  window.addEventListener("orientationchange", function(){
+    window.setTimeout(fitCanvas, 120);
+  });
+
+  setupWorld();
+  fitCanvas();
+  draw();
+})();
+</script>
+
+<script>
+(function(){
+  var games={
+    shooter:{sec:"shooter",overlay:"shOverlay",end:"shEndPanel",start:"shStartBtn",again:"shAgainBtn"},
+    arena:{sec:"zerobuild",overlay:"zbOverlay",end:"zbEndPanel",start:"zbStartBtn",again:"zbAgainBtn"}
+  };
+  var btns=document.querySelectorAll("[data-gm-start]");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click",function(){
+      var g=games[this.getAttribute("data-gm-start")];
+      if(!g)return;
+      var sec=document.getElementById(g.sec);
+      if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+      window.setTimeout(function(){
+        var ov=document.getElementById(g.overlay);
+        if(!ov||ov.hidden)return; /* laeuft schon: nur hinscrollen */
+        var end=document.getElementById(g.end);
+        var btn=document.getElementById(end&&!end.hidden?g.again:g.start);
+        if(btn)btn.click();
+      },750);
+    });
+  }
 })();
 </script>
 </body>
