@@ -1241,6 +1241,16 @@
   .social-form{display:grid;gap:14px;margin-top:14px}
   .social-form .btn{justify-content:center;width:100%}
   .social-msg{margin-top:16px}
+  .social-subhead{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.18rem;letter-spacing:.07em;text-transform:uppercase;margin-top:22px;color:var(--fire2)}
+  .empty-note{color:var(--dim);font-size:.95rem;margin-top:10px}
+  .friend-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .btn-decline{background:rgba(127,29,29,.35);color:#fecaca;border:1px solid rgba(248,113,113,.55)}
+  .btn-decline:hover{background:rgba(153,27,27,.55);color:#fff}
+  .inbox-row{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(10,5,3,.5)}
+  .inbox-row .inbox-meta{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;color:var(--dim);font-size:.88rem}
+  .inbox-row .inbox-from{font-weight:700;color:var(--text);overflow-wrap:anywhere}
+  .inbox-row p{color:var(--muted);margin-top:6px;overflow-wrap:anywhere;white-space:pre-wrap}
+  .refresh-row{margin-top:14px}
   @media (max-width:820px){
     #profil,#freunde,#nachrichten{scroll-margin-top:370px}
     .profile-box{padding:28px 18px 24px}
@@ -1496,12 +1506,16 @@
 
         <div class="social-grid">
           <div class="social-block" id="freunde">
-            <h3>Freundschafts-Anfragen</h3>
-            <p class="auth-sub">Such dir einen Spieler aus und schick ihm eine Freundschafts-Anfrage. Ehrlich gesagt: Die Anfrage geht per E-Mail an Timo, er gibt sie weiter und entscheidet – ein direktes Freunde-Postfach auf der Seite gibt es noch nicht.</p>
-            <div class="field">
-              <label for="friendGreeting">Kurzer Gruß (freiwillig)</label>
-              <input id="friendGreeting" type="text" maxlength="120" placeholder="z. B. Bock auf Zero Build heute Abend?" autocomplete="off">
-            </div>
+            <h3>Freunde &amp; Anfragen</h3>
+            <p class="auth-sub">Anfrage senden – der andere Spieler sieht sie hier in seinem Profil und nimmt sie selbst an oder lehnt sie ab. Timo muss nichts mehr dazwischen machen.</p>
+            <div class="refresh-row"><button class="btn btn-ghost btn-small" id="friendRefresh" type="button">Anfragen &amp; Freunde aktualisieren</button></div>
+            <h4 class="social-subhead">Offene Anfragen an dich</h4>
+            <div class="friend-list" id="incomingList"><p class="empty-note">Wird geladen …</p></div>
+            <h4 class="social-subhead">Deine Freunde</h4>
+            <div class="friend-list" id="acceptedList"><p class="empty-note">Wird geladen …</p></div>
+            <h4 class="social-subhead">Gesendete Anfragen</h4>
+            <div class="friend-list" id="outgoingList"><p class="empty-note">Wird geladen …</p></div>
+            <h4 class="social-subhead">Spieler anfragen</h4>
             <div class="friend-list" id="friendList"></div>
             <form class="social-form" id="friendOtherForm">
               <div class="field">
@@ -1515,7 +1529,7 @@
 
           <div class="social-block" id="nachrichten">
             <h3>Nachrichten</h3>
-            <p class="auth-sub">Schreib einem Spieler eine Nachricht. Ehrlich gesagt: Sie geht per E-Mail an Timo, er prüft sie und gibt sie weiter – ein direkter Chat mit Postfach auf der Seite gibt es noch nicht, eine Antwort kommt also nicht automatisch hier an.</p>
+            <p class="auth-sub">Schreib einem Spieler direkt eine Nachricht – er sieht sie hier in seinem Profil unter „Empfangene Nachrichten“. Deine empfangenen Nachrichten stehen unten.</p>
             <form class="social-form" id="msgForm">
               <div class="field">
                 <label for="msgTo">An wen?<span class="req">Pflicht</span></label>
@@ -1535,15 +1549,18 @@
                 <label for="msgText">Deine Nachricht<span class="req">Pflicht</span></label>
                 <textarea id="msgText" maxlength="500" placeholder="z. B. Heute Abend um 20 Uhr Lobby? Bauen verboten, Aim erlaubt!" required aria-required="true"></textarea>
               </div>
-              <button class="btn btn-fire" id="msgBtn" type="submit">Nachricht an Timo zum Weitergeben senden</button>
+              <button class="btn btn-fire" id="msgBtn" type="submit">Nachricht direkt senden</button>
             </form>
             <p class="auth-msg social-msg" id="msgStatus" role="status" aria-live="polite" hidden></p>
+            <h4 class="social-subhead">Empfangene Nachrichten</h4>
+            <div class="refresh-row"><button class="btn btn-ghost btn-small" id="inboxRefresh" type="button">Nachrichten aktualisieren</button></div>
+            <div class="friend-list" id="inboxList"><p class="empty-note">Wird geladen …</p></div>
           </div>
         </div>
       </div>
     </div>
 
-    <p class="auth-note"><b>Sicherheit:</b> Freundlich bleiben, Legende – keine perversen, beleidigenden oder ekligen Inhalte. Timo liest jede Anfrage und Nachricht zuerst und entscheidet, ob sie weitergegeben wird. Was nicht geht, fliegt raus.</p>
+    <p class="auth-note"><b>Sicherheit:</b> Freundlich bleiben, Legende – ein Wortfilter blockiert perverse und beleidigende Inhalte, bevor sie rausgehen oder angezeigt werden. Anfragen nimmt jeder Spieler selbst an oder lehnt sie ab.</p>
   </section>
 
   <section id="was">
@@ -4478,16 +4495,15 @@
 </script>
 
 <script>
-/* ---- Profil-Seite, Freundschafts-Anfragen, Nachrichten ----
-   Nutzt die Supabase-Anmeldung oben (Sitzung in localStorage
-   "bkwng-login" + Event "bkwng-auth"). Es gibt keine Datenbank-
-   Tabellen fuer Freunde/Nachrichten: Anfragen und Nachrichten
-   gehen ehrlich per FormSubmit-E-Mail an Timo, er prueft und
-   entscheidet, ob er sie weitergibt. Kein direktes Postfach. */
+/* ---- Profil-Seite, Freunde, Nachrichten (Supabase REST) ----
+   Tabellen: friends (von, an, status: offen/angenommen/abgelehnt)
+   und messages (von, an, text). Nur angemeldet, Gamertag aus dem
+   Login. Empfaenger nimmt Anfragen selbst an / lehnt ab. */
 (function(){
   "use strict";
   var STORE_KEY = "bkwng-login";
-  var FORMSUBMIT_URL = "https://formsubmit.co/weltintimo7@gmail.com";
+  var SUPABASE_URL = "https://ratiyfgsyzyukecfunsz.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_1aZM03D2XlDUHRcbnqrWLw_0JLfOaSI";
   var PLAYERS = [
     { name: "xiiiDeadpool2", role: "Admin & Geschäftsführer · Rusher" },
     { name: "DerWahreDeadpool", role: "Sniper" },
@@ -4510,25 +4526,47 @@
     el.className = "auth-msg social-msg" + (kind ? " " + kind : "");
     el.hidden = !text;
   }
-  /* Grober Filter: perverse/beleidigende Inhalte gehen gar nicht erst raus.
-     Timo prueft danach trotzdem alles selbst und entscheidet. */
-  var BLOCKED = ["fick", "porno", "nackt", "schwanz", "muschi", "hurensohn",
-                 "wichser", "arschloch", "nutte", "vergewalt"];
+  /* Wortfilter: perverse/beleidigende Inhalte gehen nicht raus
+     und werden auch im Postfach nicht angezeigt. */
+  var BLOCKED = ["fick","porno","nackt","schwanz","muschi","hurensohn",
+                 "wichs","arschloch","nutte","vergewalt","fotze","penis",
+                 "vagina","titten","hure","bastard","missgeburt"];
   function blockedWord(text){
-    var low = " " + String(text || "").toLowerCase() + " ";
+    var low = String(text || "").toLowerCase()
+      .replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e")
+      .replace(/4/g,"a").replace(/5/g,"s").replace(/@/g,"a")
+      .replace(/[^a-z\u00e4\u00f6\u00fc\u00df]/g,"");
     for (var i = 0; i < BLOCKED.length; i++) {
       if (low.indexOf(BLOCKED[i]) !== -1) return true;
     }
     return false;
   }
-  function sendToTimo(fields){
-    var fd = new FormData();
-    Object.keys(fields).forEach(function(k){ fd.append(k, fields[k]); });
-    fd.append("_template", "table");
-    fd.append("_captcha", "false");
-    /* Wie beim Shooter-Score: no-cors, Antwort undurchsichtig,
-       nur ein Netzwerkfehler laesst das Senden scheitern. */
-    return fetch(FORMSUBMIT_URL, { method: "POST", mode: "no-cors", body: fd });
+  function accessToken(){
+    try {
+      var s = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null");
+      return (s && s.access_token) || "";
+    } catch (e) { return ""; }
+  }
+  function rest(path, method, body){
+    var headers = { "apikey": SUPABASE_KEY, "Content-Type": "application/json",
+                    "Prefer": "return=representation" };
+    var tok = accessToken();
+    if (!tok) return Promise.reject(new Error("Nicht angemeldet"));
+    headers["Authorization"] = "Bearer " + tok;
+    return fetch(SUPABASE_URL + path, {
+      method: method || "GET", headers: headers,
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function(res){
+      return res.text().then(function(text){
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) {}
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return data;
+      });
+    });
+  }
+  function likeMe(){
+    return String(me.gamertag).replace(/[%*,()]/g, " ").trim();
   }
 
   /* ---- Eigene Karte: Klon aus der Spieler-Liste ---- */
@@ -4554,69 +4592,219 @@
     }
   }
 
-  /* ---- Freunde-Liste ---- */
+  /* ---- Freunde + Nachrichten: Supabase REST ---- */
   var friendList = document.getElementById("friendList");
+  var incomingList = document.getElementById("incomingList");
+  var acceptedList = document.getElementById("acceptedList");
+  var outgoingList = document.getElementById("outgoingList");
+  var inboxList = document.getElementById("inboxList");
   var friendMsg = document.getElementById("friendMsg");
-  var sentFriends = {};
+  var msgStatus = document.getElementById("msgStatus");
+  var friendRows = [];
+  var inboxRows = [];
+  var socialLoaded = false;
+  var socialLoading = null;
+
+  function isMe(name){ return norm(name) === norm(me.gamertag); }
+  function otherOf(row){ return isMe(row.von) ? row.an : row.von; }
+  function relation(name){
+    for (var i = 0; i < friendRows.length; i++) {
+      var r = friendRows[i];
+      if ((isMe(r.von) && norm(r.an) === norm(name)) ||
+          (isMe(r.an) && norm(r.von) === norm(name))) return r;
+    }
+    return null;
+  }
+  function emptyNote(el, text){
+    el.innerHTML = "";
+    var p = document.createElement("p");
+    p.className = "empty-note"; p.textContent = text;
+    el.appendChild(p);
+  }
+  function nameRow(name, sub){
+    var row = document.createElement("div"); row.className = "friend-row";
+    var span = document.createElement("span"); span.className = "friend-name";
+    span.textContent = name;
+    if (sub) { var s = document.createElement("small"); s.textContent = sub; span.appendChild(s); }
+    row.appendChild(span);
+    return row;
+  }
+  function smallBtn(text, cls, fn){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-small " + cls; b.textContent = text;
+    if (fn) b.addEventListener("click", function(){ fn(b); });
+    return b;
+  }
+
   function renderFriends(){
+    if (!me) return;
+    /* Spieler anfragen (bekannte Spieler, mit aktuellem Stand) */
     friendList.innerHTML = "";
     PLAYERS.forEach(function(player){
-      var row = document.createElement("div");
-      row.className = "friend-row";
-      var name = document.createElement("span");
-      name.className = "friend-name";
-      name.textContent = player.name;
-      var small = document.createElement("small");
-      small.textContent = player.role;
-      name.appendChild(small);
-      row.appendChild(name);
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn btn-fire btn-small";
-      if (norm(player.name) === norm(me.gamertag)) {
-        btn.textContent = "Das bist du";
-        btn.disabled = true;
-      } else if (sentFriends[norm(player.name)]) {
-        btn.textContent = "Anfrage gesendet ✓";
-        btn.disabled = true;
+      var row = nameRow(player.name, player.role);
+      var rel = relation(player.name);
+      var btn;
+      if (isMe(player.name)) {
+        btn = smallBtn("Das bist du", "btn-ghost"); btn.disabled = true;
+      } else if (rel && rel.status === "angenommen") {
+        btn = smallBtn("Freunde ✓", "btn-ghost"); btn.disabled = true;
+      } else if (rel && rel.status === "offen" && isMe(rel.von)) {
+        btn = smallBtn("Anfrage offen – wartet", "btn-ghost"); btn.disabled = true;
+      } else if (rel && rel.status === "offen") {
+        btn = smallBtn("Anfrage annehmen", "btn-fire", function(b){ decide(rel, "angenommen", b); });
+      } else if (rel && rel.status === "abgelehnt") {
+        btn = smallBtn("Erneut anfragen", "btn-fire", function(b){ sendFriendRequest(player.name, b); });
       } else {
-        btn.textContent = "Freundschafts-Anfrage senden";
-        btn.addEventListener("click", function(){ sendFriendRequest(player.name, btn); });
+        btn = smallBtn("Freundschafts-Anfrage senden", "btn-fire", function(b){ sendFriendRequest(player.name, b); });
       }
       row.appendChild(btn);
       friendList.appendChild(row);
     });
+    /* Offene Anfragen an mich: selbst annehmen / ablehnen */
+    var incoming = friendRows.filter(function(r){ return r.status === "offen" && isMe(r.an); });
+    if (!incoming.length) emptyNote(incomingList, socialLoaded ? "Keine offenen Anfragen – alles erledigt, Legende." : "Wird geladen …");
+    else {
+      incomingList.innerHTML = "";
+      incoming.forEach(function(r){
+        var row = nameRow(r.von, "möchte dein Freund sein");
+        var actions = document.createElement("div"); actions.className = "friend-actions";
+        actions.appendChild(smallBtn("Annehmen", "btn-fire", function(b){ decide(r, "angenommen", b); }));
+        actions.appendChild(smallBtn("Ablehnen", "btn-decline", function(b){ decide(r, "abgelehnt", b); }));
+        row.appendChild(actions);
+        incomingList.appendChild(row);
+      });
+    }
+    /* Freunde-Liste */
+    var friends = friendRows.filter(function(r){ return r.status === "angenommen"; });
+    if (!friends.length) emptyNote(acceptedList, socialLoaded ? "Noch keine Freunde hier – schick unten eine Anfrage raus!" : "Wird geladen …");
+    else {
+      acceptedList.innerHTML = "";
+      friends.forEach(function(r){
+        var name = otherOf(r);
+        var row = nameRow(name, "Freund ✓");
+        row.appendChild(smallBtn("Nachricht schreiben", "btn-ghost", function(){
+          document.getElementById("msgOther").value = name;
+          document.getElementById("msgText").focus();
+          document.getElementById("nachrichten").scrollIntoView({ behavior: "smooth", block: "start" });
+        }));
+        acceptedList.appendChild(row);
+      });
+    }
+    /* Gesendete, noch offene Anfragen */
+    var outgoing = friendRows.filter(function(r){ return r.status === "offen" && isMe(r.von); });
+    if (!outgoing.length) emptyNote(outgoingList, socialLoaded ? "Keine gesendete Anfrage wartet gerade." : "Wird geladen …");
+    else {
+      outgoingList.innerHTML = "";
+      outgoing.forEach(function(r){
+        outgoingList.appendChild(nameRow(r.an, "wartet auf Antwort"));
+      });
+    }
   }
+
+  function renderInbox(){
+    if (!me) return;
+    if (!inboxRows.length) {
+      emptyNote(inboxList, socialLoaded ? "Noch keine Nachrichten empfangen." : "Wird geladen …");
+      return;
+    }
+    inboxList.innerHTML = "";
+    inboxRows.forEach(function(m){
+      var box = document.createElement("div"); box.className = "inbox-row";
+      var meta = document.createElement("div"); meta.className = "inbox-meta";
+      var from = document.createElement("span"); from.className = "inbox-from";
+      from.textContent = "Von " + m.von;
+      var when = document.createElement("span");
+      try { when.textContent = new Date(m.created_at).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+      catch (e) { when.textContent = ""; }
+      meta.appendChild(from); meta.appendChild(when);
+      var body = document.createElement("p");
+      body.textContent = blockedWord(m.text)
+        ? "[Diese Nachricht wurde vom Wortfilter blockiert.]"
+        : String(m.text || "");
+      box.appendChild(meta); box.appendChild(body);
+      inboxList.appendChild(box);
+    });
+  }
+
+  function loadSocial(){
+    if (!me) return Promise.resolve();
+    if (socialLoading) return socialLoading;
+    var fPath = "/rest/v1/friends?select=id,von,an,status,created_at&or=" +
+      encodeURIComponent("(von.ilike." + likeMe() + ",an.ilike." + likeMe() + ")") +
+      "&order=created_at.desc&limit=100";
+    var mPath = "/rest/v1/messages?select=id,von,an,text,created_at&an=ilike." +
+      encodeURIComponent(likeMe()) + "&order=created_at.desc&limit=50";
+    socialLoading = Promise.all([rest(fPath), rest(mPath)]).then(function(res){
+      friendRows = Array.isArray(res[0]) ? res[0] : [];
+      inboxRows = Array.isArray(res[1]) ? res[1] : [];
+      socialLoaded = true;
+      renderFriends(); renderInbox();
+    }).catch(function(){
+      socialLoaded = true;
+      renderFriends(); renderInbox();
+      show(friendMsg, "Freunde und Anfragen konnten nicht geladen werden – Internet prüfen und auf „Aktualisieren“ tippen.", "error");
+    }).then(function(){ socialLoading = null; });
+    return socialLoading;
+  }
+
+  function decide(row, status, btn){
+    if (btn) { btn.disabled = true; btn.textContent = "Einen Moment …"; }
+    rest("/rest/v1/friends?id=eq." + encodeURIComponent(row.id), "PATCH", { status: status })
+      .then(function(){ return loadSocial(); })
+      .then(function(){
+        show(friendMsg, status === "angenommen"
+          ? "Stark! " + row.von + " ist jetzt dein Freund. 🎉"
+          : "Anfrage von " + row.von + " abgelehnt.", "success");
+      })
+      .catch(function(){
+        show(friendMsg, "Das hat nicht geklappt – bitte nochmal versuchen.", "error");
+        loadSocial();
+      });
+  }
+
   function sendFriendRequest(toName, btn){
-    var greeting = document.getElementById("friendGreeting").value.trim().slice(0, 120);
-    if (norm(toName) === norm(me.gamertag)) {
+    toName = String(toName || "").trim().slice(0, 40);
+    if (!toName) { show(friendMsg, "Bitte erst einen Gamertag eintippen.", "error"); return; }
+    if (isMe(toName)) {
       show(friendMsg, "An dich selbst brauchst du keine Anfrage – du bist schon dein bester Freund, Legende.", "info");
       return;
     }
-    if (blockedWord(greeting)) {
-      show(friendMsg, "Stopp! So ein Gruß geht nicht raus – freundlich bleiben, keine perversen oder beleidigenden Inhalte.", "error");
+    if (blockedWord(toName)) {
+      show(friendMsg, "Stopp! So ein Gamertag geht nicht – freundlich bleiben, keine perversen Inhalte.", "error");
       return;
     }
-    btn.disabled = true;
-    btn.textContent = "Wird gesendet …";
+    var oldText = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Wird gesendet …"; }
     show(friendMsg, "", "");
-    sendToTimo({
-      "_subject": "Freundschafts-Anfrage – BAUEN? KENNEN WIR NICHT GMBH",
-      "Typ": "Freundschafts-Anfrage",
-      "Von Gamertag": me.gamertag,
-      "Von E-Mail": me.email,
-      "An Spieler": toName,
-      "Gruß": greeting || "(kein Gruß)",
-      "Entscheidung": "Timo prüft die Anfrage und entscheidet, ob er sie an den Spieler weitergibt. Kein perverser oder beleidigender Inhalt darf durch."
-    }).then(function(){
-      sentFriends[norm(toName)] = true;
-      btn.textContent = "Anfrage gesendet ✓";
-      show(friendMsg, "Stark, " + me.gamertag + "! Deine Freundschafts-Anfrage an " + toName +
-        " wurde an Timo geschickt. Er gibt sie weiter, wenn alles passt – eine automatische Bestätigung auf der Seite gibt es noch nicht.", "success");
+    (socialLoaded ? Promise.resolve() : loadSocial()).then(function(){
+      var rel = relation(toName);
+      if (rel && rel.status === "angenommen") {
+        show(friendMsg, toName + " ist schon dein Freund. ✓", "info");
+        renderFriends(); return null;
+      }
+      if (rel && rel.status === "offen" && isMe(rel.von)) {
+        show(friendMsg, "Deine Anfrage an " + toName + " ist schon raus und wartet auf Antwort.", "info");
+        renderFriends(); return null;
+      }
+      if (rel && rel.status === "offen") {
+        show(friendMsg, toName + " hat dir schon eine Anfrage geschickt – nimm sie oben bei „Offene Anfragen an dich“ an!", "info");
+        renderFriends(); return null;
+      }
+      if (rel && rel.status === "abgelehnt") {
+        return rest("/rest/v1/friends?id=eq." + encodeURIComponent(rel.id), "PATCH",
+          { von: me.gamertag, an: toName, status: "offen" });
+      }
+      return rest("/rest/v1/friends", "POST",
+        { von: me.gamertag, an: toName, status: "offen" });
+    }).then(function(sent){
+      if (!sent) return;
+      return loadSocial().then(function(){
+        show(friendMsg, "Stark, " + me.gamertag + "! Deine Anfrage an " + toName +
+          " ist raus. " + toName + " sieht sie im eigenen Profil und entscheidet selbst.", "success");
+      });
     }).catch(function(){
-      btn.disabled = false;
-      btn.textContent = "Freundschafts-Anfrage senden";
-      show(friendMsg, "Senden hat nicht geklappt – deine Anfrage ist NICHT bei Timo angekommen. Prüf deine Internetverbindung und versuch es noch einmal.", "error");
+      if (btn) { btn.disabled = false; btn.textContent = oldText; }
+      show(friendMsg, "Senden hat nicht geklappt – deine Anfrage ist NICHT raus. Internet prüfen und nochmal versuchen.", "error");
     });
   }
   document.getElementById("friendOtherForm").addEventListener("submit", function(ev){
@@ -4628,52 +4816,42 @@
     }
     sendFriendRequest(toName, document.getElementById("friendOtherBtn"));
   });
+  document.getElementById("friendRefresh").addEventListener("click", function(){
+    show(friendMsg, "", ""); loadSocial();
+  });
+  document.getElementById("inboxRefresh").addEventListener("click", function(){
+    show(msgStatus, "", ""); loadSocial();
+  });
 
-  /* ---- Nachrichten ---- */
-  var msgStatus = document.getElementById("msgStatus");
+  /* ---- Nachrichten direkt senden ---- */
   document.getElementById("msgForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     var other = document.getElementById("msgOther").value.trim().slice(0, 40);
     var toName = other || document.getElementById("msgTo").value;
     var text = document.getElementById("msgText").value.trim().slice(0, 500);
-    if (!toName) {
-      show(msgStatus, "Bitte erst auswählen, an wen die Nachricht geht.", "error");
-      return;
-    }
-    if (!text) {
-      show(msgStatus, "Bitte erst eine Nachricht eintippen.", "error");
-      return;
-    }
-    if (norm(toName) === norm(me.gamertag)) {
+    if (!toName) { show(msgStatus, "Bitte erst auswählen, an wen die Nachricht geht.", "error"); return; }
+    if (!text) { show(msgStatus, "Bitte erst eine Nachricht eintippen.", "error"); return; }
+    if (isMe(toName)) {
       show(msgStatus, "Eine Nachricht an dich selbst? Die liest du gerade schon, Legende.", "info");
       return;
     }
-    if (blockedWord(text)) {
-      show(msgStatus, "Stopp! So eine Nachricht geht nicht raus – freundlich bleiben, keine perversen oder beleidigenden Inhalte. Timo entscheidet bei allem mit.", "error");
+    if (blockedWord(text) || blockedWord(toName)) {
+      show(msgStatus, "Stopp! So eine Nachricht geht nicht raus – freundlich bleiben, keine perversen oder beleidigenden Inhalte.", "error");
       return;
     }
     var btn = document.getElementById("msgBtn");
-    btn.disabled = true;
-    btn.textContent = "Wird gesendet …";
+    btn.disabled = true; btn.textContent = "Wird gesendet …";
     show(msgStatus, "", "");
-    sendToTimo({
-      "_subject": "Nachricht an Spieler – BAUEN? KENNEN WIR NICHT GMBH",
-      "Typ": "Nachricht zwischen Spielern",
-      "Von Gamertag": me.gamertag,
-      "Von E-Mail": me.email,
-      "An Spieler": toName,
-      "Nachricht": text,
-      "Entscheidung": "Timo prüft die Nachricht und entscheidet, ob er sie an den Spieler weitergibt. Kein perverser oder beleidigender Inhalt darf durch."
-    }).then(function(){
-      btn.disabled = false;
-      btn.textContent = "Nachricht an Timo zum Weitergeben senden";
-      document.getElementById("msgText").value = "";
-      show(msgStatus, "Nachricht an " + toName + " wurde an Timo geschickt. Er prüft sie und gibt sie weiter, wenn alles passt – ein direktes Postfach auf der Seite gibt es noch nicht.", "success");
-    }).catch(function(){
-      btn.disabled = false;
-      btn.textContent = "Nachricht an Timo zum Weitergeben senden";
-      show(msgStatus, "Senden hat nicht geklappt – deine Nachricht ist NICHT bei Timo angekommen. Prüf deine Internetverbindung und versuch es noch einmal.", "error");
-    });
+    rest("/rest/v1/messages", "POST", { von: me.gamertag, an: toName, text: text })
+      .then(function(){
+        btn.disabled = false; btn.textContent = "Nachricht direkt senden";
+        document.getElementById("msgText").value = "";
+        show(msgStatus, "Nachricht an " + toName + " gesendet! Er sieht sie in seinem Profil unter „Empfangene Nachrichten“.", "success");
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = "Nachricht direkt senden";
+        show(msgStatus, "Senden hat nicht geklappt – deine Nachricht ist NICHT raus. Internet prüfen und nochmal versuchen.", "error");
+      });
   });
 
   /* ---- Login-Stand anzeigen ---- */
@@ -4681,13 +4859,15 @@
     var loggedIn = !!(me && me.gamertag);
     locked.hidden = loggedIn;
     main.hidden = !loggedIn;
-    if (!loggedIn) return;
+    if (!loggedIn) { friendRows = []; inboxRows = []; socialLoaded = false; return; }
     document.getElementById("profileGamertag").textContent = me.gamertag;
     document.getElementById("profileEmail").textContent = me.email || "";
     document.getElementById("profileAvatar").textContent =
       (me.gamertag.charAt(0) || "?").toUpperCase();
     renderOwnCard();
     renderFriends();
+    renderInbox();
+    loadSocial();
   }
   function fromStorage(){
     try {
