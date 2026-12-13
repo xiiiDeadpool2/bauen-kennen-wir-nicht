@@ -4756,7 +4756,17 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   function sndCount(go){ beep(go ? 1046 : 523, go ? 1568 : 523, go ? 0.34 : 0.16, "square", 0.09); if (go) noise(0.2, 0.14); }
   function sndGold(){ beep(880, 880, 0.09, "triangle", 0.09); beep(1174, 1174, 0.09, "triangle", 0.09, 0.08); beep(1568, 1568, 0.14, "triangle", 0.09, 0.16); }
   function sndStorm(){ beep(300, 55, 0.34, "sawtooth", 0.11); noise(0.3, 0.16); }
-  function sndEnd(){ beep(523, 523, 0.14, "triangle", 0.1); beep(659, 659, 0.14, "triangle", 0.1, 0.14); beep(784, 784, 0.14, "triangle", 0.1, 0.28); beep(1046, 1046, 0.3, "triangle", 0.11, 0.42); }
+  /* Lustiger End-Sound: Party-Tröte + Rutschpfeife + Tadaa,
+     bei wenig Punkten traurige Posaune (Wah-wah-wah). */
+  function sndEnd(){
+    if (score < 150) { [392,370,349,294].forEach(function(f,i){
+      beep(f, f*0.94, i===3?0.55:0.2, "sawtooth", 0.09, i*0.24); }); return; }
+    beep(740,500,0.16,"sawtooth",0.09); beep(740,500,0.16,"sawtooth",0.09,0.19);
+    beep(480,1900,0.42,"sine",0.11,0.38);
+    beep(1400,320,0.28,"sine",0.09,0.82);
+    [523,659,784,1046].forEach(function(f,i){ beep(f,f,0.22,"triangle",0.11,1.12+i*0.09); });
+    noise(0.35,0.12,1.15);
+  }
   function sndLlama(){ [660,880,1100,1320].forEach(function(f,i){ beep(f, f*1.2, 0.09, "sine", 0.1, i*0.06); }); }
   function sndShield(){ beep(1568, 2093, 0.16, "triangle", 0.11); beep(784, 784, 0.2, "sine", 0.08, 0.02); }
   function sndBrick(){ noise(0.18, 0.2); beep(140, 55, 0.22, "square", 0.13); }
@@ -5149,7 +5159,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     startPanel.hidden = true;
     endPanel.hidden = false;
     overlay.hidden = false;
-    sndEnd(); sndTier(); buzz([60, 60, 120]);
+    sndEnd(); buzz([60, 60, 120]);
     confettiRain(); flash(false);
     arena.classList.remove("fever", "danger");
     /* Battle Pass: Score als XP melden (nur angemeldet zählt er). */
