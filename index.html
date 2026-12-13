@@ -2695,15 +2695,15 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
             <h3>60 Sekunden <span>Mauerfrei!</span></h3>
             <p>Tippe in <b>60 Sekunden</b> so viele Ziele ab wie du kannst. Combo aufbauen, <b>FEVER-MODUS</b> zünden – und am Ende den <b>👹 Mauer-Boss</b> mit 8 Treffern zerlegen!</p>
             <div class="sh-legend">
-              <span><i class="lg-normal"></i>Ziel: +10</span>
-              <span><i class="lg-gold"></i>Gold: +30</span>
-              <span><i class="lg-fire"></i>Feuerball: +50</span>
+              <span><i class="lg-normal"></i>Ziel: +25</span>
+              <span><i class="lg-gold"></i>Gold: +60</span>
+              <span><i class="lg-fire"></i>Feuerball: +100</span>
               <span><i class="lg-time"></i>Zeit: +2 Sek.</span>
-              <span><i class="lg-llama"></i>🦙 Lama: +40</span>
-              <span><i class="lg-shield"></i>🛡️ Schild: +25</span>
+              <span><i class="lg-llama"></i>🦙 Lama: +80</span>
+              <span><i class="lg-shield"></i>🛡️ Schild: +50</span>
               <span><i class="lg-brick"></i>🧱 Mauer: −20</span>
               <span><i class="lg-storm"></i>Storm: −15</span>
-              <span><i class="lg-boss"></i>👹 Boss: +150</span>
+              <span><i class="lg-boss"></i>👹 Boss: +300</span>
             </div>
             <div class="sh-controls">
               <button class="build-btn" id="shStartBtn" type="button">▶ Jetzt ballern!</button>
@@ -2742,8 +2742,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       <div class="shooter-bottom">
         <div class="sh-card">
           <h3>So läuft's</h3>
-          <p><b>Rote Ziele</b> geben 10 Punkte, <b>Gold</b> 30, <b>🦙 Lama</b> 40, <b>Feuerball</b> 50, <b>Zeit-Ziel</b> +2 Sekunden. Das <b>🛡️ Schild</b> (+25) rettet deine Combo einmal vor Storm, Mauer oder Daneben. <b>Storm (−15)</b> und <b>🧱 Mauer (−20)</b>: Finger weg!</p>
-          <p>Ab <b>Combo ×10: FEVER-MODUS, doppelte Punkte</b>! In den <b>letzten 5 Sekunden</b> erscheint der <b>👹 Mauer-Boss</b>: 8 Treffer, jeder zählt, besiegt gibt es <b>+150</b>. Die <b>Tages-Challenge</b> über dem Spielfeld gibt <b>+100</b> – und nach der Runde kannst du mit <b>„Freund herausfordern“</b> einen Duell-Link kopieren.</p>
+          <p><b>Rote Ziele</b> geben 25 Punkte, <b>Gold</b> 60, <b>🦙 Lama</b> 80, <b>Feuerball</b> 100, <b>Zeit-Ziel</b> +2 Sekunden. Das <b>🛡️ Schild</b> (+50) rettet deine Combo einmal vor Storm oder Mauer. <b>Storm (−15)</b> und <b>🧱 Mauer (−20)</b>: Finger weg! <b>Daneben drücken? Combo bleibt!</b></p>
+          <p>Ab <b>Combo ×10: FEVER-MODUS, doppelte Punkte</b>! In den <b>letzten 5 Sekunden</b> erscheint der <b>👹 Mauer-Boss</b>: 8 Treffer, jeder zählt, besiegt gibt es <b>+300</b>. Die <b>Tages-Challenge</b> über dem Spielfeld gibt <b>+200</b> – und nach der Runde kannst du mit <b>„Freund herausfordern“</b> einen Duell-Link kopieren.</p>
           <p><b>Angemeldet</b> zählt dein Score zusätzlich als <b>XP für den gratis Battle Pass</b> hier drunter: Stufen freischalten, Rahmen, Effekte und Abzeichen abholen und auf deine Spieler-Karte legen.</p>
         </div>
         <div class="sh-card">
@@ -4694,14 +4694,14 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     : daily[1]==="hits" ? hits : daily[1]==="score" ? score : (bossKilled ? 1 : 0); }
   function dailyText(){ if (!dailyEl) return;
     dailyEl.classList.toggle("done", dailyDone);
-    dailyEl.textContent = dailyDone ? "✅ Tages-Challenge geschafft! +100 Punkte"
+    dailyEl.textContent = dailyDone ? "✅ Tages-Challenge geschafft! +200 Punkte"
       : "📅 Tages-Challenge: " + daily[0] + " · " + Math.min(dailyVal() || 0, daily[2]) +
-        "/" + daily[2] + " · Belohnung +100 Punkte"; }
+        "/" + daily[2] + " · Belohnung +200 Punkte"; }
   function checkDaily(){ dailyText();
     if (dailyDone || dailyVal() < daily[2]) return;
-    dailyDone = true; score += 100; dailyText();
+    dailyDone = true; score += 200; dailyText();
     sndDaily(); confettiRain(); buzz([50,50,100]);
-    window.setTimeout(function(){ banner("✅ TAGES-CHALLENGE! +100"); }, 980);
+    window.setTimeout(function(){ banner("✅ TAGES-CHALLENGE! +200"); }, 980);
     updateHud(remainMs); }
   dailyText();
 
@@ -4848,7 +4848,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   function popText(x, y, text, bad, big){
     var p = document.createElement("div");
     p.className = "sh-pop" + (bad ? " bad" : "") + (big ? " big" : "") +
-      (text === "DANEBEN" ? " miss" : "");
+      (text.indexOf("DANEBEN") === 0 ? " miss" : "");
     p.textContent = text;
     p.style.left = x + "px"; p.style.top = y + "px";
     arena.appendChild(p);
@@ -4922,14 +4922,14 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       var el = document.createElement("button");
       el.type = "button";
       el.className = "sh-target" + (type === "normal" ? "" : " " + type);
-      el.setAttribute("aria-label", type === "fire" ? "Feuerball, plus 50 Punkte"
+      el.setAttribute("aria-label", type === "fire" ? "Feuerball, plus 100 Punkte"
                         : type === "time" ? "Zeit-Ziel, plus 2 Sekunden"
-                        : type === "llama" ? "Lama, plus 40 Punkte"
-                        : type === "shield" ? "Schild, plus 25 Punkte, rettet die Combo"
-                        : type === "gold" ? "Gold-Ziel, plus 30 Punkte"
+                        : type === "llama" ? "Lama, plus 80 Punkte"
+                        : type === "shield" ? "Schild, plus 50 Punkte, rettet die Combo"
+                        : type === "gold" ? "Gold-Ziel, plus 60 Punkte"
                         : type === "storm" ? "Storm-Ziel, minus 15 Punkte, nicht antippen"
                         : type === "brick" ? "Mauer, minus 20 Punkte, nicht antippen"
-                        : "Ziel, plus 10 Punkte");
+                        : "Ziel, plus 25 Punkte");
       if (type === "fire") el.textContent = "🔥";
       if (type === "time") el.textContent = "+2s";
       if (type === "llama") el.textContent = "🦙";
@@ -4961,7 +4961,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     var y = Math.max(10, (arena.clientHeight - size) / 2 - 16);
     var el = document.createElement("button");
     el.type = "button"; el.className = "sh-target boss";
-    el.setAttribute("aria-label", "Mauer-Boss, 8 Treffer nötig, plus 150 Punkte");
+    el.setAttribute("aria-label", "Mauer-Boss, 8 Treffer nötig, plus 300 Punkte");
     el.innerHTML = '<span class="boss-face">👹</span>' +
       '<span class="boss-name">MAUER-BOSS</span>' +
       '<span class="boss-hp"><i style="width:100%"></i></span>';
@@ -4980,7 +4980,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     if (t.type === "boss" && t.hp > 1) {
       t.hp--; hits++; combo++;
       if (combo > bestCombo) bestCombo = combo;
-      var bp2 = (15 + (combo >= 5 ? Math.min((combo - 4) * 2, 20) : 0)) *
+      var bp2 = (30 + (combo >= 5 ? Math.min((combo - 4) * 5, 50) : 0)) *
                 (combo >= 10 ? 2 : 1);
       score += bp2;
       popText(cx, cy, "💥 +" + bp2, false, true);
@@ -5005,23 +5005,23 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       combo++;
       if (combo > bestCombo) bestCombo = combo;
       var fever = combo >= 10;
-      var base = t.type === "fire" ? 50 : t.type === "llama" ? 40
-               : t.type === "gold" ? 30 : t.type === "shield" ? 25
-               : t.type === "boss" ? 15 : t.type === "time" ? 5 : 10;
-      var bonus = combo >= 5 ? Math.min((combo - 4) * 2, 20) : 0;
+      var base = t.type === "fire" ? 100 : t.type === "llama" ? 80
+               : t.type === "gold" ? 60 : t.type === "shield" ? 50
+               : t.type === "boss" ? 30 : t.type === "time" ? 15 : 25;
+      var bonus = combo >= 5 ? Math.min((combo - 4) * 5, 50) : 0;
       var pts = (base + bonus) * (fever ? 2 : 1);
       score += pts;
       if (t.type === "gold") goldHits++;
       if (t.type === "fire") fireHits++;
       if (t.type === "llama") llamaHits++;
       if (t.type === "shield") shieldOn = true;
-      if (t.type === "boss") { bossKilled = true; score += 150; }
+      if (t.type === "boss") { bossKilled = true; score += 300; }
       if (t.type === "time") {
         remainMs = Math.min(remainMs + 2000, GAME_MS);
         popText(cx, cy, "+2 SEKUNDEN!", false, true);
         sndTime();
       } else if (t.type === "boss") {
-        popText(cx, cy, "👹 BOSS BESIEGT! +150", false, true);
+        popText(cx, cy, "👹 BOSS BESIEGT! +300", false, true);
       } else if (t.type === "shield") {
         popText(cx, cy, "🛡️ SCHILD AKTIV! +" + pts, false, true);
       } else {
@@ -5051,10 +5051,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     ev.preventDefault();
     var rect = arena.getBoundingClientRect();
     var mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
-    ripple(mx, my); popText(mx, my, "DANEBEN", true);
+    ripple(mx, my); popText(mx, my, "DANEBEN – COMBO BLEIBT!", true);
     sndShot(); noise(0.06, 0.08);
-    misses++;
-    breakCombo(mx, my); updateHud(remainMs);
+    misses++; updateHud(remainMs);
   });
 
   arena.addEventListener("pointermove", function(ev){
