@@ -1738,7 +1738,50 @@
   a.sh-small-btn{display:inline-flex;align-items:center;text-decoration:none}
   .gm-kicker{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:.92rem;margin-bottom:8px}
   @media (max-width:640px){#spiele{scroll-margin-top:300px}.gm-grid{grid-template-columns:1fr}.gm-box{padding:22px 14px 18px}}
+
+  /* ---- Bereiche: Start / Spieler / Spielhalle / Freunde / Nachrichten (Test) ---- */
+  html[data-aktiv="start"] [data-bereich]:not([data-bereich~="start"]),
+  html[data-aktiv="spieler"] [data-bereich]:not([data-bereich~="spieler"]),
+  html[data-aktiv="spielhalle"] [data-bereich]:not([data-bereich~="spielhalle"]),
+  html[data-aktiv="freunde"] [data-bereich]:not([data-bereich~="freunde"]),
+  html[data-aktiv="nachrichten"] [data-bereich]:not([data-bereich~="nachrichten"]),
+  html[data-aktiv="anmelden"] [data-bereich]:not([data-bereich~="anmelden"]){display:none!important}
+  .topnav nav a[data-tab].aktiv{color:#fff8f0;background:linear-gradient(180deg,#ff8a1e,#e63e00);box-shadow:0 6px 18px rgba(255,90,0,.4)}
+  .subnav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:16px 0 0}
+  .subnav a{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.92rem;color:var(--muted);text-decoration:none;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(26,13,7,.66);transition:color .15s ease,border-color .15s ease,background .15s ease}
+  .subnav a:hover{color:#ffd9a8;border-color:rgba(255,140,40,.65);background:rgba(255,106,0,.12)}
+  .subnav a:focus-visible,.bereich-karte:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .topnav.nav-hidden + .subnav{display:none}
+  .bereich-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:860px;margin:0 auto}
+  .bereich-karte{display:block;text-decoration:none;color:var(--text);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px 22px;transition:transform .18s ease,border-color .18s ease}
+  .bereich-karte:hover{transform:translateY(-4px);border-color:rgba(255,122,26,.6)}
+  .bereich-karte h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:1.45rem;line-height:1.1;margin-bottom:8px}
+  .bereich-karte h3 span{color:var(--fire)}
+  .bereich-karte p{color:var(--muted);font-size:.97rem}
+  .bereich-karte .los{display:inline-block;margin-top:14px;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fire2)}
+  /* Profil-Abschnitt teilen: Freunde zeigt Profil+Freunde, Nachrichten nur Nachrichten (+ Team-Chat darunter) */
+  html[data-aktiv="freunde"] #nachrichten{display:none!important}
+  html[data-aktiv="nachrichten"] #freunde,
+  html[data-aktiv="nachrichten"] #profil .sec-head:not(.bereich-kopf),
+  html[data-aktiv="nachrichten"] .profile-head,
+  html[data-aktiv="nachrichten"] .profile-card-zone{display:none!important}
+  html[data-aktiv="freunde"] .social-grid,
+  html[data-aktiv="nachrichten"] .social-grid{grid-template-columns:1fr}
+  .bereich-kopf{display:none}
+  html[data-aktiv="nachrichten"] .bereich-kopf{display:block}
+  section[id],header[id]{scroll-margin-top:110px}
+  @media (max-width:760px){
+    .bereich-grid{grid-template-columns:1fr}
+    .topnav nav a{padding:7px 9px;font-size:.92rem}
+    section[id],header[id]{scroll-margin-top:190px}
+    #anmelden,#profil,#freunde,#nachrichten,#battlepass,#zerobuild,#spiele{scroll-margin-top:200px}
+  }
+  @media (prefers-reduced-motion:reduce){.subnav a,.bereich-karte{transition:none}.bereich-karte:hover{transform:none}}
 </style>
+<script>
+window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:"start",test:"start",sounds:"start",spruch:"start",update:"start",teamabend:"start",ideen:"start",faq:"start",spieler:"spieler","karte-anpassen":"spieler",siege:"spieler",clips:"spieler",anfrage:"spieler",spiele:"spielhalle",shooter:"spielhalle",battlepass:"spielhalle",zerobuild:"spielhalle",profil:"freunde",freunde:"freunde",nachrichten:"nachrichten",chat:"nachrichten",anmelden:"anmelden"};
+(function(){var h=window.location.hash||"";var id=h.replace(/^#/,"");var a=h.indexOf("access_token=")>-1?"anmelden":(window.BEREICH[id]||"start");document.documentElement.setAttribute("data-aktiv",a);})();
+</script>
 </head>
 <body>
 <canvas id="embers" aria-hidden="true"></canvas>
@@ -1753,30 +1796,19 @@
   <div class="topnav" id="topnav">
     <a class="brand" href="#start">Bauen? <span>Kennen wir nicht</span></a>
     <nav aria-label="Hauptnavigation" id="mainNav">
-      <a href="#start">Start</a>
-      <a href="#lobby">Lobby</a>
-      <a href="#spieler">Spieler</a>
-      <a href="#karte-anpassen">Karte anpassen</a>
-      <a href="#regeln">Regeln</a>
-      <a href="#test">Bau-Test</a>
-      <a href="#siege">Siege</a>
-      <a href="#spiele">Spielhalle</a>
-      <a href="#battlepass">Battle Pass</a>
-      <a href="#update">Update</a>
-      <a href="#clips">Video-Clips</a>
-      <a href="#teamabend">Team-Abend</a>
-      <a href="#faq">FAQ</a>
-      <a href="#anmelden" id="navAuthLink">Anmelden</a>
-      <a href="#profil">Profil</a>
-      <a href="#freunde">Freunde</a>
-      <a href="#nachrichten">Nachrichten</a>
-      <a href="#chat">Team-Chat</a>
+      <a href="#start" data-tab="start">Start</a>
+      <a href="#spieler" data-tab="spieler">Spieler</a>
+      <a href="#spiele" data-tab="spielhalle">Spielhalle</a>
+      <a href="#freunde" data-tab="freunde">Freunde</a>
+      <a href="#nachrichten" data-tab="nachrichten">Nachrichten</a>
+      <a href="#anmelden" id="navAuthLink" data-tab="anmelden">Anmelden</a>
       <a class="join" href="#anfrage">Anfrage stellen</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="true" aria-controls="mainNav" title="Obere Leiste aus- oder einblenden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span id="navToggleLabel">Leiste ausblenden</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
+  <nav class="subnav" id="subnav" aria-label="Unterbereiche"></nav>
 
-  <header class="hero" id="start">
+  <header class="hero" id="start" data-bereich="start">
     <div class="lobby-status" id="lobby">
       <div class="lobby-light" aria-hidden="true"></div>
       <h2 id="lobbyTitle" role="status" aria-live="polite">Timo ist in der Lobby</h2>
@@ -1840,7 +1872,37 @@
     </div>
   </header>
 
-  <section id="anmelden">
+  <section id="bereiche" data-bereich="start">
+    <div class="sec-head">
+      <h2>Wo willst du <span class="fire-text">hin?</span></h2>
+      <div class="rule"></div>
+      <p>Die Seite ist jetzt in Bereiche aufgeteilt – oben in der Leiste wechselst du jederzeit zwischen ihnen.</p>
+    </div>
+    <div class="bereich-grid">
+      <a class="bereich-karte" href="#spieler">
+        <h3>Unsere <span>Spieler</span></h3>
+        <p>Alle Spieler-Karten, Karte anpassen, Siege, Video-Clips und die Anfrage, um selbst Mitglied zu werden.</p>
+        <span class="los">Zu den Spielern →</span>
+      </a>
+      <a class="bereich-karte" href="#spiele">
+        <h3>Die <span>Spielhalle</span></h3>
+        <p>„30 Sekunden Mauerfrei“ und „Drop ohne Dach“ spielen, XP sammeln und Belohnungen im gratis Battle Pass freischalten.</p>
+        <span class="los">In die Spielhalle →</span>
+      </a>
+      <a class="bereich-karte" href="#freunde">
+        <h3>Deine <span>Freunde</span></h3>
+        <p>Dein Profil, deine Spieler-Karte und Freundschafts-Anfragen – annehmen oder ablehnen machst du selbst.</p>
+        <span class="los">Zu Profil &amp; Freunden →</span>
+      </a>
+      <a class="bereich-karte" href="#nachrichten">
+        <h3>Deine <span>Nachrichten</span></h3>
+        <p>Direktnachrichten an einzelne Spieler und der Team-Live-Chat für die ganze Truppe.</p>
+        <span class="los">Zu den Nachrichten →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="anmelden" data-bereich="anmelden">
     <div class="sec-head">
       <h2>Mit E-Mail <span class="fire-text">anmelden</span></h2>
       <div class="rule"></div>
@@ -1906,7 +1968,12 @@
     <p class="auth-note"><b>Wichtig:</b> Battle-Pass-Rahmen, Effekte und Abzeichen legst du selbst auf deine Karte und alle Besucher sehen sie. Andere Karten-Änderungen gehen weiter nur per Anfrage und erst nach Timos Ja – und perverse Bilder kommen nicht auf die Seite.</p>
   </section>
 
-  <section id="profil">
+  <section id="profil" data-bereich="freunde nachrichten">
+    <div class="sec-head bereich-kopf">
+      <h2>Deine <span class="fire-text">Nachrichten</span></h2>
+      <div class="rule"></div>
+      <p>Direktnachrichten an einzelne Spieler – und darunter der Team-Live-Chat für alle.</p>
+    </div>
     <div class="sec-head">
       <h2>Deine <span class="fire-text">Profil-Seite</span></h2>
       <div class="rule"></div>
@@ -1997,7 +2064,7 @@
     <p class="auth-note"><b>Sicherheit:</b> Freundlich bleiben, Legende – ein Wortfilter blockiert perverse und beleidigende Inhalte, bevor sie rausgehen oder angezeigt werden. Anfragen nimmt jeder Spieler selbst an oder lehnt sie ab.</p>
   </section>
 
-  <section id="chat">
+  <section id="chat" data-bereich="nachrichten">
     <div class="sec-head">
       <h2>Team-<span class="fire-text">Live-Chat</span></h2>
       <div class="rule"></div>
@@ -2025,7 +2092,7 @@
     </div>
   </section>
 
-  <section id="was">
+  <section id="was" data-bereich="start">
     <div class="sec-head">
       <h2>Was wir <span class="fire-text">nicht</span> tun</h2>
       <div class="rule"></div>
@@ -2059,7 +2126,7 @@
     </div>
   </section>
 
-  <section id="spieler">
+  <section id="spieler" data-bereich="spieler">
     <div class="sec-head">
       <h2>Unsere <span class="fire-text">Spieler</span></h2>
       <div class="rule"></div>
@@ -2168,7 +2235,7 @@
     <p class="roster-note">Weitere Spieler erscheinen hier, sobald Timo ihre Anfrage angenommen hat. Deine Karte soll anders aussehen – Rank, Stil, Rolle oder Bild? <a href="#karte-anpassen" style="color:var(--fire2);font-weight:600">Änderung anfragen</a> – geändert wird nur, wenn Timo Ja sagt.</p>
   </section>
 
-  <section id="karte-anpassen">
+  <section id="karte-anpassen" data-bereich="spieler">
     <div class="sec-head">
       <h2>Karte <span class="fire-text">anpassen</span></h2>
       <div class="rule"></div>
@@ -2293,7 +2360,7 @@
     </div>
   </section>
 
-  <section id="regeln">
+  <section id="regeln" data-bereich="start">
     <div class="sec-head">
       <h2>Die <span class="fire-text">Firmenregeln</span></h2>
       <div class="rule"></div>
@@ -2332,7 +2399,7 @@
     </ol>
   </section>
 
-  <section id="test">
+  <section id="test" data-bereich="start">
     <div class="sec-head">
       <h2>Der offizielle <span class="fire-text">Bau-Test</span></h2>
       <div class="rule"></div>
@@ -2348,7 +2415,7 @@
     </div>
   </section>
 
-  <section id="sounds">
+  <section id="sounds" data-bereich="start">
     <div class="sec-head">
       <h2>Die <span class="fire-text">Sound-Knöpfe</span></h2>
       <div class="rule"></div>
@@ -2376,7 +2443,7 @@
     <p class="sound-status" id="soundStatus" role="status" aria-live="polite"></p>
   </section>
 
-  <section id="spruch">
+  <section id="spruch" data-bereich="start">
     <div class="slogan">
       <p class="quote">„Bauen? <span>Kennen wir nicht.</span>“</p>
       <p>Der Leitspruch der GmbH – zum Weiterleiten an alle, die immer noch ihre Wände hochziehen.</p>
@@ -2388,7 +2455,7 @@
     </div>
   </section>
 
-  <section id="siege">
+  <section id="siege" data-bereich="spieler">
     <div class="sec-head">
       <h2>Victory-Royale-<span class="fire-text">Zähler</span></h2>
       <div class="rule"></div>
@@ -2414,7 +2481,7 @@
 
 
 
-  <section id="spiele">
+  <section id="spiele" data-bereich="spielhalle">
     <div class="sec-head">
       <h2>Die Null-Bau-<span class="fire-text">Spielhalle</span></h2>
       <div class="rule"></div>
@@ -2450,7 +2517,7 @@
     </div>
   </section>
 
-  <section id="shooter">
+  <section id="shooter" data-bereich="spielhalle">
     <div class="sec-head">
       <h2>30 Sekunden <span class="fire-text">Mauerfrei</span></h2>
       <div class="rule"></div>
@@ -2585,7 +2652,7 @@
 
 
 
-  <section id="zerobuild">
+  <section id="zerobuild" data-bereich="spielhalle">
     <div class="sec-head">
       <h2>Drop ohne <span class="fire-text">Dach</span></h2>
       <div class="rule"></div>
@@ -2673,7 +2740,7 @@
     </div>
   </section>
 
-  <section id="update">
+  <section id="update" data-bereich="start">
     <div class="sec-head">
       <h2>Countdown zum <span class="fire-text">nächsten Update</span></h2>
       <div class="rule"></div>
@@ -2692,7 +2759,7 @@
     </div>
   </section>
 
-  <section id="clips">
+  <section id="clips" data-bereich="spieler">
     <div class="sec-head">
       <h2>Video-<span class="fire-text">Clips</span></h2>
       <div class="rule"></div>
@@ -2771,7 +2838,7 @@
     </div>
   </section>
 
-  <section id="teamabend">
+  <section id="teamabend" data-bereich="start">
     <div class="sec-head">
       <h2>Nächster <span class="fire-text">Team-Abend</span></h2>
       <div class="rule"></div>
@@ -2823,7 +2890,7 @@
     </div>
   </section>
 
-  <section id="anfrage">
+  <section id="anfrage" data-bereich="spieler">
     <div class="sec-head">
       <h2>Anfrage <span class="fire-text">stellen</span></h2>
       <div class="rule"></div>
@@ -2980,7 +3047,7 @@
     </div>
   </section>
 
-  <section id="ideen">
+  <section id="ideen" data-bereich="start">
     <div class="sec-head">
       <h2>Noch <span class="fire-text">geiler?</span></h2>
       <div class="rule"></div>
@@ -3024,7 +3091,7 @@
     <p class="ideas-note" id="ideasNote" role="status" aria-live="polite">Tipp: <b>„Das will ich!“</b> kopiert den Wunsch – einfach per Nachricht an Timo schicken.</p>
   </section>
 
-  <section id="faq">
+  <section id="faq" data-bereich="start">
     <div class="sec-head">
       <h2>Häufige <span class="fire-text">Fragen</span></h2>
       <div class="rule"></div>
@@ -3084,18 +3151,12 @@
   <nav class="foot-nav" aria-label="Fußzeilen-Navigation">
     <a href="#start">Start</a>
     <a href="#spieler">Spieler</a>
-    <a href="#karte-anpassen">Karte anpassen</a>
-    <a href="#regeln">Regeln</a>
-    <a href="#test">Bau-Test</a>
-    <a href="#siege">Siege</a>
-    <a href="#shooter">Shooter</a>
-    <a href="#update">Update</a>
-    <a href="#clips">Video-Clips</a>
-    <a href="#teamabend">Team-Abend</a>
-    <a href="#ideen">Noch geiler?</a>
+    <a href="#spiele">Spielhalle</a>
+    <a href="#freunde">Freunde</a>
+    <a href="#nachrichten">Nachrichten</a>
+    <a href="#faq">FAQ</a>
     <a href="#anmelden">Anmelden</a>
     <a href="#anfrage">Anfrage stellen</a>
-    <a href="#faq">FAQ</a>
   </nav>
 </footer>
 
@@ -7755,6 +7816,83 @@
       },750);
     });
   }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* Bereiche (Test): zeigt nur die Abschnitte des aktiven Bereichs.
+     Alte Links wie #battlepass oder #chat wechseln automatisch in
+     den passenden Bereich und springen dann zum Ziel. */
+  var SUB={
+    start:[["Lobby","#lobby"],["Was wir nicht tun","#was"],["Regeln","#regeln"],["Bau-Test","#test"],["Sounds","#sounds"],["Spruch","#spruch"],["Update","#update"],["Team-Abend","#teamabend"],["Ideen","#ideen"],["FAQ","#faq"]],
+    spieler:[["Unsere Spieler","#spieler"],["Karte anpassen","#karte-anpassen"],["Siege","#siege"],["Video-Clips","#clips"],["Anfrage stellen","#anfrage"]],
+    spielhalle:[["Spielhalle","#spiele"],["30 Sekunden Mauerfrei","#shooter"],["Battle Pass","#battlepass"],["Drop ohne Dach","#zerobuild"]],
+    freunde:[["Profil","#profil"],["Freunde & Anfragen","#freunde"],["Anmelden","#anmelden"]],
+    nachrichten:[["Nachrichten","#nachrichten"],["Team-Live-Chat","#chat"]],
+    anmelden:[["Anmelden","#anmelden"],["Profil","#profil"],["Freunde","#freunde"]]
+  };
+  var TITEL={start:"BAUEN? KENNEN WIR NICHT GMBH",spieler:"Spieler · BAUEN? KENNEN WIR NICHT GMBH",spielhalle:"Spielhalle · BAUEN? KENNEN WIR NICHT GMBH",freunde:"Freunde · BAUEN? KENNEN WIR NICHT GMBH",nachrichten:"Nachrichten · BAUEN? KENNEN WIR NICHT GMBH",anmelden:"Anmelden · BAUEN? KENNEN WIR NICHT GMBH"};
+  var sub=document.getElementById("subnav");
+  var tabs=document.querySelectorAll("#mainNav a[data-tab]");
+  function aktiv(){return document.documentElement.getAttribute("data-aktiv")||"start";}
+  function setAktiv(a){
+    if(!SUB[a])a="start";
+    document.documentElement.setAttribute("data-aktiv",a);
+    document.title=TITEL[a];
+    for(var i=0;i<tabs.length;i++){
+      var on=tabs[i].getAttribute("data-tab")===a;
+      tabs[i].classList.toggle("aktiv",on);
+      if(on)tabs[i].setAttribute("aria-current","page");else tabs[i].removeAttribute("aria-current");
+    }
+    if(sub){
+      sub.innerHTML="";
+      SUB[a].forEach(function(p){
+        var l=document.createElement("a");l.href=p[1];l.textContent=p[0];sub.appendChild(l);
+      });
+    }
+  }
+  function nachOben(){
+    var de=document.documentElement,old=de.style.scrollBehavior;
+    de.style.scrollBehavior="auto";window.scrollTo(0,0);
+    window.requestAnimationFrame(function(){de.style.scrollBehavior=old;});
+  }
+  document.addEventListener("click",function(ev){
+    var a=ev.target.closest?ev.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var id=a.getAttribute("href").slice(1);
+    var ziel=window.BEREICH[id];
+    if(a.hasAttribute("data-tab")){
+      ev.preventDefault();
+      setAktiv(a.getAttribute("data-tab"));
+      try{history.pushState(null,"","#"+id);}catch(e){}
+      nachOben();
+    }else if(ziel&&ziel!==aktiv()){
+      setAktiv(ziel); /* danach springt der Browser wie gewohnt zum Ziel */
+    }
+  });
+  /* "Nachricht schreiben" bei einem Freund: erst in den Nachrichten-
+     Bereich wechseln, dann laeuft der vorhandene Knopf weiter. */
+  document.addEventListener("click",function(ev){
+    var b=ev.target.closest?ev.target.closest("button"):null;
+    if(b&&b.textContent.trim()==="Nachricht schreiben"&&aktiv()!=="nachrichten"){
+      setAktiv("nachrichten");
+      try{history.pushState(null,"","#nachrichten");}catch(e){}
+    }
+  },true);
+  function ausHash(){
+    var h=window.location.hash||"";
+    if(h.indexOf("access_token=")>-1)return;
+    var id=h.replace(/^#/,""),ziel=window.BEREICH[id];
+    if(ziel&&ziel!==aktiv()){
+      setAktiv(ziel);
+      var el=document.getElementById(id);
+      if(el)el.scrollIntoView({behavior:"auto",block:"start"});
+    }
+  }
+  window.addEventListener("hashchange",ausHash);
+  window.addEventListener("popstate",ausHash);
+  setAktiv(aktiv());
 })();
 </script>
 </body>
