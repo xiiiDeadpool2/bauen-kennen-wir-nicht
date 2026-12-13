@@ -2105,7 +2105,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
               <input id="loginPassword" type="password" placeholder="Dein Passwort" autocomplete="current-password" required aria-required="true">
             </div>
             <button class="btn btn-fire" id="loginBtn" type="submit">Anmelden</button>
-            <p class="auth-hint">Gerade den Bestätigungs-Link gedrückt? Perfekt &ndash; <b>jetzt hier mit E-Mail und Passwort anmelden.</b> Keine Mail bekommen? Spam-Ordner schauen.</p>
+            <p class="auth-hint">Gerade den Bestätigungs-Link gedrückt? Perfekt &ndash; <b>jetzt hier mit E-Mail und Passwort anmelden.</b> Keine Mail bekommen? Spam-Ordner schauen &ndash; oder E-Mail oben eintragen und hier eine neue anfordern:</p>
+            <button class="btn btn-ghost" id="resendBtn" type="button">Bestätigungs-Mail nochmal senden</button>
           </form>
         </div>
       </div>
@@ -5528,6 +5529,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var loginForm = document.getElementById("loginForm");
   var registerBtn = document.getElementById("registerBtn");
   var loginBtn = document.getElementById("loginBtn");
+  var resendBtn = document.getElementById("resendBtn");
   var logoutBtn = document.getElementById("logoutBtn");
   var session = null; /* {access_token, refresh_token, expires_at, email, gamertag} */
 
@@ -5623,7 +5625,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     if (low.indexOf("invalid login credentials") !== -1)
       return "E-Mail oder Passwort falsch – bitte nochmal prüfen.";
     if (low.indexOf("email not confirmed") !== -1)
-      return "Fast! Bitte erst den Link in der Bestätigungs-Mail antippen, dann hier anmelden.";
+      return "Fast! Bitte erst den Link in der Bestätigungs-Mail antippen, dann hier anmelden. Keine Mail da? Unten auf „Bestätigungs-Mail nochmal senden“ drücken.";
+    if (low.indexOf("only request this after") !== -1 || low.indexOf("security purposes") !== -1)
+      return "Bitte kurz warten – eine neue Bestätigungs-Mail geht erst in ein paar Sekunden wieder raus.";
     if (low.indexOf("already registered") !== -1 || low.indexOf("already exists") !== -1)
       return "Für diese E-Mail gibt es schon ein Konto – einfach rechts anmelden.";
     if (low.indexOf("password") !== -1 && low.indexOf("at least") !== -1)
@@ -5707,6 +5711,43 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         "! Du bist angemeldet – ab zum Shooter, dein Gamertag steht schon drin.", "success");
     }).catch(function(err){
       setBusy(loginBtn, false, "", "Anmelden");
+      showMsg(friendlyError(err), "error");
+    });
+  });
+
+  /* ---- Bestätigungs-Mail nochmal senden ---- */
+  if (resendBtn) resendBtn.addEventListener("click", function(){
+    var emailInput = document.getElementById("loginEmail");
+    var email = emailInput.value.trim() ||
+      document.getElementById("regEmail").value.trim();
+    if (!email || email.indexOf("@") === -1) {
+      showMsg("Bitte oben deine E-Mail-Adresse eintragen, dann schicken wir die Bestätigungs-Mail nochmal raus.", "error");
+      emailInput.focus();
+      return;
+    }
+    emailInput.value = email;
+    setBusy(resendBtn, true, "Mail wird gesendet …", "Bestätigungs-Mail nochmal senden");
+    showMsg("", "");
+    authRequest("/auth/v1/resend?redirect_to=" +
+        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/#anmelden"), {
+      type: "signup",
+      email: email
+    }).then(function(){
+      showMsg("Neue Bestätigungs-Mail ist an " + email + " raus – Postfach und Spam-Ordner schauen, Link darin antippen und danach hier mit E-Mail und Passwort anmelden.", "success");
+      var wait = 60;
+      resendBtn.disabled = true;
+      resendBtn.textContent = "Nochmal senden in " + wait + " s";
+      var timer = window.setInterval(function(){
+        wait -= 1;
+        if (wait <= 0) {
+          window.clearInterval(timer);
+          setBusy(resendBtn, false, "", "Bestätigungs-Mail nochmal senden");
+        } else {
+          resendBtn.textContent = "Nochmal senden in " + wait + " s";
+        }
+      }, 1000);
+    }).catch(function(err){
+      setBusy(resendBtn, false, "", "Bestätigungs-Mail nochmal senden");
       showMsg(friendlyError(err), "error");
     });
   });
