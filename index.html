@@ -1143,6 +1143,230 @@
     .sh-timefill{transition:none}
   }
 
+  /* ---- Gratis Battle Pass (nur angemeldet) ---- */
+  #battlepass{scroll-margin-top:130px}
+  .bp{
+    margin-top:18px;border:1px solid rgba(255,194,28,.55);border-radius:20px;
+    padding:26px 20px 24px;
+    background:
+      radial-gradient(560px 260px at 50% 0%,rgba(255,194,28,.18),transparent 65%),
+      radial-gradient(460px 240px at 90% 100%,rgba(124,58,237,.20),transparent 65%),
+      rgba(10,5,3,.5);
+    box-shadow:0 0 40px rgba(255,170,0,.14);
+  }
+  .bp-head{text-align:center}
+  .bp-free{
+    display:inline-block;padding:4px 16px;border-radius:999px;
+    border:1px solid rgba(74,222,128,.65);color:#86efac;background:rgba(22,101,52,.28);
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;font-size:.92rem;
+  }
+  .bp-head h3{
+    font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(1.9rem,5.5vw,2.7rem);line-height:1.05;margin-top:12px;
+  }
+  .bp-head h3 span{
+    background:linear-gradient(180deg,#ffe9b0,#ffb347 40%,#ff6a00 75%,#ff3d00);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .bp-sub{color:var(--muted);max-width:600px;margin:10px auto 0}
+  .bp-sub b{color:var(--gold)}
+  .bp-locked,.bp-main,.bp-menu{margin-top:20px}
+  .bp-locked[hidden],.bp-main[hidden],.bp-menu[hidden]{display:none}
+  .bp-locked{text-align:center}
+  .bp-locked p{color:var(--muted);max-width:520px;margin:0 auto 18px}
+  .bp-locked p b{color:var(--gold)}
+  .bp-xp{max-width:640px;margin:0 auto}
+  .bp-xp-row{
+    display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;font-size:1.08rem;
+  }
+  .bp-xp-row .bp-level{color:var(--gold)}
+  .bp-xp-row .bp-xp-num{color:var(--fire2);font-variant-numeric:tabular-nums}
+  .bp-bar{
+    height:15px;border-radius:99px;margin-top:9px;overflow:hidden;
+    background:rgba(255,122,26,.16);border:1px solid rgba(255,140,40,.35);
+  }
+  .bp-fill{
+    height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#ff5500,#ff8a1e,#ffc21c,#ffe9b0);
+    box-shadow:0 0 14px rgba(255,170,0,.8);transition:width .5s ease;
+  }
+  .bp-next{color:var(--muted);text-align:center;margin-top:10px;font-size:.97rem}
+  .bp-next b{color:var(--gold)}
+  .bp-msg{
+    min-height:1.55em;margin-top:16px;text-align:center;font-weight:700;color:var(--gold);
+    font-family:"Barlow Condensed",sans-serif;font-size:1.14rem;letter-spacing:.05em;text-transform:uppercase;
+  }
+  .bp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px}
+  .bp-reward{
+    display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;
+    min-width:0;
+    border:1px solid var(--line);border-radius:16px;padding:17px 12px 15px;
+    background:rgba(10,5,3,.55);
+  }
+  .bp-reward .bp-stage{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;font-size:.85rem;color:var(--dim);
+  }
+  .bp-icon{
+    width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+    font-size:1.75rem;line-height:1;margin:5px 0 3px;
+    border:2px solid rgba(255,180,90,.6);color:#ffd9a8;
+    background:radial-gradient(circle at 50% 32%,rgba(255,160,40,.4),rgba(255,80,0,.14));
+    box-shadow:0 0 22px rgba(255,106,0,.3);
+  }
+  .bp-icon.r-cyan{border-color:rgba(34,211,238,.75);color:#a5f3fc;background:radial-gradient(circle at 50% 32%,rgba(34,211,238,.4),rgba(3,105,161,.2));box-shadow:0 0 22px rgba(34,211,238,.35)}
+  .bp-icon.r-storm{border-color:rgba(167,139,250,.8);color:#ddd6fe;background:radial-gradient(circle at 50% 32%,rgba(167,139,250,.45),rgba(76,29,149,.25));box-shadow:0 0 22px rgba(139,92,246,.45)}
+  .bp-icon.r-gold{border-color:rgba(255,194,28,.9);color:#ffe9b0;background:radial-gradient(circle at 50% 32%,rgba(255,220,120,.55),rgba(180,83,9,.3));box-shadow:0 0 26px rgba(255,194,28,.5)}
+  .bp-icon.r-legende{border-color:rgba(240,171,252,.9);color:#fff;background:linear-gradient(135deg,rgba(124,58,237,.65),rgba(219,39,119,.55),rgba(255,106,0,.55));box-shadow:0 0 30px rgba(217,70,239,.55)}
+  .bp-reward h4{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.22rem;
+    letter-spacing:.05em;text-transform:uppercase;line-height:1.12;
+  }
+  .bp-reward .bp-type{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;font-size:.82rem;color:var(--fire2);
+  }
+  .bp-reward .bp-desc{color:var(--muted);font-size:.9rem;flex:1}
+  .bp-reward .bp-need{color:var(--gold);font-weight:700;font-size:.93rem;font-variant-numeric:tabular-nums}
+  .bp-reward .bp-state{color:#86efac;font-weight:700;font-size:.92rem;min-height:1.35em}
+  .bp-reward.locked{opacity:.58}
+  .bp-reward.locked .bp-icon{filter:saturate(.25)}
+  .bp-reward.claimable{border-color:rgba(255,194,28,.95);box-shadow:0 0 28px rgba(255,170,0,.4);animation:bpPulse 1.4s ease-in-out infinite}
+  .bp-reward.equipped{border-color:rgba(74,222,128,.8);box-shadow:0 0 22px rgba(34,197,94,.3)}
+  @keyframes bpPulse{0%,100%{box-shadow:0 0 16px rgba(255,170,0,.3)}50%{box-shadow:0 0 36px rgba(255,194,28,.65)}}
+  .bp-btn{
+    min-height:46px;padding:9px 17px;border-radius:12px;cursor:pointer;margin-top:7px;
+    max-width:100%;overflow-wrap:break-word;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1rem;
+    letter-spacing:.09em;text-transform:uppercase;
+    color:var(--fire2);background:rgba(255,106,0,.10);border:1px solid rgba(255,140,40,.55);
+    transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  .bp-btn:hover{transform:translateY(-1px);color:#ffd9a8;background:rgba(255,106,0,.2)}
+  .bp-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .bp-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+  .bp-btn-claim{
+    color:#fff8f0;border-color:rgba(255,220,150,.8);
+    background:linear-gradient(180deg,#ffb347,#ff6a00 60%,#e63e00);
+    box-shadow:0 9px 24px rgba(255,106,0,.5);
+  }
+  .bp-btn-claim:hover{color:#fff;background:linear-gradient(180deg,#ffc21c,#ff7a1a 60%,#f04a00)}
+  .bp-btn-off{color:#fecaca;background:rgba(127,29,29,.32);border-color:rgba(248,113,113,.55)}
+  .bp-btn-off:hover{color:#fff;background:rgba(153,27,27,.5)}
+  .bp-menu{border-top:1px dashed rgba(255,140,40,.45);padding-top:22px}
+  .bp-menu h4{
+    text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;
+    font-size:1.5rem;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .bp-menu .bp-sub{text-align:center}
+  .bp-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .bp-slot{
+    text-align:center;border:1px solid var(--line);border-radius:16px;
+    padding:16px 12px 14px;background:rgba(10,5,3,.55);
+  }
+  .bp-slot .bp-slot-lbl{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;font-size:.88rem;color:var(--dim);
+  }
+  .bp-slot .bp-slot-val{font-weight:700;margin-top:6px;min-height:1.5em;overflow-wrap:anywhere}
+  .bp-slot .bp-slot-val.none{color:var(--dim);font-weight:500}
+  .bp-preview-wrap{text-align:center;margin-top:24px}
+  .bp-preview-wrap h5{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.28rem;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--fire2);
+  }
+  .bp-preview{
+    position:relative;overflow:hidden;max-width:300px;margin:14px auto 0;
+    border:1px solid var(--line);border-radius:20px;padding:24px 18px 20px;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+  }
+  .bp-preview .bp-p-avatar{
+    width:78px;height:78px;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;
+    font-family:"Anton",sans-serif;font-size:2rem;color:#fff3e2;
+    background:radial-gradient(circle at 50% 32%,#ffb347,#ff5500 62%,#c22e00);
+    border:3px solid rgba(255,220,150,.75);
+    box-shadow:0 12px 28px rgba(255,90,0,.45);
+  }
+  .bp-preview .bp-p-name{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.55rem;
+    letter-spacing:.06em;text-transform:uppercase;line-height:1.12;overflow-wrap:anywhere;
+  }
+  .bp-preview .bp-p-sub{color:var(--muted);font-size:.93rem;margin-top:5px}
+  .bp-badge-line{margin-top:12px}
+  .bp-badge{
+    display:inline-flex;align-items:center;gap:7px;padding:6px 15px;border-radius:999px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.13em;
+    text-transform:uppercase;font-size:.95rem;color:#ffd9a8;
+    border:1px solid rgba(255,180,60,.7);background:rgba(146,64,14,.35);
+    box-shadow:0 0 16px rgba(255,150,0,.35);
+  }
+  .bp-badge-zielwasser{color:#a5f3fc;border-color:rgba(34,211,238,.8);background:rgba(14,116,144,.35);box-shadow:0 0 16px rgba(34,211,238,.4)}
+  .bp-badge-combo{color:#ffe9b0;border-color:rgba(255,194,28,.9);background:rgba(146,64,14,.45);box-shadow:0 0 18px rgba(255,194,28,.45)}
+  .bp-badge-totenkopf{color:#ddd6fe;border-color:rgba(167,139,250,.85);background:rgba(76,29,149,.45);box-shadow:0 0 18px rgba(139,92,246,.5)}
+  .bp-note{color:var(--dim);font-size:.9rem;text-align:center;margin-top:16px}
+  .bp-clear-row{text-align:center;margin-top:16px}
+  /* Belohnungen auf der echten Spieler-Karte + Vorschau */
+  .skin-card.bp-frame-feuer,.bp-preview.bp-frame-feuer{
+    border:3px solid #ff6a00;
+    box-shadow:0 0 36px rgba(255,106,0,.7),0 0 70px rgba(255,61,0,.35);
+  }
+  .skin-card.bp-frame-storm,.bp-preview.bp-frame-storm{
+    border:3px solid #8b5cf6;
+    box-shadow:0 0 36px rgba(139,92,246,.75),0 0 70px rgba(76,29,149,.45);
+  }
+  .skin-card.bp-frame-gold,.bp-preview.bp-frame-gold{
+    border:3px solid #ffc21c;outline:2px solid rgba(255,233,176,.55);outline-offset:3px;
+    box-shadow:0 0 40px rgba(255,194,28,.65),0 0 80px rgba(255,150,0,.3);
+  }
+  .skin-card.bp-frame-legende,.bp-preview.bp-frame-legende{
+    border:3px solid #f0abfc;outline:2px solid rgba(255,194,28,.6);outline-offset:3px;
+    animation:bpLegende 2.6s ease-in-out infinite;
+  }
+  @keyframes bpLegende{
+    0%,100%{box-shadow:0 0 34px rgba(217,70,239,.65),0 0 72px rgba(124,58,237,.4)}
+    50%{box-shadow:0 0 48px rgba(255,194,28,.8),0 0 92px rgba(255,106,0,.5)}
+  }
+  .skin-card.bp-fx-funken::after,.bp-preview.bp-fx-funken::after{
+    content:"✦ ✦ ✦ ✦ ✦";position:absolute;top:46px;left:0;right:0;z-index:4;
+    text-align:center;font-size:1.15rem;letter-spacing:16px;color:#ffe9b0;
+    text-shadow:0 0 14px rgba(255,194,28,.95),0 2px 0 rgba(0,0,0,.6);
+    pointer-events:none;animation:bpSparkle 1.5s ease-in-out infinite;
+  }
+  @keyframes bpSparkle{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+  .skin-card.bp-fx-flammen,.bp-preview.bp-fx-flammen{animation:bpFlame 1.7s ease-in-out infinite}
+  @keyframes bpFlame{
+    0%,100%{box-shadow:0 0 22px rgba(255,85,0,.5),0 18px 40px rgba(0,0,0,.5)}
+    50%{box-shadow:0 0 52px rgba(255,140,0,.9),0 0 90px rgba(255,61,0,.5),0 18px 40px rgba(0,0,0,.5)}
+  }
+  .skin-card.bp-fx-regenbogen,.bp-preview.bp-fx-regenbogen{animation:bpRainbow 3.2s linear infinite}
+  @keyframes bpRainbow{
+    0%{box-shadow:0 0 40px rgba(239,68,68,.75)}
+    25%{box-shadow:0 0 40px rgba(255,194,28,.8)}
+    50%{box-shadow:0 0 40px rgba(34,197,94,.75)}
+    75%{box-shadow:0 0 40px rgba(34,211,238,.8)}
+    100%{box-shadow:0 0 40px rgba(217,70,239,.8)}
+  }
+  @media (max-width:640px){
+    .bp{padding:22px 14px 20px}
+    .bp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bp-reward{padding:15px 8px 13px}
+    .bp-reward h4{font-size:1.08rem;overflow-wrap:break-word}
+    .bp-reward .bp-desc{overflow-wrap:break-word}
+    .bp-btn{padding:9px 10px;font-size:.92rem}
+    .bp-slots{grid-template-columns:minmax(0,1fr)}
+    .bp-locked .btn{width:100%;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bp-reward.claimable,.skin-card.bp-frame-legende,.bp-preview.bp-frame-legende,
+    .skin-card.bp-fx-funken::after,.bp-preview.bp-fx-funken::after,
+    .skin-card.bp-fx-flammen,.bp-preview.bp-fx-flammen,
+    .skin-card.bp-fx-regenbogen,.bp-preview.bp-fx-regenbogen{animation:none}
+    .bp-fill,.bp-btn{transition:none}
+  }
+
   /* ---- Anmelden mit E-Mail (Supabase) ---- */
   .auth-box{
     max-width:980px;margin:0 auto;
@@ -1345,6 +1569,7 @@
       <a href="#test">Bau-Test</a>
       <a href="#siege">Siege</a>
       <a href="#shooter">Shooter</a>
+      <a href="#battlepass">Battle Pass</a>
       <a href="#update">Update</a>
       <a href="#clips">Video-Clips</a>
       <a href="#teamabend">Team-Abend</a>
@@ -2001,7 +2226,7 @@
     <div class="sec-head">
       <h2>Der <span class="fire-text">Shooter</span></h2>
       <div class="rule"></div>
-      <p>30 Sekunden, null Bauen, nur Aim: Tippe die Ziele ab, bevor sie verschwinden. Gold gibt Extra-Punkte – aber Vorsicht vor den lila Storm-Zielen!</p>
+      <p>30 Sekunden, null Bauen, nur Aim: Tippe die Ziele ab, bevor sie verschwinden. Gold gibt Extra-Punkte – aber Vorsicht vor den lila Storm-Zielen! <b>Angemeldet ist jeder Punkt 1 XP</b> für den gratis Battle Pass mit Belohnungen für deine Spieler-Karte.</p>
     </div>
 
     <div class="shooter-box">
@@ -2036,6 +2261,7 @@
               <button class="btn btn-fire" id="shSaveBtn" type="submit">Eintragen</button>
             </form>
             <p class="sh-msg" id="shMsg" role="status" aria-live="polite"></p>
+            <p class="sh-msg" id="bpEarnMsg" role="status" aria-live="polite"></p>
             <div class="sh-controls">
               <button class="build-btn" id="shAgainBtn" type="button">Nochmal spielen!</button>
             </div>
@@ -2053,12 +2279,55 @@
           <h3>So läuft's</h3>
           <p><b>Rote Ziele</b> geben 10 Punkte, <b>Gold-Ziele</b> 30 – sie sind kleiner und schneller weg. <b>Lila Storm-Ziele</b> kosten 15 Punkte und killen deine Combo, also Finger weg!</p>
           <p>Ab 5 Treffern in Folge gibt jeder weitere Treffer <b>Combo-Bonus</b>. Daneben tippen oder ein Ziel verpassen setzt die Combo zurück. Am Ende: Gamertag eintragen, Platz in der Rangliste sichern.</p>
+          <p><b>Angemeldet</b> zählt dein Score zusätzlich als <b>XP für den gratis Battle Pass</b> hier drunter: Stufen freischalten, Rahmen, Effekte und Abzeichen abholen und auf deine Spieler-Karte legen.</p>
         </div>
         <div class="sh-card">
           <h3>Rangliste · Top 10 für alle</h3>
           <ol class="rank-list" id="shRankList"></ol>
           <p class="rank-empty" id="shRankEmpty">Rangliste wird geladen …</p>
           <p class="rank-note">Gemeinsame Rangliste für alle Besucher – jeder sieht dieselbe Top 10. Trag deinen Score ein: Er wird an Timo geschickt und erscheint nach kurzer Zeit für alle hier in der Liste.</p>
+        </div>
+      </div>
+
+      <div class="bp" id="battlepass">
+        <div class="bp-head">
+          <span class="bp-free">Gratis · nur angemeldet</span>
+          <h3>Battle <span>Pass</span></h3>
+          <p class="bp-sub">Jeder Shooter-Punkt ist <b>1 XP</b>, solange du angemeldet bist. XP sammeln, Stufen freischalten, Belohnungen abholen – und dann selbst aussuchen, ob sie auf deiner Spieler-Karte drauf sind oder nicht. Wegmachen geht jederzeit im Menü.</p>
+        </div>
+
+        <div class="bp-locked" id="bpLocked">
+          <p>Der Battle Pass kostet <b>0 Euro und 0 V-Bucks</b> – aber er geht <b>nur angemeldet</b>, damit deine XP und Belohnungen zu deinem Gamertag gehören. Meld dich an, spiel den Shooter und hol dir Rahmen, Effekte und Abzeichen für deine Karte.</p>
+          <a class="btn btn-fire" href="#anmelden">Anmelden &amp; XP sammeln</a>
+        </div>
+
+        <div class="bp-main" id="bpMain" hidden>
+          <div class="bp-xp">
+            <div class="bp-xp-row">
+              <span class="bp-level" id="bpLevel">Stufe 0 von 10</span>
+              <span class="bp-xp-num" id="bpXpText">0 XP</span>
+            </div>
+            <div class="bp-bar" aria-hidden="true"><div class="bp-fill" id="bpFill"></div></div>
+            <p class="bp-next" id="bpNext"></p>
+          </div>
+        </div>
+
+        <p class="bp-msg" id="bpMsg" role="status" aria-live="polite"></p>
+        <div class="bp-grid" id="bpGrid" aria-label="Battle-Pass-Stufen und Belohnungen"></div>
+
+        <div class="bp-menu" id="bpMenu" hidden>
+          <h4>Meine Belohnungen · Menü</h4>
+          <p class="bp-sub">Das ist gerade auf deiner Spieler-Karte drauf – je ein Rahmen, ein Effekt und ein Abzeichen. Hier kannst du alles wieder wegmachen, wann du willst.</p>
+          <div class="bp-slots" id="bpSlots"></div>
+          <div class="bp-preview-wrap">
+            <h5>So sieht deine Karte aus</h5>
+            <div class="bp-preview" id="bpPreview"></div>
+            <p class="bp-note" id="bpPreviewNote"></p>
+          </div>
+          <div class="bp-clear-row">
+            <button class="bp-btn bp-btn-off" id="bpClearAll" type="button">Alles von der Karte wegmachen</button>
+          </div>
+          <p class="bp-note">Dein XP-Fortschritt und deine Auswahl werden auf diesem Gerät gespeichert.</p>
         </div>
       </div>
     </div>
@@ -2451,6 +2720,10 @@
       <details>
         <summary>Kann ich meine Spieler-Karte anpassen lassen?</summary>
         <p>Ja – aber nur auf Anfrage und nur als angenommener Spieler: oben bei „Karte anpassen“ Gamertag eintragen und Rank, Stil/Farbe, Rolle oder ein neues Bild auswählen. Die Anfrage geht per E-Mail an Timo, er entscheidet Ja oder Nein. Nichts ändert sich automatisch – erst bei seinem Ja wird deine Karte angepasst. Timo steht schon auf Rank Gold, bei den anderen Karten steht der Rank noch auf „noch offen“.</p>
+      </details>
+      <details>
+        <summary>Wie geht der gratis Battle Pass?</summary>
+        <p>Anmelden, Shooter spielen, Punkte sammeln: Jeder Punkt ist 1 XP. Mit genug XP schaltest du 10 Stufen mit Rahmen, Effekten und Abzeichen für deine Spieler-Karte frei. Abholen, auf die Karte legen – oder im Battle-Pass-Menü wieder wegmachen. Du entscheidest, was drauf ist. Kosten: null, wie unsere Wände.</p>
       </details>
       <details>
         <summary>Warum wird der Bildschirmrand lila?</summary>
@@ -4066,6 +4339,12 @@
     endPanel.hidden = false;
     overlay.hidden = false;
     sndEnd(); buzz([60, 60, 120]);
+    /* Battle Pass: Score als XP melden (nur angemeldet zählt er). */
+    try {
+      document.dispatchEvent(new CustomEvent("bkwng-shooter-end", {
+        detail: { score: score }
+      }));
+    } catch (e) {}
   }
 
   function setPaused(on){
@@ -5115,6 +5394,447 @@
     renderChat();
   });
   fromStorage();
+})();
+</script>
+
+<script>
+/* ---- Gratis Battle Pass (nur angemeldet) ----
+   Shooter-Punkte = XP (1 Punkt = 1 XP), aber nur mit Login.
+   10 Stufen mit Rahmen, Effekten und Abzeichen fuer die eigene
+   Spieler-Karte. Abholen, anlegen oder wegmachen entscheidet
+   jeder selbst im Menue. XP, abgeholte Belohnungen und die
+   Auswahl werden pro Gamertag auf diesem Geraet gespeichert
+   (localStorage), wie die Anmeldung auch. */
+(function(){
+  "use strict";
+  var grid = document.getElementById("bpGrid");
+  if (!grid) return;
+  var lockedBox = document.getElementById("bpLocked");
+  var mainBox = document.getElementById("bpMain");
+  var menuBox = document.getElementById("bpMenu");
+  var msgEl = document.getElementById("bpMsg");
+  var levelEl = document.getElementById("bpLevel");
+  var xpEl = document.getElementById("bpXpText");
+  var fillEl = document.getElementById("bpFill");
+  var nextEl = document.getElementById("bpNext");
+  var slotsEl = document.getElementById("bpSlots");
+  var previewEl = document.getElementById("bpPreview");
+  var previewNote = document.getElementById("bpPreviewNote");
+  var earnEl = document.getElementById("bpEarnMsg");
+
+  var STORE_KEY = "bkwng-battlepass";
+  var LOGIN_KEY = "bkwng-login";
+  var TYPES = [
+    { key: "rahmen", label: "Rahmen" },
+    { key: "effekt", label: "Effekt" },
+    { key: "abzeichen", label: "Abzeichen" }
+  ];
+  var REWARDS = [
+    { id: "zielwasser", stage: 1, xp: 200, type: "abzeichen", typeName: "Abzeichen",
+      name: "Zielwasser", icon: "◎", rarity: "r-cyan",
+      desc: "Dein erstes Abzeichen: Aim sitzt." },
+    { id: "feuerrahmen", stage: 2, xp: 500, type: "rahmen", typeName: "Rahmen",
+      name: "Feuer-Rahmen", icon: "◈", rarity: "r-fire", cls: "bp-frame-feuer",
+      desc: "Brennender Rahmen um deine Karte." },
+    { id: "funkenregen", stage: 3, xp: 900, type: "effekt", typeName: "Effekt",
+      name: "Funkenregen", icon: "✦", rarity: "r-gold", cls: "bp-fx-funken",
+      desc: "Goldene Funken über deiner Karte." },
+    { id: "combo", stage: 4, xp: 1400, type: "abzeichen", typeName: "Abzeichen",
+      name: "Combo-König", icon: "★", rarity: "r-gold",
+      desc: "Für alle, die Combos lieben." },
+    { id: "stormrahmen", stage: 5, xp: 2000, type: "rahmen", typeName: "Rahmen",
+      name: "Storm-Rahmen", icon: "◈", rarity: "r-storm", cls: "bp-frame-storm",
+      desc: "Lila Storm-Rahmen, null Gnade." },
+    { id: "flammen", stage: 6, xp: 2800, type: "effekt", typeName: "Effekt",
+      name: "Flammen-Glühen", icon: "✺", rarity: "r-fire", cls: "bp-fx-flammen",
+      desc: "Deine Karte glüht wie Feuer." },
+    { id: "totenkopf", stage: 7, xp: 3800, type: "abzeichen", typeName: "Abzeichen",
+      name: "Totenkopf", icon: "☠", rarity: "r-storm",
+      desc: "Totenkopf-Style wie beim Chef." },
+    { id: "goldrahmen", stage: 8, xp: 5000, type: "rahmen", typeName: "Rahmen",
+      name: "Gold-Rahmen", icon: "◈", rarity: "r-gold", cls: "bp-frame-gold",
+      desc: "Goldrahmen für echte Legenden." },
+    { id: "regenbogen", stage: 9, xp: 6500, type: "effekt", typeName: "Effekt",
+      name: "Regenbogen-Glühen", icon: "✧", rarity: "r-cyan", cls: "bp-fx-regenbogen",
+      desc: "Alle Farben, ein Ziel: Sieg." },
+    { id: "legende", stage: 10, xp: 8500, type: "rahmen", typeName: "Rahmen",
+      name: "Legenden-Rahmen", icon: "♛", rarity: "r-legende", cls: "bp-frame-legende",
+      desc: "Der GmbH-Legenden-Rahmen. Endstufe!" }
+  ];
+  var ALL_CLS = [];
+  REWARDS.forEach(function(r){ if (r.cls) ALL_CLS.push(r.cls); });
+
+  var me = null;   /* Gamertag oder null */
+  var data = null; /* {xp, claimed:[], equipped:{rahmen,effekt,abzeichen}} */
+
+  function norm(s){
+    return String(s || "").toLowerCase()
+      .replace(/ß/g, "ss").replace(/ä/g, "ae")
+      .replace(/ö/g, "oe").replace(/ü/g, "ue")
+      .replace(/[^a-z0-9]/g, "");
+  }
+  function rewardById(id){
+    for (var i = 0; i < REWARDS.length; i++) {
+      if (REWARDS[i].id === id) return REWARDS[i];
+    }
+    return null;
+  }
+  function freshData(){
+    return { xp: 0, claimed: [],
+             equipped: { rahmen: null, effekt: null, abzeichen: null } };
+  }
+  function loadData(){
+    var all = {};
+    try { all = JSON.parse(window.localStorage.getItem(STORE_KEY) || "{}") || {}; }
+    catch (e) { all = {}; }
+    var raw = all[norm(me)] || {};
+    var d = freshData();
+    if (isFinite(Number(raw.xp)) && Number(raw.xp) > 0) {
+      d.xp = Math.floor(Number(raw.xp));
+    }
+    if (Array.isArray(raw.claimed)) {
+      raw.claimed.forEach(function(id){
+        if (rewardById(id) && d.claimed.indexOf(id) === -1) d.claimed.push(id);
+      });
+    }
+    if (raw.equipped) {
+      TYPES.forEach(function(t){
+        var r = rewardById(raw.equipped[t.key]);
+        if (r && r.type === t.key && d.claimed.indexOf(r.id) !== -1) {
+          d.equipped[t.key] = r.id;
+        }
+      });
+    }
+    return d;
+  }
+  function saveData(){
+    if (!me || !data) return;
+    var all = {};
+    try { all = JSON.parse(window.localStorage.getItem(STORE_KEY) || "{}") || {}; }
+    catch (e) { all = {}; }
+    all[norm(me)] = data;
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function levelOf(xp){
+    var lvl = 0;
+    REWARDS.forEach(function(r){ if (xp >= r.xp) lvl = r.stage; });
+    return lvl;
+  }
+  function isClaimed(r){ return !!(data && data.claimed.indexOf(r.id) !== -1); }
+  function isEquipped(r){ return !!(data && data.equipped[r.type] === r.id); }
+  function setMsg(text){ msgEl.textContent = text || ""; }
+
+  function badgePill(r){
+    var line = document.createElement("p");
+    line.className = "bp-badge-line";
+    var pill = document.createElement("span");
+    pill.className = "bp-badge bp-badge-" + r.id;
+    pill.textContent = r.icon + " " + r.name;
+    line.appendChild(pill);
+    return line;
+  }
+
+  /* Auswahl auf die echte Karte legen (Spieler-Liste + Profil-Klon).
+     Gibt true zurueck, wenn es eine Karte mit diesem Gamertag gibt. */
+  function applyToCards(){
+    var cards = document.querySelectorAll(
+      "#spieler .skin-card, #profileCardSlot .skin-card");
+    var i, j;
+    for (i = 0; i < cards.length; i++) {
+      for (j = 0; j < ALL_CLS.length; j++) cards[i].classList.remove(ALL_CLS[j]);
+      var old = cards[i].querySelectorAll(".bp-badge-line");
+      for (j = 0; j < old.length; j++) old[j].parentNode.removeChild(old[j]);
+    }
+    if (!me || !data) return false;
+    var frame = rewardById(data.equipped.rahmen);
+    var fx = rewardById(data.equipped.effekt);
+    var badge = rewardById(data.equipped.abzeichen);
+    var found = false;
+    for (i = 0; i < cards.length; i++) {
+      var h = cards[i].querySelector("h3");
+      if (!h || norm(h.textContent) !== norm(me)) continue;
+      found = true;
+      if (frame && frame.cls) cards[i].classList.add(frame.cls);
+      if (fx && fx.cls) cards[i].classList.add(fx.cls);
+      if (badge) {
+        var rankLine = cards[i].querySelector(".rank-line");
+        if (rankLine && rankLine.parentNode === cards[i]) {
+          cards[i].insertBefore(badgePill(badge), rankLine.nextSibling);
+        } else {
+          cards[i].appendChild(badgePill(badge));
+        }
+      }
+    }
+    return found;
+  }
+
+  function renderPreview(hasRealCard){
+    var i;
+    for (i = 0; i < ALL_CLS.length; i++) previewEl.classList.remove(ALL_CLS[i]);
+    previewEl.innerHTML = "";
+    if (!me || !data) return;
+    var frame = rewardById(data.equipped.rahmen);
+    var fx = rewardById(data.equipped.effekt);
+    var badge = rewardById(data.equipped.abzeichen);
+    if (frame && frame.cls) previewEl.classList.add(frame.cls);
+    if (fx && fx.cls) previewEl.classList.add(fx.cls);
+    var avatar = document.createElement("div");
+    avatar.className = "bp-p-avatar";
+    avatar.textContent = (me.charAt(0) || "?").toUpperCase();
+    var name = document.createElement("div");
+    name.className = "bp-p-name";
+    name.textContent = me;
+    var sub = document.createElement("div");
+    sub.className = "bp-p-sub";
+    sub.textContent = "Stufe " + levelOf(data.xp) + " · " + data.xp + " XP";
+    previewEl.appendChild(avatar);
+    previewEl.appendChild(name);
+    previewEl.appendChild(sub);
+    if (badge) previewEl.appendChild(badgePill(badge));
+    previewNote.textContent = hasRealCard
+      ? "Deine Auswahl ist auch auf deiner echten Spieler-Karte bei „Spieler“ und auf deinem Profil drauf."
+      : "Für deinen Gamertag gibt es noch keine eigene Spieler-Karte – hier siehst du die Vorschau. Sobald Timo dich annimmt, landet deine Auswahl auf deiner echten Karte.";
+  }
+
+  function renderGrid(){
+    grid.innerHTML = "";
+    REWARDS.forEach(function(r){
+      var claimed = isClaimed(r);
+      var equipped = isEquipped(r);
+      var claimable = !!(me && data && !claimed && data.xp >= r.xp);
+      var card = document.createElement("div");
+      card.className = "bp-reward" +
+        (equipped ? " equipped" : claimable ? " claimable" :
+         claimed ? "" : " locked");
+
+      var stage = document.createElement("div");
+      stage.className = "bp-stage";
+      stage.textContent = "Stufe " + r.stage;
+      var icon = document.createElement("div");
+      icon.className = "bp-icon " + r.rarity;
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = r.icon;
+      var title = document.createElement("h4");
+      title.textContent = r.name;
+      var type = document.createElement("div");
+      type.className = "bp-type";
+      type.textContent = r.typeName;
+      var desc = document.createElement("p");
+      desc.className = "bp-desc";
+      desc.textContent = r.desc;
+      var need = document.createElement("div");
+      need.className = "bp-need";
+      need.textContent = "ab " + r.xp.toLocaleString("de-DE") + " XP";
+      var state = document.createElement("div");
+      state.className = "bp-state";
+      state.textContent = equipped ? "✓ Auf deiner Karte"
+        : claimable ? "Bereit zum Abholen!"
+        : claimed ? "Abgeholt ✓" : "";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-id", r.id);
+      if (equipped) {
+        btn.className = "bp-btn bp-btn-off";
+        btn.setAttribute("data-action", "unequip");
+        btn.textContent = "Wegmachen";
+      } else if (claimable) {
+        btn.className = "bp-btn bp-btn-claim";
+        btn.setAttribute("data-action", "claim");
+        btn.textContent = "Belohnung abholen";
+      } else if (claimed) {
+        btn.className = "bp-btn";
+        btn.setAttribute("data-action", "equip");
+        btn.textContent = "Auf Karte legen";
+      } else {
+        btn.className = "bp-btn";
+        btn.disabled = true;
+        btn.textContent = (me && data)
+          ? "Noch " + (r.xp - data.xp).toLocaleString("de-DE") + " XP"
+          : "Nur angemeldet";
+      }
+      card.appendChild(stage);
+      card.appendChild(icon);
+      card.appendChild(title);
+      card.appendChild(type);
+      card.appendChild(desc);
+      card.appendChild(need);
+      card.appendChild(state);
+      card.appendChild(btn);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderSlots(){
+    slotsEl.innerHTML = "";
+    TYPES.forEach(function(t){
+      var r = data ? rewardById(data.equipped[t.key]) : null;
+      var slot = document.createElement("div");
+      slot.className = "bp-slot";
+      var lbl = document.createElement("div");
+      lbl.className = "bp-slot-lbl";
+      lbl.textContent = t.label;
+      var val = document.createElement("div");
+      val.className = "bp-slot-val" + (r ? "" : " none");
+      val.textContent = r ? (r.icon + " " + r.name) : "Nichts drauf";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bp-btn bp-btn-off";
+      btn.textContent = "Wegmachen";
+      btn.setAttribute("data-unequip-type", t.key);
+      btn.disabled = !r;
+      slot.appendChild(lbl);
+      slot.appendChild(val);
+      slot.appendChild(btn);
+      slotsEl.appendChild(slot);
+    });
+  }
+
+  function render(){
+    var loggedIn = !!(me && data);
+    lockedBox.hidden = loggedIn;
+    mainBox.hidden = !loggedIn;
+    menuBox.hidden = !loggedIn;
+    if (loggedIn) {
+      var lvl = levelOf(data.xp);
+      levelEl.textContent = "Stufe " + lvl + " von " + REWARDS.length;
+      xpEl.textContent = data.xp.toLocaleString("de-DE") + " XP";
+      var next = null;
+      for (var i = 0; i < REWARDS.length; i++) {
+        if (data.xp < REWARDS[i].xp) { next = REWARDS[i]; break; }
+      }
+      if (next) {
+        var prevXp = lvl > 0 ? REWARDS[lvl - 1].xp : 0;
+        var pct = Math.max(0, Math.min(100,
+          (data.xp - prevXp) / (next.xp - prevXp) * 100));
+        fillEl.style.width = pct + "%";
+        nextEl.innerHTML = "Noch <b>" +
+          (next.xp - data.xp).toLocaleString("de-DE") +
+          " XP</b> bis Stufe " + next.stage + ": <b>" + next.name +
+          "</b> (" + next.typeName + ") – einfach Shooter spielen!";
+      } else {
+        fillEl.style.width = "100%";
+        nextEl.innerHTML = "<b>Max-Stufe erreicht!</b> Du bist eine GmbH-Legende, " +
+          "alle Belohnungen sind freigeschaltet.";
+      }
+    }
+    renderGrid();
+    if (loggedIn) renderSlots();
+    var hasRealCard = applyToCards();
+    if (loggedIn) renderPreview(hasRealCard);
+  }
+
+  function claim(r){
+    if (!data || isClaimed(r) || data.xp < r.xp) return;
+    data.claimed.push(r.id);
+    saveData();
+    render();
+    setMsg("Abgeholt: " + r.name + "! Tipp auf „Auf Karte legen“, wenn es drauf soll.");
+  }
+  function equip(r){
+    if (!data || !isClaimed(r)) return;
+    data.equipped[r.type] = r.id;
+    saveData();
+    render();
+    setMsg(r.name + " ist jetzt auf deiner Karte. Wegmachen geht hier im Menü.");
+  }
+  function unequip(type){
+    if (!data || !data.equipped[type]) return;
+    var r = rewardById(data.equipped[type]);
+    data.equipped[type] = null;
+    saveData();
+    render();
+    setMsg((r ? r.name : "Belohnung") + " ist weg von der Karte.");
+  }
+
+  grid.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("button[data-action]") : null;
+    if (!btn || btn.disabled) return;
+    var r = rewardById(btn.getAttribute("data-id"));
+    if (!r) return;
+    var action = btn.getAttribute("data-action");
+    if (action === "claim") claim(r);
+    else if (action === "equip") equip(r);
+    else if (action === "unequip") unequip(r.type);
+  });
+  slotsEl.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("button[data-unequip-type]") : null;
+    if (!btn || btn.disabled) return;
+    unequip(btn.getAttribute("data-unequip-type"));
+  });
+  document.getElementById("bpClearAll").addEventListener("click", function(){
+    if (!data) return;
+    data.equipped = { rahmen: null, effekt: null, abzeichen: null };
+    saveData();
+    render();
+    setMsg("Alles weg von der Karte. Deine Belohnungen bleiben abgeholt – wieder drauflegen geht jederzeit.");
+  });
+
+  /* Shooter fertig: Punkte als XP gutschreiben (nur angemeldet). */
+  document.addEventListener("bkwng-shooter-end", function(ev){
+    var score = Math.max(0, Math.floor(Number(ev.detail && ev.detail.score) || 0));
+    if (!me || !data) {
+      if (earnEl) {
+        earnEl.textContent = score > 0
+          ? "Angemeldet wären das " + score + " XP für den gratis Battle Pass gewesen – meld dich an und sammel Belohnungen für deine Karte!"
+          : "";
+      }
+      return;
+    }
+    if (score <= 0) {
+      if (earnEl) earnEl.textContent = "0 Punkte = 0 XP für den Battle Pass. Nochmal, Legende!";
+      return;
+    }
+    var beforeXp = data.xp;
+    data.xp += score;
+    saveData();
+    render();
+    var fresh = REWARDS.filter(function(r){
+      return beforeXp < r.xp && data.xp >= r.xp && !isClaimed(r);
+    });
+    var text = "+" + score + " XP für den Battle Pass! Jetzt Stufe " +
+      levelOf(data.xp) + " mit " + data.xp.toLocaleString("de-DE") + " XP.";
+    if (fresh.length) {
+      text += " Neu bereit zum Abholen: " +
+        fresh.map(function(r){ return r.name; }).join(", ") +
+        " – runter zum Battle Pass!";
+    }
+    if (earnEl) earnEl.textContent = text;
+    setMsg(text);
+  });
+
+  function setMe(gamertag){
+    var tag = gamertag ? String(gamertag).trim() : "";
+    me = tag || null;
+    data = me ? loadData() : null;
+    setMsg("");
+    render();
+  }
+  document.addEventListener("bkwng-auth", function(ev){
+    var d = (ev && ev.detail) || {};
+    /* Kurz warten, damit die Profil-Karte (Klon) schon steht. */
+    window.setTimeout(function(){
+      setMe(d.loggedIn ? d.gamertag : null);
+    }, 30);
+  });
+
+  /* Profil-Klon wird neu gebaut: Auswahl wieder drauflegen. */
+  var slot = document.getElementById("profileCardSlot");
+  if (slot && window.MutationObserver) {
+    var observer = new MutationObserver(function(){
+      if (me && data) applyToCards();
+    });
+    observer.observe(slot, { childList: true });
+  }
+
+  /* Start: Anmeldung von diesem Geraet uebernehmen. */
+  var startTag = null;
+  try {
+    var stored = JSON.parse(window.localStorage.getItem(LOGIN_KEY) || "null");
+    if (stored && stored.access_token && stored.gamertag) {
+      startTag = stored.gamertag;
+    }
+  } catch (e) {}
+  setMe(startTag);
 })();
 </script>
 </body>
