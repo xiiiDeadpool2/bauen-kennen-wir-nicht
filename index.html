@@ -1800,6 +1800,56 @@
     #anmelden,#profil,#freunde,#nachrichten,#battlepass,#zerobuild,#spiele{scroll-margin-top:200px}
   }
   @media (prefers-reduced-motion:reduce){.subnav a,.bereich-karte{transition:none}.bereich-karte:hover{transform:none}}
+
+  /* ---- Leuchtende Karten-Raender + animierte Ueberschriften ---- */
+  .card,.idea,.skin-card,.player,.bereich-karte,.gm-card,.stat,.clip-card,.sh-card,.auth-card,.bp-reward{
+    --glow:255,106,0;
+    border-color:rgba(var(--glow),.55);
+    box-shadow:0 0 16px rgba(var(--glow),.28),inset 0 0 16px rgba(var(--glow),.06);
+    animation:cardGlow 3.2s ease-in-out infinite;
+  }
+  @keyframes cardGlow{
+    0%,100%{box-shadow:0 0 12px rgba(var(--glow),.22),inset 0 0 14px rgba(var(--glow),.05)}
+    50%{box-shadow:0 0 30px rgba(var(--glow),.52),0 0 6px rgba(var(--glow),.65),inset 0 0 20px rgba(var(--glow),.10)}
+  }
+  /* Seltenheit/Farbe der Karte bestimmt die Leuchtfarbe */
+  .skin-card.legendary{--glow:255,194,28}
+  .skin-card.epic{--glow:167,139,250}
+  .skin-card.rare,.gm-card.arena{--glow:34,211,238}
+  /* Puls versetzt starten, damit nicht alle Karten gleichzeitig blinken */
+  .cards>*:nth-child(2),.ideas>*:nth-child(2),.roster>*:nth-child(2),.bereich-grid>*:nth-child(2),.gm-grid>*:nth-child(2),.stats>*:nth-child(2){animation-delay:.55s}
+  .cards>*:nth-child(3),.ideas>*:nth-child(3),.roster>*:nth-child(3),.stats>*:nth-child(3){animation-delay:1.1s}
+  .stats>*:nth-child(4){animation-delay:1.65s}
+  .card:hover,.idea:hover,.bereich-karte:hover,.gm-card:hover{border-color:rgba(255,190,100,.95)}
+  /* Grosse Boxen + kleinere Karten: ruhiges Dauer-Leuchten */
+  .arena,.slogan,.join-box,.night-box,.vr-box,.update-box,.visitor-box,.auth-box,.profile-box,.gm-box,.request-preview,.clip-empty,.rules li,.steps li,.faq details,.sound-btn{
+    border-color:rgba(255,140,40,.5);
+    box-shadow:0 0 22px rgba(255,106,0,.20),inset 0 0 22px rgba(255,106,0,.05);
+  }
+  .shooter-box{box-shadow:0 0 34px rgba(255,90,0,.34),inset 0 0 40px rgba(255,80,0,.07)}
+  .zb-box{box-shadow:0 0 30px rgba(34,211,238,.26),inset 0 0 30px rgba(34,211,238,.06)}
+
+  /* Ueberschriften: Feuer-Verlauf fliesst, Schrift pulsiert sanft */
+  h1 .fire-text,.sec-head h2 .fire-text,.stat .num,.vr-count{
+    background:linear-gradient(100deg,#ffe9b0,#ffb347 28%,#ff6a00 52%,#ff3d00 72%,#ffb347 90%,#ffe9b0);
+    background-size:220% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:fireFlow 4.5s linear infinite;
+  }
+  @keyframes fireFlow{to{background-position:220% center}}
+  h1,.sec-head h2,.arena .big,.clip-empty h3,.lobby-status h2,.gm-card h3,.bereich-karte h3{
+    animation:headGlow 3.4s ease-in-out infinite;
+  }
+  @keyframes headGlow{
+    0%,100%{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 16px rgba(255,106,0,.28)}
+    50%{text-shadow:0 4px 0 rgba(0,0,0,.5),0 0 36px rgba(255,140,0,.6)}
+  }
+  .sec-head .rule{background-size:220% auto;animation:fireFlow 3.6s linear infinite}
+  @media (prefers-reduced-motion:reduce){
+    .card,.idea,.skin-card,.player,.bereich-karte,.gm-card,.stat,.clip-card,.sh-card,.auth-card,.bp-reward,
+    h1,.sec-head h2,.arena .big,.clip-empty h3,.lobby-status h2,.gm-card h3,.bereich-karte h3,
+    h1 .fire-text,.sec-head h2 .fire-text,.stat .num,.vr-count,.sec-head .rule{animation:none}
+  }
 </style>
 <script>
 window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:"start",test:"start",sounds:"start",spruch:"start",update:"start",teamabend:"start",ideen:"start",faq:"start",spieler:"spieler","karte-anpassen":"spieler",siege:"spieler",clips:"spieler",anfrage:"spieler",spiele:"spielhalle",shooter:"spielhalle",battlepass:"spielhalle",zerobuild:"spielhalle",profil:"freunde",freunde:"freunde",nachrichten:"nachrichten",chat:"nachrichten",anmelden:"anmelden"};
