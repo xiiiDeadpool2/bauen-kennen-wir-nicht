@@ -1624,7 +1624,7 @@
       linear-gradient(180deg,var(--panel2),var(--panel));
     border:1px solid var(--line);border-radius:24px;padding:34px 28px 30px;
   }
-  .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .auth-grid{display:block}
   .auth-grid[hidden],.auth-user[hidden]{display:none}
   .auth-card{
     border:1px solid var(--line);border-radius:18px;padding:24px 22px;
@@ -1679,6 +1679,31 @@
   }
   .auth-note b{color:var(--fire2)}
   #anmelden{scroll-margin-top:130px}
+  .auth-tabs{display:flex;gap:8px;max-width:540px;margin:0 auto 18px;background:rgba(10,5,3,.55);border:1px solid var(--line);border-radius:16px;padding:6px}
+  .auth-tabs button{flex:1;min-height:50px;border:0;border-radius:11px;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;padding:10px 8px}
+  .auth-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#ff7a1a,#e64d00);color:#fff;box-shadow:0 8px 22px rgba(255,90,0,.4)}
+  .auth-single{max-width:540px;margin:0 auto}
+  .auth-single[hidden],.auth-reset[hidden],.auth-tabs[hidden]{display:none}
+  .pw-wrap{position:relative}
+  .pw-wrap input{width:100%;padding-right:96px}
+  .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:40px;border:1px solid var(--line);border-radius:9px;background:rgba(26,13,7,.85);color:var(--fire2);font:inherit;font-weight:700;font-size:.88rem;padding:6px 10px;cursor:pointer}
+  .f-err{color:#fca5a5;font-size:.9rem;font-weight:600}
+  .f-err[hidden]{display:none}
+  .field input.bad{border-color:rgba(248,113,113,.85)!important;box-shadow:0 0 0 3px rgba(248,113,113,.18)}
+  .field input.good{border-color:rgba(74,222,128,.8)!important}
+  .tag-check{font-size:.92rem;font-weight:700}
+  .tag-check[hidden]{display:none}
+  .tag-check.ok{color:#86efac}.tag-check.no{color:#fca5a5}.tag-check.wait{color:var(--gold)}
+  .auth-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+  .remember{display:flex;gap:9px;align-items:center;color:var(--muted);font-weight:600;cursor:pointer;min-height:44px}
+  .remember input{width:22px;height:22px;accent-color:#ff6a00;flex:none}
+  .link-btn{border:0;background:none;color:var(--fire2);font:inherit;font-weight:800;cursor:pointer;padding:10px 2px;text-decoration:underline;text-underline-offset:3px}
+  .auth-help{border-top:1px solid var(--line);padding-top:14px}
+  .auth-help summary{cursor:pointer;font-weight:800;color:var(--gold);min-height:44px;display:flex;align-items:center}
+  .auth-help .auth-hint{margin:8px 0 12px}
+  .auth-steps{margin:16px 0 0;padding-left:22px;color:var(--muted);display:grid;gap:6px;font-size:.95rem}
+  .auth-steps b{color:var(--gold)}
+  .auth-box .auth-msg{max-width:540px;margin:0 auto 18px}
 
   /* ---- Profil-Seite, Freunde, Nachrichten ---- */
   #profil,#freunde,#nachrichten{scroll-margin-top:130px}
@@ -2058,62 +2083,99 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     <div class="sec-head">
       <h2>Mit E-Mail <span class="fire-text">anmelden</span></h2>
       <div class="rule"></div>
-      <p>Erstell dir ein Konto mit E-Mail, Passwort und Gamertag – dann kennt die Seite dich: mit eigener Profil-Seite, Freundschafts-Anfragen und Nachrichten an andere Spieler. Beim Shooter steht dein Gamertag danach automatisch in der Ranglisten-Eintragung.</p>
+      <p>Mit Konto kennt die Seite dich: eigene Profil-Seite, Freunde, Nachrichten, Team-Chat und Battle-Pass-XP für deinen Gamertag.</p>
     </div>
 
     <div class="auth-box">
-      <div class="auth-howto">
-        <h3>⚠️ Neu hier? So geht&rsquo;s &ndash; sonst geht&rsquo;s nicht!</h3>
-        <ol class="steps">
-          <li><span class="no">1</span><b>Konto erstellen</b>Links Gamertag, E-Mail und Passwort eintragen und auf &bdquo;Konto erstellen&ldquo; drücken.</li>
-          <li><span class="no">2</span><b>Bestätigungs-Link drücken</b>Du bekommst eine Bestätigungs-Mail: <strong>Link darin antippen.</strong> Der Link bestätigt <strong>nur</strong> deine E-Mail &ndash; er meldet dich <strong>nicht</strong> automatisch an! Keine Mail da? Spam-Ordner schauen.</li>
-          <li><span class="no">3</span><b>Hier anmelden</b>Komm zurück auf diese Seite und melde dich rechts mit E-Mail und Passwort an. <strong>Erst dann bist du drin.</strong></li>
-        </ol>
+      <div class="auth-tabs" role="tablist" aria-label="Anmelden oder Konto erstellen">
+        <button type="button" role="tab" id="tabLogin" aria-selected="true">Anmelden</button>
+        <button type="button" role="tab" id="tabRegister" aria-selected="false">Neu hier? Konto erstellen</button>
       </div>
+      <p class="auth-msg" id="authMsg" role="status" aria-live="polite" hidden></p>
+
       <div class="auth-grid" id="authForms">
-        <div class="auth-card">
+        <div class="auth-card auth-single" id="cardLogin">
+          <h3>Willkommen zurück, Legende!</h3>
+          <p class="auth-sub">E-Mail und Passwort eingeben – und schon bist du wieder in der GmbH drin.</p>
+          <form class="auth-form" id="loginForm" novalidate>
+            <div class="field">
+              <label for="loginEmail">E-Mail-Adresse<span class="req">Pflicht</span></label>
+              <input id="loginEmail" type="email" placeholder="du@beispiel.de" autocomplete="email" required aria-required="true">
+              <small class="f-err" id="err-loginEmail" hidden></small>
+            </div>
+            <div class="field">
+              <label for="loginPassword">Passwort<span class="req">Pflicht</span></label>
+              <div class="pw-wrap">
+                <input id="loginPassword" type="password" placeholder="Dein Passwort" autocomplete="current-password" required aria-required="true">
+                <button class="pw-eye" type="button" data-pw="loginPassword" aria-label="Passwort anzeigen">👁 Anzeigen</button>
+              </div>
+              <small class="f-err" id="err-loginPassword" hidden></small>
+            </div>
+            <div class="auth-row">
+              <label class="remember" for="rememberMe"><input id="rememberMe" type="checkbox" checked> Angemeldet bleiben</label>
+              <button class="link-btn" id="forgotBtn" type="button">Passwort vergessen?</button>
+            </div>
+            <button class="btn btn-fire" id="loginBtn" type="submit">Anmelden</button>
+            <details class="auth-help" id="authHelp">
+              <summary>Probleme beim Anmelden?</summary>
+              <p class="auth-hint"><b>Passwort vergessen?</b> E-Mail oben eintragen und auf „Passwort vergessen?“ drücken – du bekommst eine Mail zum Zurücksetzen.<br><b>Bestätigungs-Mail fehlt?</b> Erst Spam-Ordner schauen, dann hier eine neue anfordern:</p>
+              <button class="btn btn-ghost" id="resendBtn" type="button">Bestätigungs-Mail nochmal senden</button>
+            </details>
+          </form>
+        </div>
+
+        <div class="auth-card auth-single" id="cardRegister" hidden>
           <h3>Neu hier? Konto erstellen</h3>
           <p class="auth-sub">Gamertag aussuchen, E-Mail und Passwort dazu – fertig ist dein GmbH-Konto.</p>
-          <form class="auth-form" id="registerForm">
+          <form class="auth-form" id="registerForm" novalidate>
             <div class="field">
               <label for="regGamertag">Dein Gamertag<span class="req">Pflicht</span></label>
               <input id="regGamertag" type="text" maxlength="20" placeholder="z. B. DerWahreDeadpool" autocomplete="nickname" required aria-required="true">
+              <small class="tag-check" id="gamertagCheck" aria-live="polite" hidden></small>
+              <small class="f-err" id="err-regGamertag" hidden></small>
             </div>
             <div class="field">
               <label for="regEmail">E-Mail-Adresse<span class="req">Pflicht</span></label>
               <input id="regEmail" type="email" placeholder="du@beispiel.de" autocomplete="email" required aria-required="true">
+              <small class="f-err" id="err-regEmail" hidden></small>
             </div>
             <div class="field">
               <label for="regPassword">Passwort<span class="req">Pflicht</span></label>
-              <input id="regPassword" type="password" minlength="6" placeholder="Mindestens 6 Zeichen" autocomplete="new-password" required aria-required="true">
+              <div class="pw-wrap">
+                <input id="regPassword" type="password" minlength="6" placeholder="Mindestens 6 Zeichen" autocomplete="new-password" required aria-required="true">
+                <button class="pw-eye" type="button" data-pw="regPassword" aria-label="Passwort anzeigen">👁 Anzeigen</button>
+              </div>
+              <small class="f-err" id="err-regPassword" hidden></small>
             </div>
             <button class="btn btn-fire" id="registerBtn" type="submit">Konto erstellen</button>
-            <p class="auth-hint"><b>Wichtig:</b> Danach Bestätigungs-Mail öffnen und Link drücken &ndash; dann hier rechts anmelden. Der Link allein meldet dich nicht an!</p>
-          </form>
-        </div>
-
-        <div class="auth-card">
-          <h3>Schon Konto? Anmelden</h3>
-          <p class="auth-sub">Mit deiner E-Mail und deinem Passwort bist du in Sekunden wieder drin.</p>
-          <form class="auth-form" id="loginForm">
-            <div class="field">
-              <label for="loginEmail">E-Mail-Adresse<span class="req">Pflicht</span></label>
-              <input id="loginEmail" type="email" placeholder="du@beispiel.de" autocomplete="email" required aria-required="true">
-            </div>
-            <div class="field">
-              <label for="loginPassword">Passwort<span class="req">Pflicht</span></label>
-              <input id="loginPassword" type="password" placeholder="Dein Passwort" autocomplete="current-password" required aria-required="true">
-            </div>
-            <button class="btn btn-fire" id="loginBtn" type="submit">Anmelden</button>
-            <p class="auth-hint">Gerade den Bestätigungs-Link gedrückt? Perfekt &ndash; <b>jetzt hier mit E-Mail und Passwort anmelden.</b> Keine Mail bekommen? Spam-Ordner schauen &ndash; oder E-Mail oben eintragen und hier eine neue anfordern:</p>
-            <button class="btn btn-ghost" id="resendBtn" type="button">Bestätigungs-Mail nochmal senden</button>
+            <ol class="auth-steps">
+              <li><b>Schritt 1:</b> Hier Konto erstellen.</li>
+              <li><b>Schritt 2:</b> Bestätigungs-Mail öffnen und Link antippen (Spam-Ordner schauen!). Der Link bestätigt nur deine E-Mail.</li>
+              <li><b>Schritt 3:</b> Hier oben bei „Anmelden“ mit E-Mail und Passwort einloggen – erst dann bist du drin!</li>
+            </ol>
           </form>
         </div>
       </div>
 
+      <div class="auth-card auth-single auth-reset" id="resetBox" hidden>
+        <h3>Neues Passwort setzen</h3>
+        <p class="auth-sub">Fast geschafft! Gib dein neues Passwort ein (mindestens 6 Zeichen), dann bist du direkt angemeldet.</p>
+        <form class="auth-form" id="resetForm" novalidate>
+          <div class="field">
+            <label for="newPassword">Neues Passwort<span class="req">Pflicht</span></label>
+            <div class="pw-wrap">
+              <input id="newPassword" type="password" minlength="6" placeholder="Mindestens 6 Zeichen" autocomplete="new-password" required aria-required="true">
+              <button class="pw-eye" type="button" data-pw="newPassword" aria-label="Passwort anzeigen">👁 Anzeigen</button>
+            </div>
+            <small class="f-err" id="err-newPassword" hidden></small>
+          </div>
+          <button class="btn btn-fire" id="resetBtn" type="submit">Passwort speichern</button>
+        </form>
+      </div>
+
       <div class="auth-user" id="authUser" hidden>
         <div class="auth-avatar" id="authAvatar" aria-hidden="true">?</div>
-        <p class="auth-hello">Angemeldet als <span id="authGamertag">–</span></p>
+        <p class="auth-hello"><span id="authWelcome">Angemeldet als</span> <span id="authGamertag">–</span></p>
         <p class="auth-mail" id="authEmail"></p>
         <p>Stark! Beim <b>Shooter</b> wird dein Gamertag jetzt automatisch eingetragen – einfach spielen und Score abholen.</p>
         <div class="auth-actions">
@@ -2122,8 +2184,6 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           <button class="btn btn-ghost" id="logoutBtn" type="button">Abmelden</button>
         </div>
       </div>
-
-      <p class="auth-msg" id="authMsg" role="status" aria-live="polite" hidden></p>
     </div>
 
     <p class="auth-note"><b>Wichtig:</b> Battle-Pass-Rahmen, Effekte und Abzeichen legst du selbst auf deine Karte und alle Besucher sehen sie. Andere Karten-Änderungen gehen weiter nur per Anfrage und erst nach Timos Ja – und perverse Bilder kommen nicht auf die Seite.</p>
@@ -5531,12 +5591,62 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var loginBtn = document.getElementById("loginBtn");
   var resendBtn = document.getElementById("resendBtn");
   var logoutBtn = document.getElementById("logoutBtn");
-  var session = null; /* {access_token, refresh_token, expires_at, email, gamertag} */
+  var session = null; /* {access_token, refresh_token, expires_at, email, gamertag, remember} */
+  var forgotBtn = document.getElementById("forgotBtn");
+  var rememberBox = document.getElementById("rememberMe");
+  var resetBox = document.getElementById("resetBox");
+  var welcomePrefix = "Angemeldet als";
+  var recoveryMode = false;
+
+  /* ---- Tabs: Anmelden / Konto erstellen ---- */
+  function showTab(which){
+    var login = which !== "register";
+    document.getElementById("cardLogin").hidden = !login;
+    document.getElementById("cardRegister").hidden = login;
+    document.getElementById("tabLogin").setAttribute("aria-selected", login ? "true" : "false");
+    document.getElementById("tabRegister").setAttribute("aria-selected", login ? "false" : "true");
+  }
+  document.getElementById("tabLogin").addEventListener("click", function(){ showTab("login"); });
+  document.getElementById("tabRegister").addEventListener("click", function(){ showTab("register"); });
+
+  /* ---- Passwort anzeigen / verstecken ---- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pw]"), function(btn){
+    btn.addEventListener("click", function(){
+      var input = document.getElementById(btn.getAttribute("data-pw"));
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "🙈 Verstecken" : "👁 Anzeigen";
+      btn.setAttribute("aria-label", show ? "Passwort verstecken" : "Passwort anzeigen");
+      input.focus();
+    });
+  });
+
+  /* ---- Fehler klar am Feld anzeigen ---- */
+  function setErr(id, text){
+    var input = document.getElementById(id);
+    var err = document.getElementById("err-" + id);
+    if (err) { err.textContent = text || ""; err.hidden = !text; }
+    if (input) {
+      input.classList.toggle("bad", !!text);
+      if (text) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+    return !text;
+  }
+  ["loginEmail","loginPassword","regGamertag","regEmail","regPassword","newPassword"]
+    .forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", function(){ setErr(id, ""); });
+    });
+  function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
   function showMsg(text, kind){
     msgEl.textContent = text;
     msgEl.className = "auth-msg" + (kind ? " " + kind : "");
     msgEl.hidden = !text;
+    if (text && kind) {
+      try { msgEl.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
+    }
   }
 
   function gamertagOf(user){
@@ -5549,22 +5659,37 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
 
   function saveSession(data){
     var user = data.user || {};
+    var remember = data.remember;
+    if (remember === undefined)
+      remember = session ? session.remember !== false : true;
     session = {
       access_token: data.access_token || "",
       refresh_token: data.refresh_token || "",
       expires_at: data.expires_at ||
         Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
       email: user.email || data.email || "",
-      gamertag: data.gamertag || gamertagOf(user)
+      gamertag: data.gamertag || gamertagOf(user),
+      remember: remember
     };
-    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(session)); } catch (e) {}
+    /* Angemeldet bleiben: dauerhaft speichern. Sonst nur für diesen Tab. */
+    try {
+      var keep = remember ? window.localStorage : window.sessionStorage;
+      var drop = remember ? window.sessionStorage : window.localStorage;
+      keep.setItem(STORE_KEY, JSON.stringify(session));
+      drop.removeItem(STORE_KEY);
+    } catch (e) {}
     render();
   }
 
   function clearSession(){
     var oldTag = session && session.gamertag;
     session = null;
-    try { window.localStorage.removeItem(STORE_KEY); } catch (e) {}
+    try {
+      window.localStorage.removeItem(STORE_KEY);
+      window.sessionStorage.removeItem(STORE_KEY);
+    } catch (e) {}
+    recoveryMode = false;
+    welcomePrefix = "Angemeldet als";
     if (shooterName && oldTag && shooterName.value.trim() === oldTag) {
       shooterName.value = "";
     }
@@ -5573,9 +5698,12 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
 
   function render(){
     var loggedIn = !!(session && session.access_token);
-    formsBox.hidden = loggedIn;
-    userBox.hidden = !loggedIn;
+    formsBox.hidden = loggedIn || recoveryMode;
+    userBox.hidden = !loggedIn || recoveryMode;
+    if (resetBox) resetBox.hidden = !recoveryMode;
+    document.querySelector(".auth-tabs").hidden = loggedIn || recoveryMode;
     if (loggedIn) {
+      document.getElementById("authWelcome").textContent = welcomePrefix;
       document.getElementById("authGamertag").textContent = session.gamertag;
       document.getElementById("authEmail").textContent = session.email;
       document.getElementById("authAvatar").textContent =
@@ -5594,14 +5722,14 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     } catch (e) {}
   }
 
-  function authRequest(path, body, accessToken){
+  function authRequest(path, body, accessToken, method){
     var headers = {
       "apikey": SUPABASE_KEY,
       "Content-Type": "application/json"
     };
     if (accessToken) headers["Authorization"] = "Bearer " + accessToken;
     return fetch(SUPABASE_URL + path, {
-      method: "POST",
+      method: method || "POST",
       headers: headers,
       body: body ? JSON.stringify(body) : undefined
     }).then(function(res){
@@ -5623,13 +5751,23 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     var raw = String((err && err.message) || err || "");
     var low = raw.toLowerCase();
     if (low.indexOf("invalid login credentials") !== -1)
-      return "E-Mail oder Passwort falsch – bitte nochmal prüfen.";
+      return "❌ E-Mail oder Passwort falsch. Tipp: Mit „👁 Anzeigen“ kannst du dein Passwort prüfen. Passwort vergessen? Dann unten auf „Passwort vergessen?“ drücken.";
+    if (low.indexOf("user not found") !== -1)
+      return "❌ Für diese E-Mail gibt es noch kein Konto – oben auf „Neu hier? Konto erstellen“ drücken.";
+    if (low.indexOf("otp") !== -1 || low.indexOf("expired") !== -1 || low.indexOf("invalid token") !== -1)
+      return "❌ Dieser Link ist abgelaufen oder wurde schon benutzt. Bitte eine neue Mail anfordern (Passwort vergessen oder Bestätigungs-Mail nochmal senden).";
+    if (low.indexOf("same password") !== -1 || low.indexOf("different from the old") !== -1)
+      return "❌ Das neue Passwort muss anders sein als das alte.";
+    if (low.indexOf("weak") !== -1 || low.indexOf("strength") !== -1)
+      return "❌ Das Passwort ist zu schwach – nimm mindestens 6 Zeichen, am besten mit Zahlen dazu.";
+    if (low.indexOf("signups not allowed") !== -1 || low.indexOf("signup is disabled") !== -1)
+      return "❌ Neue Konten sind gerade pausiert – bitte später nochmal versuchen oder Timo fragen.";
     if (low.indexOf("email not confirmed") !== -1)
       return "Fast! Bitte erst den Link in der Bestätigungs-Mail antippen, dann hier anmelden. Keine Mail da? Unten auf „Bestätigungs-Mail nochmal senden“ drücken.";
     if (low.indexOf("only request this after") !== -1 || low.indexOf("security purposes") !== -1)
       return "Bitte kurz warten – eine neue Bestätigungs-Mail geht erst in ein paar Sekunden wieder raus.";
     if (low.indexOf("already registered") !== -1 || low.indexOf("already exists") !== -1)
-      return "Für diese E-Mail gibt es schon ein Konto – einfach rechts anmelden.";
+      return "Für diese E-Mail gibt es schon ein Konto – einfach oben bei „Anmelden“ einloggen.";
     if (low.indexOf("password") !== -1 && low.indexOf("at least") !== -1)
       return "Das Passwort ist zu kurz – mindestens 6 Zeichen, Legende.";
     if (low.indexOf("valid email") !== -1 || low.indexOf("invalid email") !== -1)
@@ -5638,7 +5776,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       return "Zu viele Versuche hintereinander – kurz warten und nochmal probieren.";
     if (low.indexOf("failed to fetch") !== -1 || low.indexOf("network") !== -1)
       return "Keine Verbindung zum Anmelde-Dienst – Internet prüfen und nochmal versuchen.";
-    return "Das hat nicht geklappt (" + raw + "). Bitte nochmal versuchen.";
+    return "❌ Das hat nicht geklappt: " + raw + " – bitte nochmal versuchen. Klappt es weiter nicht, sag Timo Bescheid.";
   }
 
   function setBusy(btn, busy, busyText, normalText){
@@ -5646,16 +5784,100 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     btn.textContent = busy ? busyText : normalText;
   }
 
+  /* ---- Gamertag prüfen: Format + schon vergeben? ---- */
+  var tagInput = document.getElementById("regGamertag");
+  var tagCheckEl = document.getElementById("gamertagCheck");
+  var tagState = ""; /* "" | checking | free | taken | bad */
+  var tagTimer = null;
+  function normTag(s){ return String(s || "").trim().toLowerCase(); }
+  function tagFormatError(tag){
+    if (tag.length < 3) return "Mindestens 3 Zeichen, Legende.";
+    if (!/^[A-Za-z0-9_.\- ]+$/.test(tag))
+      return "Nur Buchstaben, Zahlen, _ . - und Leerzeichen sind erlaubt.";
+    return "";
+  }
+  function showTagCheck(text, kind){
+    tagCheckEl.textContent = text;
+    tagCheckEl.className = "tag-check" + (kind ? " " + kind : "");
+    tagCheckEl.hidden = !text;
+    tagInput.classList.toggle("good", kind === "ok");
+  }
+  function checkGamertag(){
+    var tag = tagInput.value.trim().slice(0, 20);
+    if (!tag) { tagState = ""; showTagCheck("", ""); return Promise.resolve(false); }
+    var fmt = tagFormatError(tag);
+    if (fmt) {
+      tagState = "bad";
+      showTagCheck("❌ " + fmt, "no");
+      return Promise.resolve(false);
+    }
+    /* Schon auf einer Spieler-Karte? */
+    var heads = document.querySelectorAll("#rosterGrid .skin-card h3");
+    for (var i = 0; i < heads.length; i++) {
+      if (normTag(heads[i].textContent) === normTag(tag)) {
+        tagState = "taken";
+        showTagCheck("❌ „" + tag + "“ ist schon vergeben – nimm einen anderen Gamertag.", "no");
+        return Promise.resolve(false);
+      }
+    }
+    tagState = "checking";
+    showTagCheck("⏳ Prüfe, ob „" + tag + "“ noch frei ist …", "wait");
+    var q = encodeURIComponent(tag.replace(/[%_]/g, " "));
+    function lookup(table){
+      return fetch(SUPABASE_URL + "/rest/v1/" + table +
+          "?select=gamertag&gamertag=ilike." + q,
+        { headers: { "apikey": SUPABASE_KEY } })
+        .then(function(r){ return r.ok ? r.json() : []; })
+        .catch(function(){ return []; });
+    }
+    return Promise.all([lookup("karten"), lookup("scores")]).then(function(res){
+      if (normTag(tagInput.value) !== normTag(tag)) return tagState === "free";
+      var taken = res.some(function(rows){
+        return (rows || []).some(function(r){ return normTag(r.gamertag) === normTag(tag); });
+      });
+      tagState = taken ? "taken" : "free";
+      showTagCheck(taken
+        ? "❌ „" + tag + "“ ist schon vergeben – nimm einen anderen Gamertag."
+        : "✅ „" + tag + "“ ist noch frei – starker Name!", taken ? "no" : "ok");
+      return !taken;
+    });
+  }
+  tagInput.addEventListener("input", function(){
+    window.clearTimeout(tagTimer);
+    tagTimer = window.setTimeout(checkGamertag, 500);
+  });
+  tagInput.addEventListener("blur", checkGamertag);
+
   /* ---- Registrieren ---- */
   registerForm.addEventListener("submit", function(ev){
     ev.preventDefault();
-    var gamertag = document.getElementById("regGamertag").value.trim().slice(0, 20);
+    var gamertag = tagInput.value.trim().slice(0, 20);
     var email = document.getElementById("regEmail").value.trim();
     var password = document.getElementById("regPassword").value;
-    if (!gamertag || !email || password.length < 6) {
-      showMsg("Bitte Gamertag, E-Mail und ein Passwort mit mindestens 6 Zeichen eintragen.", "error");
+    var ok = true;
+    if (!gamertag) { setErr("regGamertag", "Bitte einen Gamertag eintragen."); ok = false; }
+    else if (tagFormatError(gamertag)) { setErr("regGamertag", tagFormatError(gamertag)); ok = false; }
+    if (!emailOk(email)) { setErr("regEmail", "Bitte eine gültige E-Mail eintragen, z. B. du@beispiel.de"); ok = false; }
+    if (password.length < 6) { setErr("regPassword", "Mindestens 6 Zeichen – länger ist sicherer."); ok = false; }
+    if (!ok) {
+      showMsg("❌ Fast! Bitte die rot markierten Felder korrigieren.", "error");
+      var bad = registerForm.querySelector(".bad");
+      if (bad) bad.focus();
       return;
     }
+    setBusy(registerBtn, true, "Gamertag wird geprüft …", "Konto erstellen");
+    checkGamertag().then(function(free){
+      if (!free) {
+        setBusy(registerBtn, false, "", "Konto erstellen");
+        setErr("regGamertag", "Dieser Gamertag geht so nicht – siehe Hinweis oben.");
+        showMsg("❌ Bitte einen anderen Gamertag wählen.", "error");
+        tagInput.focus();
+        return;
+      }
+      doRegister(gamertag, email, password);
+    });
+  });
+  function doRegister(gamertag, email, password){
     setBusy(registerBtn, true, "Konto wird erstellt …", "Konto erstellen");
     showMsg("", "");
     authRequest("/auth/v1/signup?redirect_to=" +
@@ -5668,34 +5890,48 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       setBusy(registerBtn, false, "", "Konto erstellen");
       document.getElementById("regPassword").value = "";
       if (data.access_token) {
+        welcomePrefix = "🔥 Willkommen in der GmbH,";
+        data.remember = true;
         saveSession(data);
-        showMsg("Willkommen in der GmbH, " + session.gamertag +
+        showMsg("🎉 Willkommen in der GmbH, " + session.gamertag +
           "! Du bist angemeldet – dein Gamertag steht beim Shooter schon bereit.", "success");
       } else if (data.user && Array.isArray(data.user.identities) &&
                  data.user.identities.length === 0) {
-        showMsg("Für diese E-Mail gibt es schon ein Konto – einfach rechts anmelden.", "info");
+        showMsg("Für diese E-Mail gibt es schon ein Konto – einfach hier anmelden. Passwort vergessen? Dann auf „Passwort vergessen?“ drücken.", "info");
         document.getElementById("loginEmail").value = email;
+        showTab("login");
+        document.getElementById("loginPassword").focus();
       } else {
-        showMsg("Fast geschafft, " + gamertag + "! SCHRITT 2: Wir haben dir eine Bestätigungs-Mail an " +
-          email + " geschickt – Link darin antippen (der bestätigt nur deine E-Mail, auch wenn danach " +
-          "eine komische Seite kommt). SCHRITT 3: Komm hierher zurück und melde dich rechts mit E-Mail " +
-          "und Passwort an. Erst dann bist du drin!", "success");
+        showMsg("📩 Fast geschafft, " + gamertag + "! Schritt 2: Bestätigungs-Mail an " +
+          email + " öffnen und Link antippen (Spam-Ordner schauen!). Schritt 3: Danach hier mit E-Mail " +
+          "und Passwort anmelden. Erst dann bist du drin!", "success");
         document.getElementById("loginEmail").value = email;
+        showTab("login");
         document.getElementById("loginPassword").focus();
       }
     }).catch(function(err){
       setBusy(registerBtn, false, "", "Konto erstellen");
+      var low = String((err && err.message) || "").toLowerCase();
+      if (low.indexOf("already") !== -1) setErr("regEmail", "Für diese E-Mail gibt es schon ein Konto.");
+      if (low.indexOf("password") !== -1) setErr("regPassword", "Dieses Passwort geht nicht – mindestens 6 Zeichen.");
+      if (low.indexOf("email") !== -1 && low.indexOf("valid") !== -1)
+        setErr("regEmail", "Diese E-Mail-Adresse sieht nicht richtig aus.");
       showMsg(friendlyError(err), "error");
     });
-  });
+  }
 
   /* ---- Anmelden ---- */
   loginForm.addEventListener("submit", function(ev){
     ev.preventDefault();
     var email = document.getElementById("loginEmail").value.trim();
     var password = document.getElementById("loginPassword").value;
-    if (!email || !password) {
-      showMsg("Bitte E-Mail und Passwort eintragen.", "error");
+    var ok = true;
+    if (!emailOk(email)) { setErr("loginEmail", "Bitte eine gültige E-Mail eintragen, z. B. du@beispiel.de"); ok = false; }
+    if (!password) { setErr("loginPassword", "Bitte dein Passwort eintragen."); ok = false; }
+    if (!ok) {
+      showMsg("❌ Fast! Bitte die rot markierten Felder ausfüllen.", "error");
+      var bad = loginForm.querySelector(".bad");
+      if (bad) bad.focus();
       return;
     }
     setBusy(loginBtn, true, "Anmelden läuft …", "Anmelden");
@@ -5706,11 +5942,80 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     }).then(function(data){
       setBusy(loginBtn, false, "", "Anmelden");
       document.getElementById("loginPassword").value = "";
+      welcomePrefix = "🔥 Willkommen zurück,";
+      data.remember = !rememberBox || rememberBox.checked;
       saveSession(data);
-      showMsg("Willkommen zurück, " + session.gamertag +
-        "! Du bist angemeldet – ab zum Shooter, dein Gamertag steht schon drin.", "success");
+      showMsg("🎉 Willkommen zurück, " + session.gamertag + "! Du bist angemeldet" +
+        (data.remember ? " und bleibst es auf diesem Gerät" : " (nur für diesen Tab)") +
+        " – ab zum Shooter, dein Gamertag steht schon drin.", "success");
     }).catch(function(err){
       setBusy(loginBtn, false, "", "Anmelden");
+      var low = String((err && err.message) || "").toLowerCase();
+      if (low.indexOf("invalid login credentials") !== -1)
+        setErr("loginPassword", "E-Mail oder Passwort falsch – bitte prüfen (👁 Anzeigen hilft).");
+      if (low.indexOf("email not confirmed") !== -1) {
+        setErr("loginEmail", "E-Mail noch nicht bestätigt – Link in der Bestätigungs-Mail antippen.");
+        var help = document.getElementById("authHelp");
+        if (help) help.open = true;
+      }
+      showMsg(friendlyError(err), "error");
+    });
+  });
+
+  /* ---- Passwort vergessen ---- */
+  if (forgotBtn) forgotBtn.addEventListener("click", function(){
+    var emailInput = document.getElementById("loginEmail");
+    var email = emailInput.value.trim();
+    if (!emailOk(email)) {
+      setErr("loginEmail", "Für „Passwort vergessen“ bitte zuerst deine E-Mail eintragen.");
+      showMsg("❌ Bitte oben deine E-Mail-Adresse eintragen, dann schicken wir dir eine Mail zum Zurücksetzen.", "error");
+      emailInput.focus();
+      return;
+    }
+    setBusy(forgotBtn, true, "Mail wird gesendet …", "Passwort vergessen?");
+    showMsg("", "");
+    authRequest("/auth/v1/recover?redirect_to=" +
+        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/#anmelden"), {
+      email: email
+    }).then(function(){
+      setBusy(forgotBtn, false, "", "Passwort vergessen?");
+      showMsg("📩 Wenn es ein Konto mit " + email + " gibt, ist eine Mail zum Zurücksetzen unterwegs. " +
+        "Link darin antippen, neues Passwort setzen – fertig. Spam-Ordner nicht vergessen!", "success");
+    }).catch(function(err){
+      setBusy(forgotBtn, false, "", "Passwort vergessen?");
+      showMsg(friendlyError(err), "error");
+    });
+  });
+
+  /* ---- Neues Passwort speichern (nach Klick auf Reset-Link) ---- */
+  var resetForm = document.getElementById("resetForm");
+  var resetBtn = document.getElementById("resetBtn");
+  if (resetForm) resetForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var password = document.getElementById("newPassword").value;
+    if (password.length < 6) {
+      setErr("newPassword", "Mindestens 6 Zeichen – länger ist sicherer.");
+      showMsg("❌ Das neue Passwort braucht mindestens 6 Zeichen.", "error");
+      return;
+    }
+    if (!session || !session.access_token) {
+      showMsg("❌ Der Link ist abgelaufen – bitte über „Passwort vergessen?“ eine neue Mail anfordern.", "error");
+      recoveryMode = false;
+      render();
+      return;
+    }
+    setBusy(resetBtn, true, "Wird gespeichert …", "Passwort speichern");
+    authRequest("/auth/v1/user", { password: password },
+      session.access_token, "PUT").then(function(){
+      setBusy(resetBtn, false, "", "Passwort speichern");
+      document.getElementById("newPassword").value = "";
+      recoveryMode = false;
+      welcomePrefix = "🔥 Willkommen zurück,";
+      render();
+      showMsg("🎉 Neues Passwort gespeichert – willkommen zurück, " +
+        session.gamertag + "! Du bist angemeldet.", "success");
+    }).catch(function(err){
+      setBusy(resetBtn, false, "", "Passwort speichern");
       showMsg(friendlyError(err), "error");
     });
   });
@@ -5720,8 +6025,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     var emailInput = document.getElementById("loginEmail");
     var email = emailInput.value.trim() ||
       document.getElementById("regEmail").value.trim();
-    if (!email || email.indexOf("@") === -1) {
-      showMsg("Bitte oben deine E-Mail-Adresse eintragen, dann schicken wir die Bestätigungs-Mail nochmal raus.", "error");
+    if (!emailOk(email)) {
+      setErr("loginEmail", "Bitte zuerst deine E-Mail eintragen.");
+      showMsg("❌ Bitte oben deine E-Mail-Adresse eintragen, dann schicken wir die Bestätigungs-Mail nochmal raus.", "error");
       emailInput.focus();
       return;
     }
@@ -5773,7 +6079,10 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   /* ---- Sitzung wiederherstellen ---- */
   function restoreFromStorage(){
     var raw = null;
-    try { raw = window.localStorage.getItem(STORE_KEY); } catch (e) {}
+    try {
+      raw = window.localStorage.getItem(STORE_KEY) ||
+            window.sessionStorage.getItem(STORE_KEY);
+    } catch (e) {}
     if (!raw) { render(); return; }
     var stored = null;
     try { stored = JSON.parse(raw); } catch (e) {}
@@ -5791,6 +6100,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     }).then(function(data){
       if (!data.user) data.user = { email: stored.email,
         user_metadata: { gamertag: stored.gamertag } };
+      data.remember = stored.remember !== false;
       saveSession(data);
     }).catch(function(){
       clearSession();
@@ -5809,6 +6119,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         decodeURIComponent((kv[1] || "").replace(/\+/g, " "));
     });
     if (!params.access_token) return false;
+    var isRecovery = params.type === "recovery";
     try { window.history.replaceState(null, "", "#anmelden"); } catch (e) {}
     fetch(SUPABASE_URL + "/auth/v1/user", {
       headers: {
@@ -5819,17 +6130,29 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       if (!res.ok) throw new Error("user");
       return res.json();
     }).then(function(user){
+      if (isRecovery) recoveryMode = true;
+      welcomePrefix = "🔥 Willkommen in der GmbH,";
       saveSession({
         access_token: params.access_token,
         refresh_token: params.refresh_token || "",
         expires_at: params.expires_at ? parseInt(params.expires_at, 10) : 0,
         expires_in: params.expires_in ? parseInt(params.expires_in, 10) : 3600,
-        user: user
+        user: user,
+        remember: true
       });
-      showMsg("E-Mail bestätigt – willkommen in der GmbH, " + session.gamertag +
-        "! Du bist angemeldet.", "success");
+      if (isRecovery) {
+        showMsg("🔑 Fast geschafft, " + session.gamertag +
+          "! Setz jetzt unten dein neues Passwort.", "info");
+        document.getElementById("newPassword").focus();
+      } else {
+        showMsg("🎉 E-Mail bestätigt – willkommen in der GmbH, " + session.gamertag +
+          "! Du bist angemeldet.", "success");
+      }
     }).catch(function(){
-      showMsg("E-Mail bestätigt! Jetzt einfach hier mit E-Mail und Passwort anmelden.", "success");
+      showMsg(isRecovery
+        ? "❌ Dieser Link ist abgelaufen – bitte über „Passwort vergessen?“ eine neue Mail anfordern."
+        : "✅ E-Mail bestätigt! Jetzt einfach hier mit E-Mail und Passwort anmelden.",
+        isRecovery ? "error" : "success");
       render();
     });
     return true;
