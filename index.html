@@ -914,6 +914,44 @@
   }
   .lobby-form input:focus{outline:none;border-color:rgba(255,140,40,.75);box-shadow:0 0 0 3px rgba(255,106,0,.25)}
   .lobby-msg{min-height:1.5em;margin-top:10px;font-weight:600;color:var(--gold);font-size:.95rem}
+  .timo-panel{
+    max-width:920px;margin:0 auto 22px;text-align:left;border-radius:20px;
+    padding:20px 20px 16px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid rgba(255,194,28,.65);box-shadow:0 0 34px rgba(255,170,0,.2);
+  }
+  .timo-panel[hidden]{display:none}
+  .timo-panel h3{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.45rem;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
+  }
+  .timo-panel .timo-sub{color:var(--muted);margin-top:6px;font-size:.96rem}
+  .timo-panel .timo-msg{min-height:1.5em;margin-top:10px;font-weight:600;color:var(--gold);font-size:.95rem}
+  .anfrage-list{display:grid;gap:14px;margin-top:16px}
+  .anfrage-card{
+    display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;
+    border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(10,5,3,.45);
+  }
+  .anfrage-card img{
+    width:110px;height:146px;object-fit:cover;border-radius:12px;flex:none;
+    border:1px solid rgba(255,180,90,.5);background:#160a05;
+  }
+  .anfrage-info{flex:1 1 240px;min-width:0}
+  .anfrage-info h4{
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.3rem;
+    letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere;
+  }
+  .anfrage-info p{color:var(--muted);font-size:.95rem;margin-top:4px;overflow-wrap:anywhere}
+  .anfrage-info p b{color:var(--text)}
+  .anfrage-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .anfrage-actions button{
+    min-height:46px;padding:10px 18px;border-radius:12px;cursor:pointer;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1rem;
+    letter-spacing:.1em;text-transform:uppercase;
+  }
+  .anfrage-actions button:disabled{opacity:.55;cursor:wait}
+  .btn-accept{color:#052e12;background:linear-gradient(90deg,#22c55e,#86efac);border:1px solid rgba(74,222,128,.8)}
+  .btn-decline{color:#fecaca;background:rgba(239,68,68,.12);border:1px solid rgba(248,113,113,.6)}
+  .anfrage-actions button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .sticker-preview{
     width:100%;aspect-ratio:1/1;object-fit:cover;display:block;
     border-radius:16px;border:1px solid rgba(255,140,40,.5);
@@ -1912,7 +1950,11 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       <div class="lobby-light" aria-hidden="true"></div>
       <h2 id="lobbyTitle" role="status" aria-live="polite">Timo ist in der Lobby</h2>
       <p class="lobby-sub" id="lobbySub">Grün heißt: Timo zockt gerade und sucht Spieler. Dropp rein, Aim an, Bauen aus!</p>
-      <p class="lobby-note">Status ändern? Schreib Deadpool: <b>Lobby an</b> / <b>Lobby aus</b> – dann sehen es alle Besucher hier auf der Seite.</p>
+      <p class="lobby-note">Das Licht schaltet Timo selbst um – alle Besucher sehen hier den aktuellen Stand.</p>
+      <div id="lobbyAdmin" hidden>
+        <button class="lobby-toggle-btn" id="lobbyToggleBtn" type="button">Lobby ausschalten</button>
+        <p class="lobby-msg" id="lobbyAdminMsg" role="status" aria-live="polite"></p>
+      </div>
     </div>
 
     <span class="badge" style="margin-top:26px"><span class="dot"></span> Fortnite-Fan-Seite · Zero Build · baustellenfrei</span>
@@ -2236,7 +2278,17 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       <p>Das Fortnite-Team der GmbH für Zero Build. Aufgenommen wird nur, wen Timo nach der Anfrage freigibt – Bauen bleibt trotzdem verboten. Jede Karte zeigt ihren Rank – Timo steht schon auf Gold, bei den anderen trägt er ihn noch ein.</p>
     </div>
 
-    <div class="roster">
+    <div class="timo-panel" id="timoPanel" hidden>
+      <h3>Nur für dich, Timo: Neue Anfragen</h3>
+      <p class="timo-sub">Hier nimmst du Spieler selbst an oder lehnst sie ab – ohne Deadpool. Angenommene Spieler stehen sofort unten bei den Spielern, für alle Besucher sichtbar.</p>
+      <div class="anfrage-actions">
+        <button class="btn-decline" id="anfrageRefresh" type="button" style="color:var(--fire2);background:rgba(255,106,0,.10);border-color:rgba(255,140,40,.5)">Anfragen aktualisieren</button>
+      </div>
+      <p class="timo-msg" id="timoPanelMsg" role="status" aria-live="polite"></p>
+      <div class="anfrage-list" id="anfrageList"></div>
+    </div>
+
+    <div class="roster" id="rosterGrid">
       <article class="skin-card legendary timo-skull">
         <p class="rarity">Legendär – Totenkopf-Style</p>
         <span class="lvl">LVL 100</span>
@@ -3057,7 +3109,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     <ol class="steps">
       <li><span class="no">1</span><b>Bild &amp; Stil auswählen</b>Bild hochladen und Stil, Modus, Rolle, Plattform und Stärke ehrlich auswählen – alles Pflicht.</li>
       <li><span class="no">2</span><b>Anfrage absenden</b>Erst wenn wirklich alles ausgewählt ist, geht der Absenden-Knopf. Die Anfrage landet per E-Mail bei Timo, dein Bild als Anhang.</li>
-      <li><span class="no">3</span><b>Timo entscheidet</b>Er prüft deine Anfrage in seinem E-Mail-Fach und nimmt dich an – dann stehst du bei den Spielern.</li>
+      <li><span class="no">3</span><b>Timo entscheidet</b>Er prüft deine Anfrage, nimmt dich an oder lehnt ab – bei einem Ja stehst du sofort bei den Spielern.</li>
     </ol>
 
     <div class="join-box">
@@ -4557,16 +4609,46 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       : "Rot heißt: Timo ist gerade nicht in der Lobby. Die GmbH schläft – komm später wieder oder schick Timo eine Nachricht.";
     if (miniLobbyText) miniLobbyText.textContent = timoInLobby ? "Timo ist in der Lobby" : "Die GmbH schläft";
   }
-  function loadLobbyStatus(){
-    fetch("status.json?t=" + Date.now(), {cache:"no-store"})
-      .then(function(r){ if (!r.ok) throw new Error("status"); return r.json(); })
-      .then(function(data){
-        if (data && data.lobby === false) timoInLobby = false;
-        else if (data && data.lobby === true) timoInLobby = true;
-        renderLobby();
-      })
-      .catch(function(){ timoInLobby = true; renderLobby(); });
+  function applyLobby(on){
+    timoInLobby = !!on;
+    renderLobby();
+    try {
+      document.dispatchEvent(new CustomEvent("bkwng-lobby",
+        { detail: { on: timoInLobby } }));
+    } catch (e) {}
   }
+  function loadLobbyStatus(){
+    /* Timo schaltet selbst: Stand steht in Supabase (Tabelle admin,
+       Zeile id=1). Alle Besucher lesen ihn hier. */
+    fetch("https://ratiyfgsyzyukecfunsz.supabase.co/rest/v1/admin?id=eq.1&select=lobby", {
+      cache: "no-store",
+      headers: { "apikey": "sb_publishable_1aZM03D2XlDUHRcbnqrWLw_0JLfOaSI" }
+    })
+      .then(function(r){ if (!r.ok) throw new Error("admin"); return r.json(); })
+      .then(function(rows){
+        if (rows && rows[0] && typeof rows[0].lobby === "boolean") {
+          applyLobby(rows[0].lobby);
+          return;
+        }
+        throw new Error("admin leer");
+      })
+      .catch(function(){
+        /* Ersatz: alter status.json-Stand, sonst gruen. */
+        fetch("status.json?t=" + Date.now(), {cache:"no-store"})
+          .then(function(r){ if (!r.ok) throw new Error("status"); return r.json(); })
+          .then(function(data){
+            if (data && data.lobby === false) applyLobby(false);
+            else if (data && data.lobby === true) applyLobby(true);
+            else renderLobby();
+          })
+          .catch(function(){ renderLobby(); });
+      });
+  }
+  window.BKWNG_LOBBY = {
+    isOn: function(){ return timoInLobby; },
+    apply: applyLobby,
+    refresh: loadLobbyStatus
+  };
   renderLobby();
   loadLobbyStatus();
   setInterval(loadLobbyStatus, 30000);
@@ -8154,5 +8236,349 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   setAktiv(aktiv());
 })();
 </script>
+<script>
+/* ---- Nur fuer Timo (xiiiDeadpool2): Lobby selbst schalten +
+   Spieler selbst annehmen. Alle Besucher sehen Lobby-Stand und
+   angenommene Spieler; Schalter und Panel sieht nur Timo, wenn er
+   angemeldet ist. Daten: Supabase-Tabellen admin + anfragen. ---- */
+(function(){
+  "use strict";
+  var SUPABASE_URL = "https://ratiyfgsyzyukecfunsz.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_1aZM03D2XlDUHRcbnqrWLw_0JLfOaSI";
+  var LOGIN_KEY = "bkwng-login";
+  var TIMO_TAG = "xiiideadpool2";
+
+  var lobbyAdmin = document.getElementById("lobbyAdmin");
+  var lobbyBtn = document.getElementById("lobbyToggleBtn");
+  var lobbyMsg = document.getElementById("lobbyAdminMsg");
+  var panel = document.getElementById("timoPanel");
+  var panelMsg = document.getElementById("timoPanelMsg");
+  var listEl = document.getElementById("anfrageList");
+  var refreshBtn = document.getElementById("anfrageRefresh");
+  var roster = document.getElementById("rosterGrid");
+  var me = null;
+  var lobbyBusy = false;
+
+  function norm(v){ return String(v || "").trim().toLowerCase(); }
+  function isTimo(){ return !!me && norm(me.gamertag) === TIMO_TAG; }
+
+  function accessToken(){
+    try {
+      var s = JSON.parse(window.localStorage.getItem(LOGIN_KEY) || "null");
+      return (s && s.access_token) || "";
+    } catch (e) { return ""; }
+  }
+  function sbRequest(path, method, body, keepalive, minimal){
+    var headers = { "apikey": SUPABASE_KEY,
+                    "Content-Type": "application/json",
+                    "Prefer": minimal ? "return=minimal"
+                                      : "return=representation" };
+    /* Token immer mitschicken, wenn angemeldet: die Supabase-Regeln
+       lassen nur Timos Konto an admin/anfragen-Entscheidungen. */
+    var tok = accessToken();
+    if (tok) headers["Authorization"] = "Bearer " + tok;
+    return fetch(SUPABASE_URL + path, {
+      method: method, headers: headers, keepalive: !!keepalive,
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function(res){
+      return res.text().then(function(text){
+        var out = null;
+        try { out = text ? JSON.parse(text) : null; } catch (e) {}
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return out;
+      });
+    });
+  }
+
+  /* ---------- Lobby-Schalter (nur Timo) ---------- */
+  function lobbyOn(){
+    return window.BKWNG_LOBBY ? window.BKWNG_LOBBY.isOn() : true;
+  }
+  function renderLobbyBtn(){
+    if (!lobbyBtn) return;
+    lobbyBtn.textContent = lobbyOn() ? "Lobby ausschalten" : "Lobby einschalten";
+    lobbyBtn.disabled = lobbyBusy;
+  }
+  document.addEventListener("bkwng-lobby", renderLobbyBtn);
+  if (lobbyBtn) lobbyBtn.addEventListener("click", function(){
+    if (!isTimo() || lobbyBusy) return;
+    var next = !lobbyOn();
+    lobbyBusy = true;
+    renderLobbyBtn();
+    if (lobbyMsg) lobbyMsg.textContent = "Wird umgeschaltet …";
+    sbRequest("/rest/v1/admin?id=eq.1", "PATCH", { lobby: next })
+      .then(function(rows){
+        if (rows && rows.length) return rows;
+        /* Zeile fehlt noch: einmalig anlegen. */
+        return sbRequest("/rest/v1/admin", "POST", { id: 1, lobby: next });
+      })
+      .then(function(){
+        if (window.BKWNG_LOBBY) window.BKWNG_LOBBY.apply(next);
+        if (lobbyMsg) lobbyMsg.textContent = next
+          ? "Lobby ist jetzt AN – alle Besucher sehen grün."
+          : "Lobby ist jetzt AUS – alle Besucher sehen: Die GmbH schläft.";
+      })
+      .catch(function(){
+        if (lobbyMsg) lobbyMsg.textContent =
+          "Hat nicht geklappt. Prüfe in Supabase die Tabelle admin, dann nochmal tippen.";
+      })
+      .then(function(){ lobbyBusy = false; renderLobbyBtn(); });
+  });
+
+  /* ---------- Angenommene Spieler: Karten fuer alle ---------- */
+  function cardClass(stil){
+    var s = norm(stil);
+    if (s.indexOf("selten") !== -1) return "rare";
+    if (s.indexOf("episch") !== -1 || s.indexOf("neon") !== -1 ||
+        s.indexOf("schlichter") !== -1) return "epic";
+    return "legendary";
+  }
+  function validBild(bild){
+    return typeof bild === "string" &&
+      /^data:image\/(jpeg|png|webp|gif);base64,/.test(bild) ? bild : "";
+  }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function rosterHas(gamertag){
+    if (!roster) return true;
+    var heads = roster.querySelectorAll(".skin-card h3");
+    for (var i = 0; i < heads.length; i++) {
+      if (norm(heads[i].textContent) === norm(gamertag)) return true;
+    }
+    return false;
+  }
+  function renderPlayerCard(row){
+    if (!roster || !row || !row.gamertag || rosterHas(row.gamertag)) return;
+    var stil = row.stil || "Legendär – Gold & Feuer";
+    var rolleKurz = String(row.rolle || "Spieler").split(" – ")[0];
+    var card = el("article", "skin-card " + cardClass(stil));
+    card.appendChild(el("p", "rarity", stil));
+    card.appendChild(el("span", "lvl", "NEU"));
+    var bild = validBild(row.bild);
+    if (bild) {
+      var slot = el("div", "photo-slot has-photo");
+      slot.style.aspectRatio = "3/4";
+      var img = document.createElement("img");
+      img.src = bild;
+      img.alt = row.gamertag + ": Spieler-Karte der GmbH";
+      img.loading = "lazy";
+      slot.appendChild(img);
+      card.appendChild(slot);
+    } else {
+      card.appendChild(el("div", "avatar",
+        (String(row.gamertag).charAt(0) || "?").toUpperCase()));
+    }
+    card.appendChild(el("h3", null, row.gamertag));
+    card.appendChild(el("span", "role", rolleKurz + " · Angenommen"));
+    var rankLine = el("p", "rank-line");
+    rankLine.appendChild(el("span", "rank-badge rank-offen", "◆ Rank: noch offen"));
+    card.appendChild(rankLine);
+    card.appendChild(el("p", null,
+      "Von Timo angenommen und jetzt Teil der GmbH: " + rolleKurz +
+      " auf " + (row.plattform || "seiner Plattform") +
+      ". Bauen? " + (row.bauen || "Nie im Leben")));
+    var facts = el("dl", "player-facts");
+    facts.setAttribute("aria-label", "Angaben von " + row.gamertag);
+    [["Stil", stil], ["Rank", "Noch offen"], ["Modus", row.modus],
+     ["Rolle", row.rolle], ["Plattform", row.plattform],
+     ["Stärke", row.staerke], ["Bauen", row.bauen]].forEach(function(pair){
+      if (!pair[1]) return;
+      var d = document.createElement("div");
+      d.appendChild(el("dt", null, pair[0]));
+      d.appendChild(el("dd", null, pair[1]));
+      facts.appendChild(d);
+    });
+    card.appendChild(facts);
+    var price = el("p", "price", "Status: ");
+    price.appendChild(el("b", null, "Angenommen"));
+    card.appendChild(price);
+    var edit = el("a", "card-edit", "✎ Karte anpassen anfragen");
+    edit.href = "#karte-anpassen";
+    edit.setAttribute("data-edit-player", row.gamertag);
+    card.appendChild(edit);
+    roster.appendChild(card);
+  }
+  function loadAccepted(){
+    sbRequest("/rest/v1/anfragen?status=eq.angenommen&select=*&order=erstellt.asc", "GET")
+      .then(function(rows){ (rows || []).forEach(renderPlayerCard); })
+      .catch(function(){ /* Tabelle fehlt noch: feste Karten bleiben. */ });
+  }
+
+  /* ---------- Timo-Panel: offene Anfragen ---------- */
+  function setPanelMsg(t){ if (panelMsg) panelMsg.textContent = t || ""; }
+  function decide(row, status, cardEl, buttons){
+    buttons.forEach(function(b){ b.disabled = true; });
+    sbRequest("/rest/v1/anfragen?id=eq." + encodeURIComponent(row.id),
+              "PATCH", { status: status })
+      .then(function(){
+        if (cardEl && cardEl.parentNode) cardEl.parentNode.removeChild(cardEl);
+        if (status === "angenommen") {
+          renderPlayerCard(row);
+          setPanelMsg(row.gamertag + " ist angenommen und steht jetzt bei den Spielern.");
+        } else {
+          setPanelMsg(row.gamertag + " wurde abgelehnt.");
+        }
+        if (listEl && !listEl.children.length) {
+          setPanelMsg("Keine offenen Anfragen mehr. Alles erledigt, Chef.");
+        }
+      })
+      .catch(function(){
+        buttons.forEach(function(b){ b.disabled = false; });
+        setPanelMsg("Hat nicht geklappt – Internet prüfen und nochmal tippen.");
+      });
+  }
+  function renderRequest(row){
+    var card = el("div", "anfrage-card");
+    var bild = validBild(row.bild);
+    if (bild) {
+      var img = document.createElement("img");
+      img.src = bild;
+      img.alt = "Bild von " + (row.gamertag || "Anfrage");
+      card.appendChild(img);
+    }
+    var info = el("div", "anfrage-info");
+    info.appendChild(el("h4", null, row.gamertag || "Ohne Gamertag"));
+    [["Stil", row.stil], ["Modus", row.modus], ["Rolle", row.rolle],
+     ["Plattform", row.plattform], ["Stärke", row.staerke],
+     ["Baust du?", row.bauen], ["Nachricht", row.nachricht]
+    ].forEach(function(pair){
+      if (!pair[1]) return;
+      var p = document.createElement("p");
+      p.appendChild(el("b", null, pair[0] + ": "));
+      p.appendChild(document.createTextNode(pair[1]));
+      info.appendChild(p);
+    });
+    var actions = el("div", "anfrage-actions");
+    var acceptBtn = el("button", "btn-accept", "Annehmen");
+    acceptBtn.type = "button";
+    var declineBtn = el("button", "btn-decline", "Ablehnen");
+    declineBtn.type = "button";
+    acceptBtn.addEventListener("click", function(){
+      decide(row, "angenommen", card, [acceptBtn, declineBtn]);
+    });
+    declineBtn.addEventListener("click", function(){
+      decide(row, "abgelehnt", card, [acceptBtn, declineBtn]);
+    });
+    actions.appendChild(acceptBtn);
+    actions.appendChild(declineBtn);
+    info.appendChild(actions);
+    card.appendChild(info);
+    return card;
+  }
+  function loadRequests(){
+    if (!isTimo() || !listEl) return;
+    setPanelMsg("Anfragen werden geladen …");
+    sbRequest("/rest/v1/anfragen?status=eq.offen&select=*&order=erstellt.asc", "GET")
+      .then(function(rows){
+        listEl.innerHTML = "";
+        if (!rows || !rows.length) {
+          setPanelMsg("Keine offenen Anfragen. Alles erledigt, Chef.");
+          return;
+        }
+        setPanelMsg(rows.length === 1
+          ? "1 offene Anfrage wartet auf dein Ja oder Nein."
+          : rows.length + " offene Anfragen warten auf dein Ja oder Nein.");
+        rows.forEach(function(row){ listEl.appendChild(renderRequest(row)); });
+      })
+      .catch(function(){
+        setPanelMsg("Anfragen konnten nicht geladen werden. In Supabase fehlt " +
+          "noch die Tabelle anfragen – den Text dafür gibt dir Deadpool. " +
+          "Danach hier auf „Anfragen aktualisieren“ tippen.");
+      });
+  }
+  if (refreshBtn) refreshBtn.addEventListener("click", loadRequests);
+
+  /* ---------- Sichtbarkeit: nur Timo ---------- */
+  function renderAdmin(){
+    var show = isTimo();
+    if (lobbyAdmin) lobbyAdmin.hidden = !show;
+    if (panel) panel.hidden = !show;
+    renderLobbyBtn();
+    if (show) loadRequests();
+  }
+  function fromStorage(){
+    try {
+      var s = JSON.parse(window.localStorage.getItem(LOGIN_KEY) || "null");
+      me = (s && s.access_token && s.gamertag)
+        ? { gamertag: s.gamertag, email: s.email || "" } : null;
+    } catch (e) { me = null; }
+    renderAdmin();
+  }
+  document.addEventListener("bkwng-auth", function(ev){
+    var d = (ev && ev.detail) || {};
+    me = d.loggedIn ? { gamertag: d.gamertag, email: d.email } : null;
+    renderAdmin();
+  });
+
+  /* ---------- Anfrage-Formular: Kopie in Supabase speichern ----------
+     Die E-Mail an Timo laeuft wie bisher; zusaetzlich landet die
+     Anfrage in der Tabelle anfragen, damit Timo sie hier auf der
+     Website annehmen oder ablehnen kann. */
+  var joinForm = document.getElementById("joinForm");
+  function fieldVal(id){
+    var n = document.getElementById(id);
+    return n ? String(n.value || "").trim() : "";
+  }
+  function thumbDataUrl(file){
+    return new Promise(function(resolve){
+      if (!file) { resolve(""); return; }
+      var url = "";
+      try { url = URL.createObjectURL(file); } catch (e) { resolve(""); return; }
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var max = 700;
+          var scale = Math.min(1, max / Math.max(img.width, img.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          var cctx = canvas.getContext("2d");
+          cctx.fillStyle = "#ffffff";
+          cctx.fillRect(0, 0, canvas.width, canvas.height);
+          cctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          var data = canvas.toDataURL("image/jpeg", 0.72);
+          if (data.length > 420000) data = canvas.toDataURL("image/jpeg", 0.5);
+          URL.revokeObjectURL(url);
+          resolve(data.length <= 600000 ? data : "");
+        } catch (e) { URL.revokeObjectURL(url); resolve(""); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(""); };
+      img.src = url;
+    });
+  }
+  if (joinForm) joinForm.addEventListener("submit", function(){
+    try {
+      var row = {
+        gamertag: fieldVal("fName").slice(0, 40),
+        stil: fieldVal("fStyle"),
+        modus: fieldVal("fMode"),
+        rolle: fieldVal("fRole"),
+        plattform: fieldVal("fPlatform"),
+        staerke: fieldVal("fSkill"),
+        bauen: fieldVal("fBuild"),
+        nachricht: fieldVal("fMsg").slice(0, 140),
+        status: "offen"
+      };
+      if (!row.gamertag || !row.stil || !row.modus || !row.rolle ||
+          !row.plattform || !row.staerke || !row.bauen) return;
+      var fileInput = document.getElementById("fImage");
+      var file = fileInput && fileInput.files && fileInput.files[0];
+      if (!file) return;
+      thumbDataUrl(file).then(function(bild){
+        if (bild) row.bild = bild;
+        return sbRequest("/rest/v1/anfragen", "POST", row, true, true);
+      }).catch(function(){ /* E-Mail-Weg bleibt der Ersatz. */ });
+    } catch (e) {}
+  });
+
+  fromStorage();
+  loadAccepted();
+})();
+</script>
 </body>
 </html>
+
