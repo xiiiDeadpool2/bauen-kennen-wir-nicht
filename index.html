@@ -2155,7 +2155,7 @@
 </style>
 <script>
 window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:"start",test:"start",sounds:"start",spruch:"start",update:"start",teamabend:"start",ideen:"start",faq:"start",spieler:"spieler","karte-anpassen":"spieler",siege:"spieler",clips:"spieler",anfrage:"spieler",spiele:"spielhalle",shooter:"spielhalle",battlepass:"spielhalle",zerobuild:"spielhalle",klicker:"spielhalle",profil:"freunde",freunde:"freunde",nachrichten:"nachrichten",chat:"nachrichten",anmelden:"anmelden"};
-(function(){var h=window.location.hash||"";var id=h.replace(/^#/,"");var a=h.indexOf("access_token=")>-1?"anmelden":(window.BEREICH[id]||"start");document.documentElement.setAttribute("data-aktiv",a);})();
+(function(){var h=window.location.hash||"";var id=h.replace(/^#/,"");var a=/access_token=|error(_description|_code)?=/.test(h+(window.location.search||""))?"anmelden":(window.BEREICH[id]||"start");document.documentElement.setAttribute("data-aktiv",a);})();
 </script>
 </head>
 <body>
@@ -2297,7 +2297,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
 
       <div class="google-box" id="googleBox">
         <button class="google-btn" id="googleBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.6 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span id="googleBtnLabel">Mit Google anmelden</span></button>
-        <p class="google-hint">Kein Passwort merken, keine Bestätigungs-Mail – mit Google. Danach machst du noch Gamertag + Spieler-Karte – Timo bestätigt deine Karte. Ehrlich gesagt: Google muss von Timo in Supabase freigeschaltet sein; falls das noch fehlt, sagt die Seite es dir hier und E-Mail geht wie bisher.</p>
+        <p class="google-hint">Kein Passwort merken, keine Bestätigungs-Mail – mit Google. Danach machst du noch Gamertag + Spieler-Karte – Timo bestätigt deine Karte, erst dann steht sie bei den Spielern.</p>
       </div>
       <div class="auth-divider" id="authDivider" aria-hidden="true"><span>oder mit E-Mail</span></div>
 
@@ -6619,7 +6619,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     setBusy(registerBtn, true, "Konto wird erstellt …", REG_BTN);
     showMsg("", "");
     authRequest("/auth/v1/signup?redirect_to=" +
-        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/#anmelden"), {
+        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/"), {
       email: email,
       password: password,
       data: { gamertag: gamertag },
@@ -6738,7 +6738,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     setBusy(forgotBtn, true, "Mail wird gesendet …", "Passwort vergessen?");
     showMsg("", "");
     authRequest("/auth/v1/recover?redirect_to=" +
-        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/#anmelden"), {
+        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/"), {
       email: email
     }).then(function(){
       setBusy(forgotBtn, false, "", "Passwort vergessen?");
@@ -6798,7 +6798,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     setBusy(resendBtn, true, "Mail wird gesendet …", "Bestätigungs-Mail nochmal senden");
     showMsg("", "");
     authRequest("/auth/v1/resend?redirect_to=" +
-        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/#anmelden"), {
+        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/"), {
       type: "signup",
       email: email
     }).then(function(){
@@ -7175,15 +7175,15 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   });
 
   /* ---- Mit Google anmelden (Supabase Auth OAuth) ----
-     Ehrlich: Google muss in Supabase aktiviert sein
-     (Authentication -> Providers -> Google).
-     Ist es das noch nicht, meldet Supabase einen Fehler - den
-     fangen wir vorher ab und zeigen eine verstaendliche Meldung,
-     statt den Spieler auf einer kaputten Fehlerseite landen zu
-     lassen. Nach dem Login kommen die Tokens im Hash zurueck
-     (restoreFromHash) und Gamertag + Spieler-Karte werden oben
-     im Konto nachtraeglich gemacht - Karte erst nach Timos
-     Bestaetigung live, vorhandene Karte am Gamertag erkannt. */
+     Google ist in Supabase aktiviert und veroeffentlicht.
+     redirect_to ist bewusst die reine Startseite OHNE #anmelden:
+     mit Fragment haengt Supabase die Tokens als zweites Fragment
+     dahinter (#anmelden#access_token=...) und der Login geht
+     verloren. Nach dem Login kommen die Tokens im Hash zurueck
+     (restoreFromHash), die Seite springt dann selbst in den
+     Anmelden-Bereich und Gamertag + Spieler-Karte werden im
+     Konto gemacht - Karte erst nach Timos Bestaetigung live,
+     vorhandene Karte am Gamertag erkannt. */
   function oauthLogin(provider, name, btnId, labelId){
     var btn = document.getElementById(btnId);
     if (!btn) return;
@@ -7191,34 +7191,17 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       var label = document.getElementById(labelId);
       var url = SUPABASE_URL + "/auth/v1/authorize?provider=" + provider +
         "&redirect_to=" +
-        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/#anmelden");
+        encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/");
       btn.disabled = true;
       if (label) label.textContent = name + " wird geöffnet …";
       showMsg("", "");
       try { window.sessionStorage.setItem("bkwng-oauth", name); } catch (e) {}
-      function fail(text){
-        btn.disabled = false;
-        if (label) label.textContent = "Mit " + name + " anmelden";
-        showMsg(text, "error");
-      }
-      fetch(url, { redirect: "manual" }).then(function(res){
-        if (res.type === "opaqueredirect" || res.status === 0 ||
-            (res.status >= 300 && res.status < 400)) {
-          window.location.assign(url);
-          return;
-        }
-        return res.text().then(function(text){
-          var low = String(text || "").toLowerCase();
-          if (low.indexOf("not enabled") !== -1 ||
-              low.indexOf("unsupported provider") !== -1) {
-            fail("❌ " + name + "-Anmeldung ist noch nicht freigeschaltet – Timo muss " + name + " erst in Supabase aktivieren. Bis dahin geht Anmelden mit E-Mail wie bisher, Legende.");
-          } else {
-            fail("❌ " + name + "-Anmeldung geht gerade nicht – bitte mit E-Mail anmelden oder es später nochmal versuchen.");
-          }
-        });
-      }).catch(function(){
-        fail("❌ " + name + "-Anmeldung gerade nicht erreichbar – Internet prüfen oder einfach mit E-Mail anmelden.");
-      });
+      /* Direkt zu Supabase/Google weiterleiten, kein fetch-Vorabcheck:
+         der kann auf dem Handy (opaque Redirect/CORS) haengen bleiben
+         oder faelschlich "geht nicht" melden, obwohl Google laengst
+         freigeschaltet ist. Fehler kommen als error/error_description
+         im Hash zurueck und werden in restoreFromHash erklaert. */
+      window.location.assign(url);
     });
   }
   oauthLogin("google", "Google", "googleBtn", "googleBtnLabel");
@@ -7273,73 +7256,134 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     });
   }
 
-  /* Rueckkehr aus Bestätigungs-Mail oder Google-Login: Tokens
-     (oder ein Fehler) stehen im Hash bzw. in der Adresse. */
-  function restoreFromHash(){
-    var hash = window.location.hash || "";
+  /* Rueckkehr aus Google-Login oder Bestaetigungs-Mail: Tokens
+     (oder ein Fehler) stehen im Hash bzw. in der Adresse.
+     Fragment-Konflikt: Alte Links hatten redirect_to mit
+     #anmelden, dann haengt Supabase die Tokens als zweites
+     Fragment dahinter (#anmelden#access_token=...). Der Parser
+     versteht beide Formen, damit auch alte Mails noch gehen. */
+  function parseAuthParams(){
     var params = {};
-    hash.replace(/^#/, "").split("&").forEach(function(pair){
-      var kv = pair.split("=");
-      if (kv[0]) params[decodeURIComponent(kv[0])] =
-        decodeURIComponent((kv[1] || "").replace(/\+/g, " "));
-    });
+    function eat(str){
+      String(str || "").replace(/^#/, "").replace(/#/g, "&")
+        .split("&").forEach(function(pair){
+          if (!pair) return;
+          var i = pair.indexOf("=");
+          if (i < 1) return;
+          var k, v;
+          try {
+            k = decodeURIComponent(pair.slice(0, i));
+            v = decodeURIComponent(pair.slice(i + 1).replace(/\+/g, " "));
+          } catch (e) { return; }
+          if (!(k in params)) params[k] = v;
+        });
+    }
+    eat(window.location.hash);
+    eat((window.location.search || "").replace(/^\?/, ""));
+    return params;
+  }
+  /* E-Mail/Gamertag stehen auch im Token selbst: damit steht die
+     Anmeldung sofort, noch bevor das Profil geladen ist. Geprueft
+     wird der Token weiterhin von Supabase bei jedem Aufruf. */
+  function jwtUser(token){
     try {
-      var sp = new URLSearchParams(window.location.search);
-      if (!params.error && sp.get("error")) {
-        params.error = sp.get("error");
-        params.error_description = sp.get("error_description") || "";
-      }
+      var part = String(token || "").split(".")[1] || "";
+      part = part.replace(/-/g, "+").replace(/_/g, "/");
+      while (part.length % 4) part += "=";
+      var json = decodeURIComponent(window.atob(part).split("")
+        .map(function(c){
+          return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(""));
+      var pl = JSON.parse(json);
+      return { email: pl.email || "",
+        user_metadata: pl.user_metadata || {},
+        app_metadata: pl.app_metadata || {} };
+    } catch (e) {
+      return { email: "", user_metadata: {}, app_metadata: {} };
+    }
+  }
+  function cleanAuthUrl(){
+    document.documentElement.setAttribute("data-aktiv", "anmelden");
+    try {
+      window.history.replaceState(null, "",
+        window.location.pathname + "#anmelden");
     } catch (e) {}
-    if (params.error || params.error_description) {
-      var desc = String(params.error_description || params.error || "").toLowerCase();
+  }
+  function restoreFromHash(){
+    var params = parseAuthParams();
+    if (params.error || params.error_description || params.error_code) {
+      var rawDesc = String(params.error_description || params.error || "");
+      var desc = (rawDesc + " " + (params.error_code || "")).toLowerCase();
       var oauthName = "Google";
       try {
         oauthName = window.sessionStorage.getItem("bkwng-oauth") || oauthName;
         window.sessionStorage.removeItem("bkwng-oauth");
       } catch (e) {}
-      try { window.history.replaceState(null, "", "#anmelden"); } catch (e) {}
+      cleanAuthUrl();
       if (desc.indexOf("not enabled") !== -1 ||
           desc.indexOf("unsupported provider") !== -1) {
         showMsg("❌ " + oauthName + "-Anmeldung ist noch nicht freigeschaltet – Timo muss " + oauthName + " erst in Supabase aktivieren. Bis dahin geht Anmelden mit E-Mail wie bisher, Legende.", "error");
       } else if (desc.indexOf("access_denied") !== -1 ||
                  desc.indexOf("cancel") !== -1) {
         showMsg(oauthName + "-Anmeldung abgebrochen – kein Problem, mit E-Mail geht es hier genauso weiter.", "info");
+      } else if (desc.indexOf("expired") !== -1) {
+        showMsg("❌ Dieser Anmelde-Link ist abgelaufen – bitte " + oauthName + " nochmal versuchen oder hier mit E-Mail und Passwort anmelden.", "error");
       } else {
-        showMsg("❌ Die Anmeldung über den Link hat nicht geklappt – bitte hier mit E-Mail und Passwort anmelden oder " + oauthName + " nochmal versuchen.", "error");
+        showMsg("❌ Die Anmeldung hat nicht geklappt" +
+          (rawDesc ? " (" + rawDesc + ")" : "") +
+          " – bitte " + oauthName + " nochmal versuchen oder hier mit E-Mail und Passwort anmelden.", "error");
       }
       return false;
     }
-    if (hash.indexOf("access_token=") === -1) return false;
     if (!params.access_token) return false;
     var isRecovery = params.type === "recovery";
-    try { window.history.replaceState(null, "", "#anmelden"); } catch (e) {}
+    var viaGoogle = false;
+    try {
+      viaGoogle = window.sessionStorage.getItem("bkwng-oauth") === "Google";
+      window.sessionStorage.removeItem("bkwng-oauth");
+    } catch (e) {}
+    var tokenUser = jwtUser(params.access_token);
+    if ((tokenUser.app_metadata.provider || "") === "google") viaGoogle = true;
+    /* Tokens sofort aus der Adresse nehmen (nicht im Verlauf lassen)
+       und die Session sofort speichern: Die Anmeldung steht damit,
+       Gamertag-/Karten-Ablauf startet ueber render() - auch wenn
+       das Laden des Profils danach noch dauert oder scheitert. */
+    cleanAuthUrl();
+    if (isRecovery) recoveryMode = true;
+    welcomePrefix = "🔥 Willkommen in der GmbH,";
+    var tokenData = {
+      access_token: params.access_token,
+      refresh_token: params.refresh_token || "",
+      expires_at: params.expires_at ? parseInt(params.expires_at, 10) : 0,
+      expires_in: params.expires_in ? parseInt(params.expires_in, 10) : 3600,
+      remember: true
+    };
+    tokenData.user = tokenUser;
+    saveSession(tokenData);
+    /* Nutzer laden: echter Gamertag und Karten-Stand vom Konto. */
     fetch(SUPABASE_URL + "/auth/v1/user", {
       headers: {
         "apikey": SUPABASE_KEY,
         "Authorization": "Bearer " + params.access_token
       }
     }).then(function(res){
-      if (!res.ok) throw new Error("user");
+      if (!res.ok) {
+        var err = new Error("user");
+        err.status = res.status;
+        throw err;
+      }
       return res.json();
     }).then(function(user){
-      if (isRecovery) recoveryMode = true;
-      welcomePrefix = "🔥 Willkommen in der GmbH,";
-      saveSession({
-        access_token: params.access_token,
-        refresh_token: params.refresh_token || "",
-        expires_at: params.expires_at ? parseInt(params.expires_at, 10) : 0,
-        expires_in: params.expires_in ? parseInt(params.expires_in, 10) : 3600,
-        user: user,
-        remember: true
-      });
+      if ((user.app_metadata && user.app_metadata.provider) === "google")
+        viaGoogle = true;
+      tokenData.user = user;
+      saveSession(tokenData);
       if (isRecovery) {
         showMsg("🔑 Fast geschafft, " + session.gamertag +
           "! Setz jetzt unten dein neues Passwort.", "info");
         document.getElementById("newPassword").focus();
       } else if (session.has_gamertag === false) {
-        var prov = (user.app_metadata && user.app_metadata.provider) || "";
-        var viaName = prov === "google" ? "Mit Google angemeldet" : "Angemeldet";
-        showMsg("🎉 " + viaName +
+        showMsg("🎉 " + (viaGoogle ? "Mit Google angemeldet" : "Angemeldet") +
           " – willkommen in der GmbH! Jetzt noch unten Gamertag + Spieler-Karte machen. " +
           "Timo bestätigt deine Karte, erst dann steht sie bei den Spielern.", "success");
         var gi2 = document.getElementById("cardGamertag");
@@ -7347,16 +7391,37 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       } else if (rosterMatch(session.gamertag)) {
         showMsg("🎉 Willkommen in der GmbH, " + session.gamertag +
           "! ✅ Deine vorhandene Spieler-Karte wurde erkannt – sie steht in deinem Profil.", "success");
+      } else if (viaGoogle) {
+        showMsg("🎉 Mit Google angemeldet – willkommen in der GmbH, " +
+          session.gamertag + "! Du bist drin.", "success");
       } else {
         showMsg("🎉 E-Mail bestätigt – willkommen in der GmbH, " + session.gamertag +
           "! Du bist angemeldet.", "success");
       }
-    }).catch(function(){
-      showMsg(isRecovery
-        ? "❌ Dieser Link ist abgelaufen – bitte über „Passwort vergessen?“ eine neue Mail anfordern."
-        : "✅ E-Mail bestätigt! Jetzt einfach hier mit E-Mail und Passwort anmelden.",
-        isRecovery ? "error" : "success");
-      render();
+    }).catch(function(err){
+      if (err && (err.status === 401 || err.status === 403)) {
+        /* Token ungueltig/abgelaufen: nicht halb angemeldet lassen. */
+        clearSession();
+        showMsg(isRecovery
+          ? "❌ Dieser Link ist abgelaufen – bitte über „Passwort vergessen?“ eine neue Mail anfordern."
+          : "❌ Die Anmeldung ist abgelaufen – bitte Google nochmal versuchen oder hier mit E-Mail und Passwort anmelden.",
+          "error");
+        return;
+      }
+      /* Nur das Profil-Laden ist gescheitert (z. B. Netz): Die
+         gespeicherte Anmeldung bleibt bestehen. */
+      if (isRecovery) {
+        showMsg("🔑 Fast geschafft, " + session.gamertag +
+          "! Setz jetzt unten dein neues Passwort.", "info");
+        document.getElementById("newPassword").focus();
+      } else {
+        showMsg("🎉 Du bist angemeldet, " + session.gamertag +
+          "! Dein Profil konnte gerade nicht geladen werden – " +
+          (session.has_gamertag === false
+            ? "mach unten noch Gamertag + Spieler-Karte, Timo bestätigt sie dann."
+            : "einfach Seite neu laden, dann ist alles da."),
+          "success");
+      }
     });
     return true;
   }
@@ -9841,7 +9906,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   },true);
   function ausHash(){
     var h=window.location.hash||"";
-    if(h.indexOf("access_token=")>-1)return;
+    if(h.indexOf("access_token=")>-1||h.indexOf("error=")>-1)return;
     var id=h.replace(/^#/,""),ziel=window.BEREICH[id];
     if(ziel&&ziel!==aktiv()){
       setAktiv(ziel);
