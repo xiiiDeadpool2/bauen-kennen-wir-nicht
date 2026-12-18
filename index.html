@@ -2234,6 +2234,658 @@
   @media (max-width:520px){.kk-skins{grid-template-columns:repeat(2,minmax(0,1fr))}.kk-achs{grid-template-columns:1fr}}
   .kk-paused .kk-stage::before,.kk-paused .kk-stage::after,.kk-paused .kk-cookie-wrap,.kk-paused .kk-cookie,.kk-paused .kk-golden,.kk-paused .kk-flame{animation-play-state:paused}
   @media (prefers-reduced-motion:reduce){.kk-stage::before,.kk-stage::after,.kk-cookie-wrap,.kk-cookie,.kk-golden,.kk-flame{animation:none}.kk-plus,.kk-crumb{animation-duration:.01s}.kk-up{transition:none}.kk-up:hover:not([disabled]){transform:none}}
+
+  /* ============================================================
+     MAXIMUM KRASS: nur Freischaltbares (Battle Pass, Raenge,
+     Rahmen, Effekte, Abzeichen, Keks-Skins/Erfolge/Prestige).
+     Animationen laufen nur, wenn der Bereich sichtbar ist
+     (.anim-off / .kk-paused pausieren sie), Partikel sind
+     begrenzt, prefers-reduced-motion schaltet alles Ruhige ab.
+     ============================================================ */
+  @property --mx-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+  @keyframes mxAng{to{--mx-ang:360deg}}
+  @keyframes mxRingPulse{0%,100%{opacity:.75}50%{opacity:1}}
+  @keyframes mxGlowPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+  @keyframes mxRainbowBg{to{background-position:300% 50%}}
+  @keyframes mxBadgePop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  @keyframes mxUnrealGlow{
+    0%,100%{box-shadow:0 0 26px rgba(217,70,239,.85),0 0 58px rgba(124,58,237,.6),inset 0 0 22px rgba(255,255,255,.22)}
+    33%{box-shadow:0 0 34px rgba(34,211,238,.9),0 0 70px rgba(59,130,246,.65),inset 0 0 26px rgba(255,255,255,.3)}
+    66%{box-shadow:0 0 34px rgba(255,106,0,.95),0 0 74px rgba(255,61,0,.65),inset 0 0 26px rgba(255,233,176,.35)}
+  }
+
+  /* ---- KARTEN-RAHMEN: dick, leuchtend, rotierender Holo-Ring ---- */
+  .skin-card.bp-has-frame,.bp-preview.bp-has-frame{
+    border:4px solid var(--bp-frame,#ffc21c);
+    outline:3px solid var(--bp-frame,#ffc21c);outline-offset:4px;
+    box-shadow:0 0 44px var(--bp-frame,#ffc21c),0 0 96px var(--bp-frame,#ffc21c),
+      inset 0 0 34px var(--bp-frame,#ffc21c),0 18px 40px rgba(0,0,0,.55);
+    animation:mxFramePulse 1.5s ease-in-out infinite;
+  }
+  @keyframes mxFramePulse{
+    0%,100%{outline-offset:3px;box-shadow:0 0 34px var(--bp-frame,#ffc21c),0 0 70px var(--bp-frame,#ffc21c),inset 0 0 26px var(--bp-frame,#ffc21c),0 18px 40px rgba(0,0,0,.55)}
+    50%{outline-offset:7px;box-shadow:0 0 62px var(--bp-frame,#ffc21c),0 0 128px var(--bp-frame,#ffc21c),inset 0 0 46px var(--bp-frame,#ffc21c),0 18px 40px rgba(0,0,0,.55)}
+  }
+  /* Rotierender Licht-Ring innen am Kartenrand (::before, der
+     Effekt behaelt ::after). Maske schneidet die Mitte aus. */
+  .skin-card.bp-has-frame::before,.bp-preview.bp-has-frame::before{
+    content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+    border-radius:inherit;padding:5px;
+    background:conic-gradient(from var(--mx-ang),
+      transparent 0deg,var(--bp-frame,#ffc21c) 42deg,#fff 58deg,
+      var(--bp-frame,#ffc21c) 74deg,transparent 128deg,transparent 180deg,
+      var(--bp-frame,#ffc21c) 222deg,#fff 238deg,
+      var(--bp-frame,#ffc21c) 254deg,transparent 308deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+    filter:drop-shadow(0 0 7px var(--bp-frame,#ffc21c));
+    animation:mxAng 3.4s linear infinite,mxRingPulse 1.5s ease-in-out infinite;
+  }
+  /* Meilenstein-Rahmen (alle 10 Stufen): dicker, schneller, heller */
+  .skin-card.bp-frame-milestone,.bp-preview.bp-frame-milestone{
+    border-width:5px;outline-width:4px;animation-duration:1.15s;
+  }
+  .skin-card.bp-frame-milestone::before,.bp-preview.bp-frame-milestone::before{
+    padding:8px;animation-duration:2.1s,1.15s;
+    filter:drop-shadow(0 0 12px var(--bp-frame,#ffc21c)) brightness(1.25);
+  }
+  /* Unreal-Rahmen (Stufe 90+): voller Regenbogen, am krassesten */
+  .skin-card.bp-frame-unreal,.bp-preview.bp-frame-unreal{
+    border-color:#f0abfc;outline-color:#e879f9;animation-duration:.95s;
+  }
+  .skin-card.bp-frame-unreal::before,.bp-preview.bp-frame-unreal::before{
+    padding:9px;animation-duration:1.5s,.95s;
+    background:conic-gradient(from var(--mx-ang),
+      #ef4444,#ff7a1a,#ffc21c,#4ade80,#22d3ee,#818cf8,#e879f9,#ef4444);
+    filter:drop-shadow(0 0 14px rgba(232,121,249,.95)) brightness(1.3);
+  }
+
+  /* ---- EFFEKTE: Flammen, Funken, Orbit, Blitze, Aura, Regenbogen ---- */
+  .skin-card.bp-fx-glow,.bp-preview.bp-fx-glow{animation:mxFxGlow 1.25s ease-in-out infinite}
+  @keyframes mxFxGlow{
+    0%,100%{box-shadow:0 0 30px var(--bp-fx,#ff6a00),0 0 64px var(--bp-fx,#ff6a00),inset 0 0 30px var(--bp-fx,#ff6a00),0 18px 40px rgba(0,0,0,.5)}
+    50%{box-shadow:0 0 72px var(--bp-fx,#ff6a00),0 0 140px var(--bp-fx,#ff6a00),inset 0 0 58px var(--bp-fx,#ff6a00),0 18px 40px rgba(0,0,0,.5)}
+  }
+  .skin-card.bp-fx-aura,.bp-preview.bp-fx-aura{animation:mxFxAura 1.9s ease-in-out infinite}
+  @keyframes mxFxAura{
+    0%,100%{box-shadow:0 0 42px var(--bp-fx,#22d3ee),0 0 88px var(--bp-fx,#22d3ee),inset 0 0 48px var(--bp-fx,#22d3ee)}
+    50%{box-shadow:0 0 88px var(--bp-fx,#22d3ee),0 0 168px var(--bp-fx,#22d3ee),inset 0 0 84px var(--bp-fx,#22d3ee)}
+  }
+  .skin-card.bp-fx-flames::after,.bp-preview.bp-fx-flames::after{
+    font-size:2rem;letter-spacing:9px;bottom:4px;
+    text-shadow:0 0 16px var(--bp-fx,#ff6a00),0 0 38px var(--bp-fx,#ff3d00),0 -8px 30px rgba(255,140,0,.9);
+    animation:mxFlames .42s ease-in-out infinite alternate;
+  }
+  @keyframes mxFlames{
+    from{transform:translateY(5px) scale(1,.92);opacity:.8}
+    to{transform:translateY(-8px) scale(1.12,1.22);opacity:1}
+  }
+  .skin-card.bp-fx-sparkle::after,.bp-preview.bp-fx-sparkle::after{
+    font-size:1.6rem;letter-spacing:13px;top:40px;
+    text-shadow:0 0 16px var(--bp-fx,#ffc21c),0 0 36px var(--bp-fx,#ffc21c),0 2px 0 rgba(0,0,0,.6);
+    animation:mxSparkle 1.1s ease-in-out infinite;
+  }
+  @keyframes mxSparkle{
+    0%,100%{opacity:.5;transform:translateY(4px) scale(.94)}
+    50%{opacity:1;transform:translateY(-9px) scale(1.14)}
+  }
+  .skin-card.bp-fx-orbit::after,.bp-preview.bp-fx-orbit::after{
+    font-size:1.8rem;letter-spacing:22px;
+    text-shadow:0 0 20px var(--bp-fx,#22d3ee),0 0 44px var(--bp-fx,#22d3ee);
+    animation:mxOrbit 2s ease-in-out infinite;
+  }
+  @keyframes mxOrbit{
+    0%,100%{transform:translate(-30px,10px) rotate(-7deg) scale(.94)}
+    25%{transform:translate(0,-16px) rotate(0deg) scale(1.14)}
+    50%{transform:translate(30px,10px) rotate(7deg) scale(.94)}
+    75%{transform:translate(0,20px) rotate(0deg) scale(1.08)}
+  }
+  .skin-card.bp-fx-electric,.bp-preview.bp-fx-electric{animation:mxElectric .3s steps(2) infinite}
+  @keyframes mxElectric{
+    0%,100%{box-shadow:0 0 34px var(--bp-fx,#facc15),0 0 70px var(--bp-fx,#facc15),inset 0 0 36px var(--bp-fx,#facc15)}
+    50%{box-shadow:0 0 92px var(--bp-fx,#facc15),0 0 170px var(--bp-fx,#facc15),inset 0 0 70px var(--bp-fx,#facc15)}
+  }
+  .skin-card.bp-fx-rainbow,.bp-preview.bp-fx-rainbow{animation:mxRainbow 2.2s linear infinite}
+  @keyframes mxRainbow{
+    0%{box-shadow:0 0 58px rgba(239,68,68,.95),0 0 118px rgba(239,68,68,.6),inset 0 0 44px rgba(239,68,68,.55)}
+    20%{box-shadow:0 0 58px rgba(255,194,28,.95),0 0 118px rgba(255,160,0,.6),inset 0 0 44px rgba(255,194,28,.55)}
+    40%{box-shadow:0 0 58px rgba(74,222,128,.95),0 0 118px rgba(34,197,94,.6),inset 0 0 44px rgba(74,222,128,.55)}
+    60%{box-shadow:0 0 58px rgba(34,211,238,.95),0 0 118px rgba(59,130,246,.65),inset 0 0 44px rgba(34,211,238,.55)}
+    80%{box-shadow:0 0 58px rgba(217,70,239,.95),0 0 118px rgba(124,58,237,.65),inset 0 0 44px rgba(217,70,239,.55)}
+    100%{box-shadow:0 0 58px rgba(239,68,68,.95),0 0 118px rgba(239,68,68,.6),inset 0 0 44px rgba(239,68,68,.55)}
+  }
+  /* Rahmen + Effekt zusammen: Effekt-Gluehen gewinnt, Ring rotiert weiter */
+
+  /* ---- RANG-ABZEICHEN Bronze bis Unreal: Stufe fuer Stufe krasser ---- */
+  .rank-badge{
+    position:relative;overflow:hidden;border-width:2px;
+    animation:mxBadgePop 2.2s ease-in-out infinite;
+  }
+  .rank-badge::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.55) 50%,transparent 68%);
+    transform:translateX(-140%);animation:bpShine 3s ease-in-out infinite;
+  }
+  .rank-line .rank-badge{border-width:3px;letter-spacing:.16em}
+  .rank-badge.rank-bronze{
+    color:#ffd9b3;border-color:#e8a15c;
+    background:linear-gradient(90deg,rgba(120,53,15,.85),rgba(205,127,50,.65),rgba(120,53,15,.85));
+    box-shadow:0 0 22px rgba(205,127,50,.75),inset 0 0 16px rgba(255,180,100,.4);
+  }
+  .rank-badge.rank-silber{
+    color:#fff;border-color:#e5e7eb;
+    background:linear-gradient(90deg,rgba(75,85,99,.9),rgba(209,213,219,.6),rgba(75,85,99,.9));
+    box-shadow:0 0 24px rgba(229,231,235,.7),inset 0 0 16px rgba(255,255,255,.45);
+  }
+  .rank-badge.rank-gold{
+    color:#fff7d6;border-color:#ffc21c;animation-duration:1.8s;
+    background:linear-gradient(90deg,#92400e,#ffc21c 45%,#fff3c4 55%,#ff8a1e);
+    background-size:220% 100%;animation:mxBadgePop 1.8s ease-in-out infinite,mxRainbowBg 3.2s linear infinite;
+    box-shadow:0 0 32px rgba(255,194,28,.9),0 0 64px rgba(255,150,0,.55),inset 0 0 18px rgba(255,240,190,.6);
+    text-shadow:0 1px 2px rgba(90,40,0,.8);
+  }
+  .rank-badge.rank-platin{
+    color:#ecfeff;border-color:#a5f3fc;animation-duration:1.7s;
+    background:linear-gradient(90deg,#155e75,#67e8f9 45%,#ecfeff 55%,#0e7490);
+    background-size:220% 100%;animation:mxBadgePop 1.7s ease-in-out infinite,mxRainbowBg 2.8s linear infinite;
+    box-shadow:0 0 32px rgba(103,232,249,.9),0 0 64px rgba(34,211,238,.55),inset 0 0 18px rgba(236,254,255,.6);
+    text-shadow:0 1px 2px rgba(8,60,80,.85);
+  }
+  .rank-badge.rank-diamant{
+    color:#fff;border-color:#22d3ee;
+    background:linear-gradient(90deg,#0369a1,#22d3ee 35%,#cffafe 50%,#38bdf8 65%,#0369a1);
+    background-size:260% 100%;animation:mxBadgePop 1.5s ease-in-out infinite,mxRainbowBg 2.2s linear infinite;
+    box-shadow:0 0 38px rgba(34,211,238,1),0 0 82px rgba(34,211,238,.65),inset 0 0 22px rgba(255,255,255,.65);
+    text-shadow:0 1px 3px rgba(3,60,90,.9);
+  }
+  .rank-badge.rank-elite{
+    color:#f5f0ff;border-color:#c4b5fd;
+    background:linear-gradient(90deg,#4c1d95,#8b5cf6 35%,#ddd6fe 50%,#a78bfa 65%,#4c1d95);
+    background-size:260% 100%;animation:mxBadgePop 1.4s ease-in-out infinite,mxRainbowBg 2s linear infinite;
+    box-shadow:0 0 40px rgba(167,139,250,1),0 0 88px rgba(124,58,237,.7),inset 0 0 22px rgba(245,240,255,.55);
+    text-shadow:0 1px 3px rgba(40,10,90,.9);
+  }
+  .rank-badge.rank-champion{
+    color:#fff1f2;border-color:#fda4af;
+    background:linear-gradient(90deg,#881337,#f43f5e 35%,#ffe4e6 50%,#fb7185 65%,#881337);
+    background-size:260% 100%;animation:mxBadgePop 1.25s ease-in-out infinite,mxRainbowBg 1.8s linear infinite;
+    box-shadow:0 0 44px rgba(244,63,94,1),0 0 96px rgba(190,24,93,.7),inset 0 0 24px rgba(255,241,242,.55);
+    text-shadow:0 1px 3px rgba(90,5,30,.9);
+  }
+  .rank-badge.rank-unreal{
+    color:#fff;border:3px solid #f0abfc;
+    background:linear-gradient(90deg,#7c3aed,#db2777,#ff6a00,#ffc21c,#22d3ee,#7c3aed);
+    background-size:300% 100%;
+    animation:mxBadgePop 1.05s ease-in-out infinite,mxRainbowBg 1.6s linear infinite,mxUnrealGlow 1.8s ease-in-out infinite;
+    text-shadow:0 1px 3px rgba(30,0,60,.95),0 0 14px rgba(255,255,255,.8);
+  }
+  .rank-badge.rank-unreal::after{animation-duration:1.4s}
+  /* Rang-Chips im Menue in Rangfarben */
+  .bp-rank-chip{border-width:2px}
+  .bp-rank-chip.unlocked{box-shadow:0 0 18px rgba(255,170,0,.55);animation:mxBadgePop 2.4s ease-in-out infinite}
+  .bp-rank-chip.rank-bronze.unlocked{color:#ffd9b3;border-color:#e8a15c;box-shadow:0 0 18px rgba(205,127,50,.8)}
+  .bp-rank-chip.rank-silber.unlocked{color:#fff;border-color:#e5e7eb;box-shadow:0 0 18px rgba(229,231,235,.75)}
+  .bp-rank-chip.rank-gold.unlocked{color:#fff3c4;border-color:#ffc21c;box-shadow:0 0 24px rgba(255,194,28,.95)}
+  .bp-rank-chip.rank-platin.unlocked{color:#cffafe;border-color:#67e8f9;box-shadow:0 0 24px rgba(103,232,249,.9)}
+  .bp-rank-chip.rank-diamant.unlocked{color:#ecfeff;border-color:#22d3ee;box-shadow:0 0 28px rgba(34,211,238,1)}
+  .bp-rank-chip.rank-elite.unlocked{color:#ede9fe;border-color:#a78bfa;box-shadow:0 0 28px rgba(167,139,250,1)}
+  .bp-rank-chip.rank-champion.unlocked{color:#ffe4e6;border-color:#fb7185;box-shadow:0 0 30px rgba(244,63,94,1)}
+  .bp-rank-chip.rank-unreal.unlocked{
+    color:#fff;border-color:#f0abfc;
+    background:linear-gradient(90deg,#7c3aed,#db2777,#ff6a00,#22d3ee,#7c3aed);
+    background-size:300% 100%;animation:mxBadgePop 1.1s ease-in-out infinite,mxRainbowBg 1.6s linear infinite;
+    box-shadow:0 0 34px rgba(217,70,239,1);
+  }
+  .bp-rank-chip.sel{outline:2px solid #fff3e2;outline-offset:2px;filter:brightness(1.3)}
+
+  /* ---- ABZEICHEN (Battle Pass) + Level-Balken ---- */
+  .bp-badge{
+    border-width:2px;padding:8px 20px;font-size:1.08rem;
+    animation:mxBadgePop 1.6s ease-in-out infinite;
+  }
+  .bp-badge.bp-badge-milestone{border-width:3px;animation-duration:1.25s;filter:brightness(1.2)}
+  .bp-badge.bp-badge-unreal{
+    color:#fff;border-color:#f0abfc;
+    background:linear-gradient(90deg,#7c3aed,#db2777,#ff6a00,#ffc21c,#22d3ee,#7c3aed);
+    background-size:300% 100%;
+    animation:mxBadgePop 1.05s ease-in-out infinite,mxRainbowBg 1.6s linear infinite,mxUnrealGlow 1.8s ease-in-out infinite;
+    text-shadow:0 1px 3px rgba(30,0,60,.95);
+  }
+  .card-level-bar{height:16px;border-width:2px;box-shadow:0 0 18px rgba(255,150,0,.55)}
+  .card-level-bar i{
+    background:repeating-linear-gradient(115deg,#ff3d00 0 14px,#ff8a1e 14px 28px,#ffc21c 28px 42px,#ffe9b0 42px 56px);
+    background-size:200% 100%;animation:shStripe .7s linear infinite;
+    box-shadow:0 0 22px rgba(255,170,0,1);
+  }
+  .card-level-row b{font-size:1.45rem;text-shadow:0 0 22px rgba(255,150,0,1),0 0 44px rgba(255,100,0,.7)}
+
+  /* ---- BATTLE-PASS-STUFENKARTEN ---- */
+  .bp-reward{
+    border:2px solid var(--bp-c,rgba(255,180,90,.6));
+    box-shadow:0 0 26px color-mix(in srgb,var(--bp-c,#ff8a1e) 55%,transparent),
+      inset 0 0 22px color-mix(in srgb,var(--bp-c,#ff8a1e) 22%,transparent);
+  }
+  .bp-reward.locked{border-color:rgba(255,180,90,.35);box-shadow:none}
+  .bp-reward .bp-icon{
+    width:68px;height:68px;font-size:2.1rem;border-width:3px;
+    box-shadow:0 0 34px var(--bp-c,#ff8a1e),0 0 64px color-mix(in srgb,var(--bp-c,#ff8a1e) 55%,transparent);
+    animation:bpIconFloat 1.9s ease-in-out infinite,mxGlowPulse 1.9s ease-in-out infinite;
+  }
+  .bp-reward .bp-icon::before{inset:-11px;border-width:3px;animation-duration:3.6s}
+  .bp-reward.milestone{
+    border-width:3px;border-color:#ffc21c;
+    box-shadow:0 0 44px rgba(255,194,28,.75),0 0 88px rgba(255,150,0,.45),
+      inset 0 0 34px rgba(255,194,28,.3);
+  }
+  .bp-reward.milestone .bp-icon::after{
+    inset:-26px;background:repeating-conic-gradient(rgba(255,194,28,.75) 0 8deg,transparent 8deg 20deg);
+    animation-duration:4.5s;filter:blur(1px) brightness(1.3);
+  }
+  .bp-reward.milestone .bp-stage{font-size:1rem;text-shadow:0 0 14px rgba(255,194,28,.95)}
+  .bp-reward.claimable{
+    border-width:3px;
+    box-shadow:0 0 52px rgba(255,194,28,.95),0 0 104px rgba(255,140,0,.6);
+    animation:bpPulse .8s ease-in-out infinite,bpClaimBounce .45s ease-in-out infinite alternate;
+  }
+  .bp-reward.equipped{
+    border-color:#4ade80;border-width:3px;
+    box-shadow:0 0 40px rgba(74,222,128,.8),0 0 80px rgba(34,197,94,.45),
+      inset 0 0 28px rgba(74,222,128,.28);
+  }
+  .bp-reward .bp-state{font-size:1rem;text-shadow:0 0 12px rgba(74,222,128,.8)}
+  .bp-reward h4{max-width:100%;overflow-wrap:anywhere}
+  .bp-bar{height:20px;border-width:2px;box-shadow:0 0 24px rgba(255,150,0,.6)}
+  .bp-fill{box-shadow:0 0 28px rgba(255,170,0,1);animation-duration:.55s}
+
+  /* ---- GROSSE ABHOL-FEIER ---- */
+  .bp-toast{
+    padding:34px 44px;border-width:3px;border-radius:26px;overflow:hidden;
+    box-shadow:0 0 90px rgba(255,160,0,.95),0 0 170px rgba(255,100,0,.6);
+    animation:mxToast 2.6s cubic-bezier(.16,1.4,.3,1) forwards;
+  }
+  @keyframes mxToast{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-5deg)}
+    16%{opacity:1;transform:translate(-50%,-50%) scale(1.14) rotate(1.5deg)}
+    28%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}
+    82%{opacity:1}
+    100%{opacity:0;transform:translate(-50%,-58%) scale(1.05)}
+  }
+  .bp-toast::before{
+    content:"";position:absolute;left:50%;top:50%;width:560px;height:560px;
+    margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:0;
+    background:repeating-conic-gradient(rgba(255,194,28,.34) 0 10deg,transparent 10deg 26deg);
+    animation:shSpin 7s linear infinite;
+  }
+  .bp-toast .t-icon,.bp-toast .t-head,.bp-toast .t-name{position:relative;z-index:1}
+  .bp-toast .t-icon{font-size:4.6rem;animation:mxBadgePop .8s ease-in-out infinite}
+  .bp-toast .t-head{font-size:2.1rem;text-shadow:0 0 26px rgba(255,160,0,1)}
+  .bp-toast .t-name{font-size:1.4rem}
+  .bp-toast.milestone{
+    border-color:#f0abfc;padding:42px 52px;
+    background:radial-gradient(380px 220px at 50% 0%,rgba(217,70,239,.45),transparent 70%),
+      radial-gradient(320px 200px at 50% 110%,rgba(255,140,0,.5),transparent 70%),rgba(14,4,20,.96);
+    box-shadow:0 0 110px rgba(217,70,239,.95),0 0 200px rgba(255,120,0,.65);
+  }
+  .bp-toast.milestone::before{
+    background:repeating-conic-gradient(rgba(240,171,252,.45) 0 8deg,transparent 8deg 20deg,rgba(255,194,28,.4) 20deg 28deg,transparent 28deg 40deg);
+    animation-duration:3.6s;
+  }
+  .bp-toast.milestone .t-icon{font-size:5.6rem}
+  .bp-toast.milestone .t-head{
+    background:linear-gradient(90deg,#f0abfc,#ffc21c,#22d3ee,#f0abfc);
+    background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:mxRainbowBg 1.6s linear infinite;
+  }
+  .bp-confetti{box-shadow:0 0 8px rgba(255,200,80,.8)}
+  .bp-spark{
+    position:fixed;top:-24px;z-index:998;pointer-events:none;font-size:1.35rem;
+    text-shadow:0 0 14px currentColor;animation:shConf 2.8s ease-in forwards;
+  }
+
+  /* ---- KEKS-SKINS, ERFOLGE, PRESTIGE ---- */
+  .kk-skin{position:relative;overflow:hidden;border-width:2px;transition:transform .15s ease,box-shadow .15s ease}
+  .kk-skin:not(.locked):hover{transform:translateY(-4px) scale(1.03)}
+  .kk-skin img{width:72px;height:72px;border:3px solid rgba(255,220,150,.8)}
+  .kk-skin[data-skin="feuer"]{box-shadow:0 0 26px rgba(255,106,0,.55)}
+  .kk-skin[data-skin="feuer"] img{box-shadow:0 0 26px rgba(255,106,0,.95)}
+  .kk-skin[data-skin="gold"]{
+    border-color:#facc15;background:linear-gradient(180deg,rgba(146,98,6,.95),rgba(80,50,4,.97));
+    box-shadow:0 0 34px rgba(250,204,21,.8);
+  }
+  .kk-skin[data-skin="gold"] img{border-color:#fef08a;box-shadow:0 0 32px rgba(250,204,21,1)}
+  .kk-skin[data-skin="skull"]{
+    border-color:#e5e7eb;background:linear-gradient(180deg,rgba(55,45,60,.97),rgba(18,12,24,.98));
+    box-shadow:0 0 34px rgba(229,231,235,.55),0 0 60px rgba(255,61,0,.4);
+  }
+  .kk-skin[data-skin="skull"] img{border-color:#f5f0ff;box-shadow:0 0 30px rgba(229,231,235,.9)}
+  .kk-skin[data-skin="storm"]{
+    border-color:#a78bfa;background:linear-gradient(180deg,rgba(76,29,149,.95),rgba(24,10,60,.98));
+    box-shadow:0 0 38px rgba(139,92,246,.95),0 0 70px rgba(59,130,246,.55);
+  }
+  .kk-skin[data-skin="storm"] img{border-color:#c4b5fd;box-shadow:0 0 34px rgba(139,92,246,1)}
+  .kk-skin.sel{
+    border-width:3px;outline:2px solid #fff3e2;outline-offset:2px;
+    animation:mxBadgePop 1.6s ease-in-out infinite;
+  }
+  .kk-skin.sel::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.4) 50%,transparent 68%);
+    transform:translateX(-140%);animation:bpShine 2.2s ease-in-out infinite;
+  }
+  /* Grosser Keks je Skin: Aura-Ring + pulsierender Umriss */
+  .kk-cookie::after{
+    content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
+    box-shadow:inset 0 0 54px rgba(255,106,0,.85),inset 0 0 110px rgba(255,61,0,.5);
+    animation:mxRingPulse 1.4s ease-in-out infinite;
+  }
+  .kk-cookie[data-skin="gold"]{
+    outline:4px solid rgba(250,204,21,.9);outline-offset:7px;
+    box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 88px rgba(250,204,21,1),0 0 160px rgba(217,119,6,.75);
+  }
+  .kk-cookie[data-skin="gold"]::after{box-shadow:inset 0 0 60px rgba(250,204,21,.95),inset 0 0 120px rgba(217,119,6,.65)}
+  .kk-cookie[data-skin="skull"]{
+    outline:4px solid rgba(229,231,235,.85);outline-offset:7px;
+    box-shadow:0 22px 44px rgba(0,0,0,.75),0 0 80px rgba(229,231,235,.9),0 0 150px rgba(255,61,0,.65);
+  }
+  .kk-cookie[data-skin="skull"]::after{box-shadow:inset 0 0 60px rgba(229,231,235,.8),inset 0 0 120px rgba(124,58,237,.6)}
+  .kk-cookie[data-skin="storm"]{
+    outline:4px solid rgba(167,139,250,.95);outline-offset:7px;
+    box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 92px rgba(139,92,246,1),0 0 170px rgba(59,130,246,.8);
+  }
+  .kk-cookie[data-skin="storm"]::after{box-shadow:inset 0 0 64px rgba(139,92,246,.95),inset 0 0 130px rgba(59,130,246,.7)}
+  .kk-skin-badge{animation:mxBadgePop 1.3s ease-in-out infinite}
+  .kk-ach{position:relative;overflow:hidden}
+  .kk-ach.on{
+    border-width:2px;
+    background:linear-gradient(90deg,rgba(255,194,28,.34),rgba(255,106,0,.16),rgba(26,13,7,.75));
+    box-shadow:0 0 30px rgba(255,170,0,.65),inset 0 0 24px rgba(255,194,28,.25);
+  }
+  .kk-ach.on::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.32) 50%,transparent 66%);
+    transform:translateX(-140%);animation:bpShine 3.4s ease-in-out infinite;
+  }
+  .kk-ach.on .kk-ach-icon{
+    font-size:1.9rem;text-shadow:0 0 18px rgba(255,194,28,1);
+    animation:mxBadgePop 1.8s ease-in-out infinite;
+  }
+  /* Prestige-Rang: je hoeher, desto krasser (data-tier 0-8) */
+  .kk-rank-badge{position:relative;overflow:hidden;border-width:2px;font-size:1.3rem;padding:7px 20px}
+  .kk-rank-badge[data-tier="2"],.kk-rank-badge[data-tier="3"]{
+    color:#fff3c4;border-color:#ffc21c;box-shadow:0 0 28px rgba(255,170,0,.85);
+    animation:mxBadgePop 2s ease-in-out infinite;
+  }
+  .kk-rank-badge[data-tier="4"],.kk-rank-badge[data-tier="5"]{
+    color:#fff7d6;border-color:#ffc21c;
+    background:linear-gradient(90deg,#92400e,#ffc21c 45%,#fff3c4 55%,#ff8a1e);
+    background-size:220% 100%;text-shadow:0 1px 2px rgba(90,40,0,.85);
+    box-shadow:0 0 38px rgba(255,194,28,.95),0 0 72px rgba(255,150,0,.55);
+    animation:mxBadgePop 1.7s ease-in-out infinite,mxRainbowBg 3s linear infinite;
+  }
+  .kk-rank-badge[data-tier="6"],.kk-rank-badge[data-tier="7"]{
+    color:#fff;border-color:#fda4af;
+    background:linear-gradient(90deg,#881337,#f43f5e 35%,#ffe4e6 50%,#fb7185 65%,#881337);
+    background-size:260% 100%;text-shadow:0 1px 3px rgba(90,5,30,.9);
+    box-shadow:0 0 44px rgba(244,63,94,1),0 0 88px rgba(190,24,93,.65);
+    animation:mxBadgePop 1.4s ease-in-out infinite,mxRainbowBg 2.2s linear infinite;
+  }
+  .kk-rank-badge[data-tier="8"]{
+    color:#fff;border:3px solid #f0abfc;font-size:1.45rem;
+    background:linear-gradient(90deg,#7c3aed,#db2777,#ff6a00,#ffc21c,#22d3ee,#7c3aed);
+    background-size:300% 100%;text-shadow:0 1px 3px rgba(30,0,60,.95);
+    animation:mxBadgePop 1.1s ease-in-out infinite,mxRainbowBg 1.6s linear infinite,mxUnrealGlow 1.8s ease-in-out infinite;
+  }
+  .kk-rank-bar{height:15px;border-width:2px;box-shadow:0 0 18px rgba(255,150,0,.55)}
+  .kk-rank-bar i{
+    background:repeating-linear-gradient(115deg,#ff3d00 0 12px,#ff8a1e 12px 24px,#ffc21c 24px 36px,#ffe9b0 36px 48px);
+    background-size:200% 100%;animation:shStripe .7s linear infinite;
+    box-shadow:0 0 20px rgba(255,170,0,1);
+  }
+  /* Pausieren, wenn Keks-Bereich nicht sichtbar ist */
+  .kk-paused .kk-skin.sel,.kk-paused .kk-skin.sel::after,.kk-paused .kk-cookie::after,
+  .kk-paused .kk-skin-badge,.kk-paused .kk-ach.on::after,.kk-paused .kk-ach.on .kk-ach-icon,
+  .kk-paused .kk-rank-badge,.kk-paused .kk-rank-bar i{animation-play-state:paused}
+
+  @media (prefers-reduced-motion:reduce){
+    .skin-card.bp-has-frame,.bp-preview.bp-has-frame,
+    .skin-card.bp-has-frame::before,.bp-preview.bp-has-frame::before,
+    .skin-card.bp-fx-glow,.bp-preview.bp-fx-glow,
+    .skin-card.bp-fx-aura,.bp-preview.bp-fx-aura,
+    .skin-card.bp-fx-flames::after,.bp-preview.bp-fx-flames::after,
+    .skin-card.bp-fx-sparkle::after,.bp-preview.bp-fx-sparkle::after,
+    .skin-card.bp-fx-orbit::after,.bp-preview.bp-fx-orbit::after,
+    .skin-card.bp-fx-electric,.bp-preview.bp-fx-electric,
+    .skin-card.bp-fx-rainbow,.bp-preview.bp-fx-rainbow,
+    .rank-badge,.rank-badge::after,.bp-rank-chip.unlocked,
+    .bp-badge,.card-level-bar i,.bp-reward .bp-icon,
+    .bp-reward.milestone .bp-icon::after,.bp-reward.claimable,
+    .bp-toast,.bp-toast::before,.bp-toast .t-icon,.bp-toast.milestone .t-head,
+    .bp-confetti,.bp-spark,
+    .kk-skin.sel,.kk-skin.sel::after,.kk-cookie::after,.kk-skin-badge,
+    .kk-ach.on::after,.kk-ach.on .kk-ach-icon,.kk-rank-badge,.kk-rank-bar i{
+      animation:none!important;
+    }
+    .kk-skin{transition:none}
+    .kk-skin:not(.locked):hover{transform:none}
+  }
+
+  /* ---- ECHTE MATERIALIEN: Metall, Edelstein, Feuer ----
+     Mehrschichtige Verlaeufe mit Lichtkante oben, Schatten unten
+     und Facetten, damit Gold/Diamant/Feuer echt wirken. */
+  .rank-badge,.bp-badge,.kk-rank-badge{
+    box-shadow:inset 0 2px 2px rgba(255,255,255,.55),
+      inset 0 -3px 5px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.5);
+  }
+  .rank-badge.rank-bronze{
+    background:linear-gradient(180deg,#f7c489 0%,#d98e4a 28%,#a85f24 52%,#7c4214 74%,#c47a35 100%);
+    border-color:#5f3208;color:#fff3e0;
+    text-shadow:0 1px 1px rgba(60,30,0,.9),0 -1px 1px rgba(255,230,190,.5);
+    box-shadow:inset 0 2px 2px rgba(255,240,210,.8),inset 0 -4px 6px rgba(60,28,0,.65),
+      0 0 24px rgba(205,127,50,.85),0 8px 20px rgba(0,0,0,.55);
+  }
+  .rank-badge.rank-silber{
+    background:linear-gradient(180deg,#ffffff 0%,#e8edf2 26%,#aeb8c4 50%,#7e8a99 72%,#d7dee8 100%);
+    border-color:#5b6675;color:#1f2937;
+    text-shadow:0 1px 1px rgba(255,255,255,.9),0 -1px 1px rgba(70,85,105,.55);
+    box-shadow:inset 0 2px 2px #fff,inset 0 -4px 6px rgba(70,85,105,.6),
+      0 0 26px rgba(229,231,235,.85),0 8px 20px rgba(0,0,0,.55);
+  }
+  .rank-badge.rank-gold,.kk-rank-badge[data-tier="4"],.kk-rank-badge[data-tier="5"]{
+    background:linear-gradient(180deg,#fffbe0 0%,#ffe98a 18%,#ffc21c 42%,#c47f02 62%,#8a5a00 78%,#ffcf4d 100%);
+    border-color:#7a5200;color:#4a3200;
+    text-shadow:0 1px 1px rgba(255,246,200,.95),0 -1px 1px rgba(110,72,0,.6);
+    box-shadow:inset 0 2px 3px rgba(255,255,240,.95),inset 0 -5px 7px rgba(110,72,0,.65),
+      0 0 36px rgba(255,194,28,.95),0 0 72px rgba(255,150,0,.55),0 8px 22px rgba(0,0,0,.55);
+  }
+  .rank-badge.rank-platin{
+    background:linear-gradient(180deg,#ffffff 0%,#dff6fb 24%,#9fd8e8 48%,#5f9db3 70%,#c9eef7 100%);
+    border-color:#3d7186;color:#0b3547;
+    text-shadow:0 1px 1px rgba(255,255,255,.95),0 -1px 1px rgba(40,100,125,.55);
+    box-shadow:inset 0 2px 3px #fff,inset 0 -5px 7px rgba(40,100,125,.6),
+      0 0 36px rgba(103,232,249,.95),0 0 72px rgba(34,211,238,.55),0 8px 22px rgba(0,0,0,.55);
+  }
+  /* Diamant: Facetten wie ein echter geschliffener Stein */
+  .rank-badge.rank-diamant{
+    background:
+      repeating-conic-gradient(from 18deg at 50% -40%,
+        rgba(255,255,255,.5) 0deg 7deg,transparent 7deg 16deg),
+      linear-gradient(180deg,#ffffff 0%,#c9f6ff 22%,#5fd4f2 48%,#1899c4 72%,#a8ecff 100%);
+    border-color:#0b6e94;color:#06364d;
+    text-shadow:0 1px 1px rgba(255,255,255,.95),0 -1px 1px rgba(6,80,110,.55);
+    box-shadow:inset 0 2px 3px #fff,inset 0 -6px 8px rgba(6,80,110,.6),
+      0 0 44px rgba(34,211,238,1),0 0 92px rgba(34,211,238,.7),0 8px 22px rgba(0,0,0,.55);
+  }
+  /* Elite: Amethyst-Edelstein */
+  .rank-badge.rank-elite{
+    background:
+      repeating-conic-gradient(from 14deg at 50% -40%,
+        rgba(255,255,255,.38) 0deg 6deg,transparent 6deg 15deg),
+      linear-gradient(180deg,#f3e8ff 0%,#c4b5fd 26%,#8b5cf6 52%,#5b21b6 76%,#a78bfa 100%);
+    border-color:#3b1478;color:#fff;
+    text-shadow:0 1px 2px rgba(35,5,80,.95),0 0 10px rgba(221,214,254,.8);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.85),inset 0 -6px 8px rgba(35,5,80,.7),
+      0 0 46px rgba(167,139,250,1),0 0 96px rgba(124,58,237,.75),0 8px 22px rgba(0,0,0,.55);
+  }
+  /* Champion: Rubin-Edelstein */
+  .rank-badge.rank-champion,.kk-rank-badge[data-tier="6"],.kk-rank-badge[data-tier="7"]{
+    background:
+      repeating-conic-gradient(from 14deg at 50% -40%,
+        rgba(255,255,255,.4) 0deg 6deg,transparent 6deg 15deg),
+      linear-gradient(180deg,#ffe4e6 0%,#fda4af 24%,#f43f5e 50%,#9f1239 76%,#fb7185 100%);
+    border-color:#6d0a28;color:#fff;
+    text-shadow:0 1px 2px rgba(90,5,30,.95),0 0 10px rgba(255,228,230,.8);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.85),inset 0 -6px 8px rgba(90,5,30,.7),
+      0 0 50px rgba(244,63,94,1),0 0 104px rgba(190,24,93,.75),0 8px 22px rgba(0,0,0,.55);
+  }
+  /* Unreal: Galaxie-Opal mit Sternen */
+  .rank-badge.rank-unreal,.bp-badge.bp-badge-unreal,.kk-rank-badge[data-tier="8"]{
+    background:
+      radial-gradient(2px 2px at 18% 32%,#fff,transparent 70%),
+      radial-gradient(1.6px 1.6px at 42% 68%,#fff,transparent 70%),
+      radial-gradient(2.2px 2.2px at 66% 26%,#fff,transparent 70%),
+      radial-gradient(1.6px 1.6px at 84% 62%,#fff,transparent 70%),
+      radial-gradient(90px 34px at 24% 0%,rgba(34,211,238,.75),transparent 70%),
+      radial-gradient(90px 34px at 78% 110%,rgba(255,106,0,.75),transparent 70%),
+      linear-gradient(115deg,#2e1065 0%,#7c3aed 28%,#db2777 52%,#ff6a00 76%,#3b0764 100%);
+    background-size:auto,auto,auto,auto,auto,auto,260% 100%;
+    border-color:#f5d0fe;color:#fff;
+    text-shadow:0 1px 3px rgba(20,0,45,.98),0 0 16px rgba(255,255,255,.9);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.8),inset 0 -6px 9px rgba(20,0,45,.75),
+      0 0 56px rgba(217,70,239,1),0 0 120px rgba(124,58,237,.8),0 8px 24px rgba(0,0,0,.6);
+  }
+  /* Rahmen-Ring wie poliertes Metall: Licht, Farbe, Schatten */
+  .skin-card.bp-has-frame::before,.bp-preview.bp-has-frame::before{
+    background:conic-gradient(from var(--mx-ang),
+      color-mix(in srgb,var(--bp-frame,#ffc21c) 45%,#000) 0deg,
+      var(--bp-frame,#ffc21c) 38deg,#ffffff 56deg,
+      color-mix(in srgb,var(--bp-frame,#ffc21c) 70%,#fff) 72deg,
+      color-mix(in srgb,var(--bp-frame,#ffc21c) 45%,#000) 118deg,
+      color-mix(in srgb,var(--bp-frame,#ffc21c) 45%,#000) 180deg,
+      var(--bp-frame,#ffc21c) 218deg,#ffffff 236deg,
+      color-mix(in srgb,var(--bp-frame,#ffc21c) 70%,#fff) 252deg,
+      color-mix(in srgb,var(--bp-frame,#ffc21c) 45%,#000) 298deg,
+      color-mix(in srgb,var(--bp-frame,#ffc21c) 45%,#000) 360deg);
+  }
+  .skin-card.bp-frame-unreal::before,.bp-preview.bp-frame-unreal::before{
+    background:conic-gradient(from var(--mx-ang),
+      #7f1d1d,#ef4444,#ff7a1a,#fff3c4,#ffc21c,#4ade80,#22d3ee,#fff,
+      #818cf8,#e879f9,#7c3aed,#7f1d1d);
+  }
+  /* Flammen-Effekt: Glut-Verlauf wie echtes Feuer am Kartenfuss */
+  .skin-card.bp-fx-flames::after,.bp-preview.bp-fx-flames::after{
+    padding-top:26px;
+    background:radial-gradient(60% 90% at 50% 115%,rgba(255,240,180,.95) 0%,
+      rgba(255,180,40,.85) 30%,rgba(255,90,0,.65) 55%,
+      rgba(200,30,0,.4) 75%,transparent 92%);
+    text-shadow:0 0 10px #fff3c4,0 0 22px #ffb347,0 0 42px #ff6a00,0 -10px 34px rgba(255,60,0,.95);
+  }
+  /* Blitz-Effekt: grelles elektrisches Flackern */
+  .skin-card.bp-fx-electric,.bp-preview.bp-fx-electric{
+    animation:mxElectric .3s steps(2) infinite,mxGlowPulse .22s steps(2) infinite;
+  }
+  /* Stufen-Icons als echte Materialien je Seltenheit */
+  .bp-icon.r-gold{
+    background:radial-gradient(circle at 34% 26%,#fffbe0 0%,#ffe98a 26%,#ffc21c 52%,#a86e00 82%,#6e4700 100%);
+    border-color:#7a5200;color:#5c3d00;
+    text-shadow:0 1px 1px rgba(255,246,200,.95);
+    box-shadow:inset 0 3px 5px rgba(255,255,240,.9),inset 0 -6px 9px rgba(110,72,0,.7),
+      0 0 36px rgba(255,194,28,.95);
+  }
+  .bp-icon.r-cyan{
+    background:
+      repeating-conic-gradient(from 20deg at 50% 50%,rgba(255,255,255,.45) 0deg 9deg,transparent 9deg 22deg),
+      radial-gradient(circle at 36% 28%,#ffffff 0%,#c9f6ff 30%,#38bdf8 58%,#0369a1 88%);
+    border-color:#0b6e94;color:#06364d;
+    box-shadow:inset 0 3px 5px #fff,inset 0 -6px 9px rgba(6,80,110,.65),
+      0 0 36px rgba(34,211,238,.95);
+  }
+  .bp-icon.r-storm{
+    background:
+      repeating-conic-gradient(from 16deg at 50% 50%,rgba(255,255,255,.34) 0deg 8deg,transparent 8deg 20deg),
+      radial-gradient(circle at 36% 28%,#f3e8ff 0%,#c4b5fd 32%,#8b5cf6 58%,#4c1d95 90%);
+    border-color:#3b1478;color:#fff;
+    text-shadow:0 1px 2px rgba(35,5,80,.95);
+    box-shadow:inset 0 3px 5px rgba(255,255,255,.8),inset 0 -6px 9px rgba(35,5,80,.7),
+      0 0 38px rgba(167,139,250,1);
+  }
+  .bp-icon.r-legende{
+    background:
+      radial-gradient(2px 2px at 30% 30%,#fff,transparent 70%),
+      radial-gradient(1.6px 1.6px at 68% 58%,#fff,transparent 70%),
+      radial-gradient(circle at 36% 26%,#fdf4ff 0%,#f0abfc 28%,#c026d3 55%,#701a75 88%);
+    border-color:#f5d0fe;color:#fff;
+    text-shadow:0 1px 3px rgba(50,0,60,.95),0 0 12px rgba(255,255,255,.9);
+    box-shadow:inset 0 3px 5px rgba(255,255,255,.85),inset 0 -6px 9px rgba(50,0,60,.7),
+      0 0 44px rgba(217,70,239,1);
+  }
+  .bp-icon.r-fire{
+    background:radial-gradient(circle at 50% 78%,#fff3c4 0%,#ffb347 30%,#ff6a00 58%,#b91c1c 84%,#450a0a 100%);
+    border-color:#7c1d02;color:#fff7e0;
+    text-shadow:0 0 12px #ffb347,0 1px 2px rgba(70,15,0,.95);
+    box-shadow:inset 0 3px 5px rgba(255,240,200,.75),inset 0 -7px 10px rgba(70,15,0,.75),
+      0 0 40px rgba(255,106,0,1);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .skin-card.bp-fx-electric,.bp-preview.bp-fx-electric{animation:none!important}
+  }
+
+  /* Material-Texturen: gebuerstetes Metall, Facetten, Feuerzungen */
+  .rank-badge::before,.bp-badge::before,.kk-rank-badge::before{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:
+      repeating-linear-gradient(93deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px),
+      repeating-linear-gradient(87deg,rgba(0,0,0,.14) 0 1px,transparent 1px 4px),
+      linear-gradient(180deg,rgba(255,255,255,.5),transparent 42%,rgba(0,0,0,.28) 100%);
+    mix-blend-mode:overlay;opacity:.85;
+  }
+  .rank-badge.rank-diamant::before,.rank-badge.rank-elite::before,
+  .rank-badge.rank-champion::before{
+    background:
+      repeating-linear-gradient(58deg,rgba(255,255,255,.55) 0 1.5px,transparent 1.5px 13px),
+      repeating-linear-gradient(-58deg,rgba(255,255,255,.4) 0 1.5px,transparent 1.5px 13px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 1px,transparent 1px 11px),
+      linear-gradient(180deg,rgba(255,255,255,.65),transparent 45%,rgba(0,0,0,.3) 100%);
+    mix-blend-mode:screen;opacity:.9;
+  }
+  .rank-badge.rank-unreal::before,.bp-badge.bp-badge-unreal::before{
+    background:
+      radial-gradient(2px 2px at 12% 40%,#fff,transparent 70%),
+      radial-gradient(1.5px 1.5px at 30% 70%,#fff,transparent 70%),
+      radial-gradient(2.4px 2.4px at 52% 30%,#fff,transparent 70%),
+      radial-gradient(1.5px 1.5px at 72% 66%,#fff,transparent 70%),
+      radial-gradient(2px 2px at 90% 36%,#fff,transparent 70%),
+      linear-gradient(180deg,rgba(255,255,255,.55),transparent 45%,rgba(0,0,0,.35) 100%);
+    mix-blend-mode:screen;opacity:1;
+  }
+  /* Rahmen: abgeschraegte Metallkante innen (Licht oben, Schatten unten) */
+  .skin-card.bp-has-frame,.bp-preview.bp-has-frame{
+    box-shadow:inset 0 3px 3px rgba(255,255,255,.4),
+      inset 0 -4px 6px rgba(0,0,0,.55),
+      inset 3px 0 5px rgba(255,255,255,.14),
+      inset -3px 0 5px rgba(0,0,0,.35),
+      0 0 48px var(--bp-frame,#ffc21c),0 0 104px var(--bp-frame,#ffc21c),
+      0 18px 40px rgba(0,0,0,.55);
+  }
+  /* Feuerzungen: viele ueberlagerte Glut-Ellipsen, flackernd versetzt */
+  .skin-card.bp-fx-flames::after,.bp-preview.bp-fx-flames::after{
+    padding-top:44px;
+    background:
+      radial-gradient(46px 92px at 12% 112%,rgba(255,244,190,.95),rgba(255,170,30,.75) 46%,transparent 72%),
+      radial-gradient(58px 118px at 30% 116%,rgba(255,236,170,.95),rgba(255,120,0,.8) 48%,transparent 74%),
+      radial-gradient(50px 104px at 50% 112%,rgba(255,250,205,1),rgba(255,150,20,.85) 46%,transparent 73%),
+      radial-gradient(58px 118px at 70% 116%,rgba(255,236,170,.95),rgba(255,110,0,.8) 48%,transparent 74%),
+      radial-gradient(46px 92px at 88% 112%,rgba(255,244,190,.95),rgba(255,170,30,.75) 46%,transparent 72%),
+      radial-gradient(90% 120% at 50% 128%,rgba(255,90,0,.85),rgba(190,25,0,.55) 55%,transparent 82%);
+    animation:mxFlames .42s ease-in-out infinite alternate,mxFireShift .9s ease-in-out infinite alternate;
+  }
+  @keyframes mxFireShift{
+    from{background-position:0 6px,0 0,0 4px,0 0,0 6px,0 0}
+    to{background-position:0 -4px,0 7px,0 -6px,0 7px,0 -4px,0 -3px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .skin-card.bp-fx-flames::after,.bp-preview.bp-fx-flames::after{animation:none!important}
+  }
 </style>
 <script>
 window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:"start",test:"start",sounds:"start",spruch:"start",update:"start",teamabend:"start",ideen:"start",faq:"start",spieler:"spieler","karte-anpassen":"spieler",siege:"spieler",clips:"spieler",anfrage:"spieler",spiele:"spielhalle",shooter:"spielhalle",battlepass:"spielhalle",zerobuild:"spielhalle",klicker:"spielhalle",profil:"freunde",freunde:"freunde",nachrichten:"nachrichten",chat:"nachrichten",anmelden:"anmelden"};
@@ -3441,7 +4093,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         <div class="bp-head">
           <span class="bp-free">Gratis · nur angemeldet</span>
           <h3>Battle <span>Pass</span></h3>
-          <p class="bp-sub"><b>100 Stufen wie in Fortnite!</b> Jeder Punkt aus Shooter und Zero-Build-Arena ist <b>1 XP</b>, solange du angemeldet bist. XP sammeln, Stufen freischalten – <b>extrem animierte Belohnungen</b> sind dann <b>automatisch abgeholt</b> und direkt im Menü auswählbar – Flammen-, Orbit- und Blitz-Effekte, pulsierende Rahmen, Abzeichen mit Glanz – und dann selbst aussuchen, ob sie auf deiner Spieler-Karte drauf sind oder nicht. Wegmachen geht jederzeit im Menü – was drauf ist, sehen <b>alle Besucher</b> auf deiner Spieler-Karte.</p>
+          <p class="bp-sub"><b>100 Stufen wie in Fortnite!</b> Jeder Punkt aus Shooter und Zero-Build-Arena ist <b>1 XP</b>, solange du angemeldet bist. XP sammeln, Stufen freischalten – <b>MAXIMUM KRASS animierte Belohnungen</b> sind dann <b>automatisch abgeholt</b> und direkt im Menü auswählbar – dicke leuchtende Rahmen mit rotierendem Holo-Ring, Ränge von Bronze bis Unreal in echter Metall- und Edelstein-Optik (Gold glänzt wie echtes Gold, Diamant wie ein echter Diamant), Flammen wie echtes Feuer, Blitze, Regenbogen-Glühen und eine große Abhol-Feier mit Konfetti und Fanfare – und dann selbst aussuchen, ob sie auf deiner Spieler-Karte drauf sind oder nicht. Wegmachen geht jederzeit im Menü – was drauf ist, sehen <b>alle Besucher</b> auf deiner Spieler-Karte.</p>
         </div>
 
         <div class="bp-locked" id="bpLocked">
@@ -8349,9 +9001,15 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     }
     REWARDS.forEach(function(r){ r.typeName = TYPE_NAMES[r.type]; });
   })();
-  var ALL_CLS = ["bp-has-frame", "bp-fx-glow", "bp-fx-aura",
+  var ALL_CLS = ["bp-has-frame", "bp-frame-milestone", "bp-frame-unreal",
+                 "bp-fx-glow", "bp-fx-aura",
                  "bp-fx-sparkle", "bp-fx-rainbow", "bp-fx-flames",
                  "bp-fx-orbit", "bp-fx-electric"];
+  var BP_REDUCE = !!(window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var RANK_COLORS = { bronze: "#e8a15c", silber: "#e5e7eb", gold: "#ffc21c",
+    platin: "#67e8f9", diamant: "#22d3ee", elite: "#a78bfa",
+    champion: "#fb7185", unreal: "#f0abfc" };
 
   var page = 1;    /* angezeigte Stufen-Seite: 1-10, 0 = alle 100 */
   var me = null;   /* Gamertag oder null */
@@ -8736,12 +9394,14 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     var line = document.createElement("p");
     line.className = "bp-badge-line";
     var pill = document.createElement("span");
-    pill.className = "bp-badge";
+    pill.className = "bp-badge" +
+      (r.stage >= 90 ? " bp-badge-unreal"
+        : r.stage % 10 === 0 ? " bp-badge-milestone" : "");
     pill.textContent = r.icon + " " + r.name;
     pill.style.color = r.color;
     pill.style.borderColor = r.color;
     pill.style.background = r.color + "2e";
-    pill.style.boxShadow = "0 0 16px " + r.color;
+    pill.style.boxShadow = "0 0 26px " + r.color + ", 0 0 52px " + r.color;
     line.appendChild(pill);
     return line;
   }
@@ -8756,13 +9416,17 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     clearRewardStyle(el);
     if (frame) {
       el.classList.add("bp-has-frame");
+      /* Meilenstein alle 10 Stufen, Unreal ab Stufe 90: Maximum. */
+      if (frame.stage % 10 === 0) el.classList.add("bp-frame-milestone");
+      if (frame.stage >= 90) el.classList.add("bp-frame-unreal");
       el.style.setProperty("--bp-frame", frame.color);
     }
     if (fx) {
       el.classList.add("bp-fx-" + (fx.fx || "glow"));
       el.style.setProperty("--bp-fx", fx.color);
       el.setAttribute("data-bp-fx", fx.icon + " " + fx.icon + " " +
-        fx.icon + " " + fx.icon + " " + fx.icon);
+        fx.icon + " " + fx.icon + " " + fx.icon + " " + fx.icon + " " +
+        fx.icon);
     }
   }
 
@@ -8965,6 +9629,33 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     });
   }
 
+  /* 3D-Neigung nur fuer Freischaltbares: Karten mit Rahmen und
+     Battle-Pass-Stufenkarten. Nur mit echter Maus, nicht bei
+     reduzierter Bewegung. */
+  if (!BP_REDUCE && window.matchMedia &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var tiltSel = "#spieler .skin-card.bp-has-frame, " +
+      "#profileCardSlot .skin-card.bp-has-frame, .bp-reward:not(.claimable)";
+    document.addEventListener("pointermove", function(ev){
+      var el = ev.target && ev.target.closest
+        ? ev.target.closest(tiltSel) : null;
+      if (!el) return;
+      var rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      var rx = ((ev.clientY - rect.top) / rect.height - 0.5) * -9;
+      var ry = ((ev.clientX - rect.left) / rect.width - 0.5) * 11;
+      el.style.transform = "perspective(750px) rotateX(" + rx +
+        "deg) rotateY(" + ry + "deg) translateY(-4px) scale(1.02)";
+    }, { passive: true });
+    document.addEventListener("pointerout", function(ev){
+      var el = ev.target && ev.target.closest
+        ? ev.target.closest(tiltSel) : null;
+      if (el && !(ev.relatedTarget && el.contains(ev.relatedTarget))) {
+        el.style.transform = "";
+      }
+    }, { passive: true });
+  }
+
   function renderGrid(){
     grid.innerHTML = "";
     var shown = page === 0 ? REWARDS
@@ -8978,6 +9669,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         (r.stage % 10 === 0 ? " milestone" : "") +
         (equipped ? " equipped" : claimable ? " claimable" :
          claimed ? "" : " locked");
+      card.style.setProperty("--bp-c", r.color);
 
       var stage = document.createElement("div");
       stage.className = "bp-stage";
@@ -9120,7 +9812,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       RANKS.forEach(function(rk){
         var chip = document.createElement("span");
         var un = lvl >= rk.level;
-        chip.className = "bp-rank-chip " + (un ? "unlocked" : "locked") +
+        chip.className = "bp-rank-chip rank-" + rk.id + " " +
+          (un ? "unlocked" : "locked") +
           (cur && cur.id === rk.id ? " sel" : "");
         chip.textContent = un
           ? rk.icon + " " + rk.name
@@ -9406,46 +10099,89 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   }
 
   var bpAudio = null;
-  function bpFanfare(){
+  function bpFanfare(big){
     try {
       if (!bpAudio) bpAudio = new (window.AudioContext || window.webkitAudioContext)();
       if (bpAudio.state === "suspended") bpAudio.resume();
-      [523,659,784,1046,1318,1568].forEach(function(f, i){
+      var notes = big
+        ? [392,523,659,784,1046,1318,1568,2093]
+        : [523,659,784,1046,1318,1568];
+      notes.forEach(function(f, i){
         var t = bpAudio.currentTime + i * 0.09;
+        [f, f * 2].forEach(function(freq, k){
+          var o = bpAudio.createOscillator(), g = bpAudio.createGain();
+          o.type = k ? "sine" : "triangle"; o.frequency.value = freq;
+          g.gain.setValueAtTime(k ? 0.035 : 0.11, t);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+          o.connect(g); g.connect(bpAudio.destination);
+          o.start(t); o.stop(t + 0.45);
+        });
+      });
+      /* Fetter Schluss-Akkord */
+      var end = bpAudio.currentTime + notes.length * 0.09 + 0.05;
+      [523,659,784,1046].forEach(function(f){
         var o = bpAudio.createOscillator(), g = bpAudio.createGain();
         o.type = "triangle"; o.frequency.value = f;
-        g.gain.setValueAtTime(0.1, t);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+        g.gain.setValueAtTime(0.09, end);
+        g.gain.exponentialRampToValueAtTime(0.0001, end + 0.85);
         o.connect(g); g.connect(bpAudio.destination);
-        o.start(t); o.stop(t + 0.36);
+        o.start(end); o.stop(end + 0.9);
       });
     } catch (e) {}
-    if (navigator.vibrate) { try { navigator.vibrate([50, 50, 110]); } catch (e) {} }
+    if (navigator.vibrate) {
+      try { navigator.vibrate(big ? [70, 40, 70, 40, 160] : [50, 50, 110]); }
+      catch (e) {}
+    }
   }
+  /* Grosse Abhol-Feier: Strahlen-Toast, Konfetti + Funken.
+     Partikel gedeckelt, bei reduzierter Bewegung kein Regen. */
   function celebrate(r, head){
-    bpFanfare();
+    var big = !!(r && (r.stage % 10 === 0 || r.stage >= 90 || r.big));
+    bpFanfare(big);
+    var old = document.querySelectorAll(".bp-toast");
+    for (var q = 0; q < old.length; q++) old[q].remove();
     var toast = document.createElement("div");
-    toast.className = "bp-toast";
+    toast.className = "bp-toast" + (big ? " milestone" : "");
     toast.setAttribute("aria-hidden", "true");
+    toast.style.borderColor = r.color;
     var icon = document.createElement("div");
     icon.className = "t-icon"; icon.textContent = r.icon; icon.style.color = r.color;
     var h = document.createElement("div");
     h.className = "t-head"; h.textContent = head;
     var nm = document.createElement("div");
     nm.className = "t-name";
-    nm.textContent = "Stufe " + r.stage + " · " + r.name + " · " + r.rarityName;
+    nm.textContent = r.sub || ("Stufe " + r.stage + " · " + r.name +
+      " · " + r.rarityName);
     toast.appendChild(icon); toast.appendChild(h); toast.appendChild(nm);
     document.body.appendChild(toast);
-    window.setTimeout(function(){ if (toast.parentNode) toast.parentNode.removeChild(toast); }, 2300);
-    var colors = ["#ffc21c","#ff7a1a","#ef4444","#f0abfc","#22d3ee","#4ade80"];
-    for (var i = 0; i < 52; i++) {
+    window.setTimeout(function(){ if (toast.parentNode) toast.parentNode.removeChild(toast); }, 2700);
+    if (BP_REDUCE) return;
+    if (document.querySelectorAll(".bp-confetti,.bp-spark").length > 130) return;
+    var colors = ["#ffc21c","#ff7a1a","#ef4444","#f0abfc","#22d3ee","#4ade80", r.color];
+    var count = big ? 110 : 80;
+    for (var i = 0; i < count; i++) {
       var c = document.createElement("span");
       c.className = "bp-confetti";
       c.style.left = Math.random() * 98 + "vw";
       c.style.background = colors[i % colors.length];
-      c.style.animationDelay = (Math.random() * 0.6) + "s";
+      c.style.width = (7 + Math.random() * 8) + "px";
+      c.style.height = (10 + Math.random() * 12) + "px";
+      if (i % 4 === 0) c.style.borderRadius = "50%";
+      c.style.animationDelay = (Math.random() * 0.7) + "s";
+      c.style.animationDuration = (2.1 + Math.random() * 1.1) + "s";
       document.body.appendChild(c);
-      (function(el){ window.setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 3500); })(c);
+      (function(el){ window.setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 3800); })(c);
+    }
+    var sparks = ["✦", "✧", "★", r.icon];
+    for (var s = 0; s < (big ? 26 : 16); s++) {
+      var sp = document.createElement("span");
+      sp.className = "bp-spark";
+      sp.textContent = sparks[s % sparks.length];
+      sp.style.left = Math.random() * 96 + "vw";
+      sp.style.color = colors[s % colors.length];
+      sp.style.animationDelay = (Math.random() * 0.8) + "s";
+      document.body.appendChild(sp);
+      (function(el){ window.setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 4000); })(sp);
     }
   }
 
@@ -9475,7 +10211,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     data.equipped[r.type] = r.id;
     saveData(true);
     render();
-    celebrate(r, "🔥 Jetzt auf deiner Karte!");
+    celebrate(r, r.stage >= 90 ? "🌌 UNREAL! Jetzt auf deiner Karte!"
+      : r.stage % 10 === 0 ? "👑 Meilenstein auf deiner Karte!"
+      : "🔥 Jetzt auf deiner Karte!");
     setMsg(r.name + " ist jetzt auf deiner Karte drauf und wird für " +
       "alle gespeichert … Wegmachen geht hier im Menü.");
   }
@@ -9534,7 +10272,15 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     saveData(true);
     render();
     if (rank) {
-      bpFanfare();
+      celebrate({ icon: rank.icon, name: "Rank " + rank.name,
+        stage: rank.level, rarityName: "Rang",
+        color: RANK_COLORS[rank.id] || "#ffc21c",
+        big: rank.level >= 55,
+        sub: "Rank " + rank.name + (rank.level
+          ? " · freigeschaltet ab Level " + rank.level
+          : " · ab Start dabei") },
+        rank.id === "unreal" ? "🌌 UNREAL-RANG!"
+          : "🏆 Rang draufgeklatscht!");
       setMsg(rank.icon + " Rank " + rank.name +
         " ist jetzt groß auf deiner Spieler-Karte – für alle Besucher sichtbar!");
     } else {
@@ -9688,7 +10434,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         en.target.classList.toggle("anim-off", !en.isIntersecting);
       });
     }, { rootMargin: "120px" });
-    ["battlepass", "spieler"].forEach(function(id){
+    ["battlepass", "spieler", "profil"].forEach(function(id){
       var el = document.getElementById(id);
       if (el) animIO.observe(el);
     });
@@ -11275,6 +12021,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var combo = 0, lastClickAt = 0;
   var eventUntil = 0, eventTimer = null, lastEventSec = -1;
   var skinBtns = [], achEls = [], prevSkinUnlocked = null;
+  var prevPrestige = null;
   var lastDailyDate = "", achBoot = true;
 
   function norm(s){
@@ -11486,6 +12233,39 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     });
   }
   /* ---- Prestige, Combo, Daily, Skins, Erfolge, Event ---- */
+  /* Grosse Freischalt-Feier (gleicher Strahlen-Toast wie im
+     Battle Pass), Partikel gedeckelt, reduziert = kein Regen. */
+  function kkCelebrate(icon, head, sub, big){
+    var old = document.querySelectorAll(".bp-toast");
+    for (var q = 0; q < old.length; q++) old[q].remove();
+    var toast = document.createElement("div");
+    toast.className = "bp-toast" + (big ? " milestone" : "");
+    toast.setAttribute("aria-hidden", "true");
+    var ic = document.createElement("div");
+    ic.className = "t-icon"; ic.textContent = icon;
+    var h = document.createElement("div");
+    h.className = "t-head"; h.textContent = head;
+    var nm = document.createElement("div");
+    nm.className = "t-name"; nm.textContent = sub;
+    toast.appendChild(ic); toast.appendChild(h); toast.appendChild(nm);
+    document.body.appendChild(toast);
+    window.setTimeout(function(){ toast.remove(); }, 2700);
+    if (kkReduce) return;
+    if (document.querySelectorAll(".bp-confetti,.bp-spark").length > 130) return;
+    var colors = ["#ffc21c","#ff7a1a","#ef4444","#f0abfc","#22d3ee","#4ade80"];
+    for (var i = 0; i < (big ? 100 : 70); i++) {
+      var c = document.createElement("span");
+      c.className = "bp-confetti";
+      c.style.left = Math.random() * 98 + "vw";
+      c.style.background = colors[i % colors.length];
+      c.style.width = (7 + Math.random() * 8) + "px";
+      c.style.height = (10 + Math.random() * 12) + "px";
+      if (i % 4 === 0) c.style.borderRadius = "50%";
+      c.style.animationDelay = (Math.random() * 0.7) + "s";
+      document.body.appendChild(c);
+      (function(el){ window.setTimeout(function(){ el.remove(); }, 3800); })(c);
+    }
+  }
   function currentPrestige(){
     var idx = 0;
     PRESTIGE.forEach(function(r, i){ if (state.total >= r.need) idx = i; });
@@ -11495,6 +12275,21 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     if (!rankBadgeEl) return;
     var idx = currentPrestige(), r = PRESTIGE[idx], next = PRESTIGE[idx + 1];
     setText(rankBadgeEl, r.icon + " " + r.name);
+    if (rankBadgeEl.getAttribute("data-tier") !== String(idx)) {
+      rankBadgeEl.setAttribute("data-tier", String(idx));
+    }
+    if (prevPrestige === null) {
+      prevPrestige = idx;
+    } else if (idx > prevPrestige) {
+      prevPrestige = idx;
+      kkCelebrate(r.icon, idx >= PRESTIGE.length - 1
+        ? "👑 KEKS-KÖNIG!" : "🏆 Neuer Prestige-Rang!",
+        r.icon + " " + r.name + " freigeschaltet!", idx >= 6);
+      playSound("gold");
+      buzz([60, 40, 60, 40, 140]);
+      setMsg(r.icon + " Neuer Prestige-Rang: " + r.name +
+        "! Maximum krass, Legende.");
+    }
     var pct = next
       ? Math.max(0, Math.min(100,
           (state.total - r.need) / (next.need - r.need) * 100))
@@ -11632,6 +12427,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       var sk = SKINS.filter(function(s){ return s.id === fresh[0]; })[0];
       setMsg("🍪 Neuer Keks-Skin freigeschaltet: " + sk.icon + " " +
         sk.name + "! Unten bei den Keks-Skins anziehen.");
+      kkCelebrate(sk.icon, "🍪 Neuer Keks-Skin!",
+        sk.icon + " " + sk.name + " freigeschaltet – unten anziehen!",
+        sk.id === "storm");
       playSound("gold");
       buzz([40, 40, 80]);
     }
@@ -11646,8 +12444,11 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     state.skin = sk.id;
     applySkin();
     renderSkins();
-    playSound("buy");
-    buzz(25);
+    kkCelebrate(sk.icon, "🔥 Skin angezogen!",
+      sk.icon + " " + sk.name + " ist jetzt dein Keks!",
+      sk.id === "storm" || sk.id === "skull");
+    playSound("gold");
+    buzz([40, 40, 90]);
     setMsg(sk.icon + " " + sk.name + " ist jetzt dein Keks! Sieht extrem gut aus, Legende.");
     save();
   }
@@ -11704,6 +12505,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       setMsg("🏆 Erfolg freigeschaltet: " +
         fresh.map(function(a){ return a.icon + " " + a.name; }).join(", ") +
         "! Abzeichen unten bei den Erfolgen.");
+      kkCelebrate(fresh[0].icon, "🏆 Erfolg freigeschaltet!",
+        fresh.map(function(a){ return a.icon + " " + a.name; }).join(" · "),
+        fresh.length > 1);
       playSound("gold");
       buzz([50, 50, 110]);
     }
