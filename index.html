@@ -1798,6 +1798,33 @@
   .auth-steps{margin:16px 0 0;padding-left:22px;color:var(--muted);display:grid;gap:6px;font-size:.95rem}
   .auth-steps b{color:var(--gold)}
   .auth-box .auth-msg{max-width:540px;margin:0 auto 18px}
+  /* Google-Anmeldung + Spieler-Karte direkt bei der Anmeldung */
+  .google-box{max-width:540px;margin:0 auto 18px;text-align:center}
+  .google-box[hidden]{display:none}
+  .google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;border:1px solid #dadce0;border-radius:14px;background:#fff;color:#1f1f1f;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;padding:12px 18px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .google-btn:hover{background:#f8f9fa}
+  .google-btn[disabled]{opacity:.6;cursor:default}
+  .google-btn svg{width:24px;height:24px;flex:none}
+  .google-hint{color:var(--dim);font-size:.9rem;margin-top:10px}
+  .auth-divider{display:flex;align-items:center;gap:14px;max-width:540px;margin:0 auto 18px;color:var(--dim);font-weight:700;font-size:.92rem}
+  .auth-divider::before,.auth-divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+  .auth-divider[hidden]{display:none}
+  .card-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;border:1px solid rgba(255,194,28,.45);border-radius:16px;padding:18px 16px;background:rgba(255,106,0,.06);text-align:left}
+  .card-fields[hidden]{display:none}
+  .card-fields h4{grid-column:1/-1;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+  .card-fields .card-sub{grid-column:1/-1;color:var(--muted);font-size:.94rem;margin-top:-6px}
+  .card-fields .full{grid-column:1/-1}
+  .card-preview{grid-column:1/-1;display:flex;gap:14px;align-items:center}
+  .card-preview img{width:92px;height:118px;object-fit:cover;border-radius:12px;border:2px solid rgba(255,194,28,.7)}
+  .card-preview img[hidden]{display:none}
+  .card-preview p{color:var(--muted);font-size:.94rem}
+  .field select.bad,.field textarea.bad{border-color:rgba(248,113,113,.85)!important;box-shadow:0 0 0 3px rgba(248,113,113,.18)}
+  .card-status{max-width:640px;margin:18px auto 0;text-align:left}
+  .card-setup{max-width:640px;margin:22px auto 0;text-align:left;border:1px solid rgba(255,194,28,.5);border-radius:18px;padding:22px 20px;background:rgba(10,5,3,.45)}
+  .card-setup[hidden]{display:none}
+  .card-setup h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.06em;text-transform:uppercase}
+  .card-setup .auth-sub{color:var(--muted);font-size:.96rem;margin:7px 0 16px}
+  @media (max-width:560px){.card-fields{grid-template-columns:1fr}.card-preview{flex-direction:column;align-items:flex-start}}
 
   /* ---- Profil-Seite, Freunde, Nachrichten ---- */
   #profil,#freunde,#nachrichten{scroll-margin-top:130px}
@@ -2175,9 +2202,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
 
   <section id="anmelden" data-bereich="anmelden">
     <div class="sec-head">
-      <h2>Mit E-Mail <span class="fire-text">anmelden</span></h2>
+      <h2>Anmelden &amp; <span class="fire-text">Spieler-Karte</span></h2>
       <div class="rule"></div>
-      <p>Mit Konto kennt die Seite dich: eigene Profil-Seite, Freunde, Nachrichten, Team-Chat und Battle-Pass-XP für deinen Gamertag.</p>
+      <p>Mit Konto kennt die Seite dich: eigene Profil-Seite, Freunde, Nachrichten, Team-Chat und Battle-Pass-XP für deinen Gamertag. Neu hier? Dann machst du direkt deine Spieler-Karte mit – Timo bestätigt sie, erst dann steht sie bei den Spielern. Hast du schon eine Karte, erkennt die Seite sie an deinem Gamertag.</p>
     </div>
 
     <div class="auth-box">
@@ -2186,6 +2213,12 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         <button type="button" role="tab" id="tabRegister" aria-selected="false">Neu hier? Konto erstellen</button>
       </div>
       <p class="auth-msg" id="authMsg" role="status" aria-live="polite" hidden></p>
+
+      <div class="google-box" id="googleBox">
+        <button class="google-btn" id="googleBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.6 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span id="googleBtnLabel">Mit Google anmelden</span></button>
+        <p class="google-hint">Kein Passwort merken, keine Bestätigungs-Mail. Danach machst du noch Gamertag + Spieler-Karte – Timo bestätigt deine Karte. Ehrlich gesagt: Google muss von Timo in Supabase freigeschaltet sein; falls das noch fehlt, sagt die Seite es dir hier und E-Mail geht wie bisher.</p>
+      </div>
+      <div class="auth-divider" id="authDivider" aria-hidden="true"><span>oder mit E-Mail</span></div>
 
       <div class="auth-grid" id="authForms">
         <div class="auth-card auth-single" id="cardLogin">
@@ -2219,14 +2252,111 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         </div>
 
         <div class="auth-card auth-single" id="cardRegister" hidden>
-          <h3>Neu hier? Konto erstellen</h3>
-          <p class="auth-sub">Gamertag aussuchen, E-Mail und Passwort dazu – fertig ist dein GmbH-Konto.</p>
+          <h3>Neu hier? Konto + Spieler-Karte</h3>
+          <p class="auth-sub">Gamertag aussuchen, direkt deine Spieler-Karte machen, E-Mail und Passwort dazu. Ohne Karte geht keine Registrierung – und die Karte steht erst bei den Spielern, wenn Timo sie bestätigt hat. Hast du schon eine Karte auf der Website, trag einfach deinen Gamertag ein: Die Seite erkennt deine Karte, du brauchst keine neue.</p>
           <form class="auth-form" id="registerForm" novalidate>
             <div class="field">
               <label for="regGamertag">Dein Gamertag<span class="req">Pflicht</span></label>
               <input id="regGamertag" type="text" maxlength="20" placeholder="z. B. DerWahreDeadpool" autocomplete="nickname" required aria-required="true">
               <small class="tag-check" id="gamertagCheck" aria-live="polite" hidden></small>
               <small class="f-err" id="err-regGamertag" hidden></small>
+            </div>
+            <div class="card-fields" id="regCardFields">
+              <h4>Deine Spieler-Karte</h4>
+              <p class="card-sub">Pflicht, Legende: Ohne Karte kein Konto. Die Karte geht an Timo – sie steht erst bei den Spielern, wenn er sie bestätigt hat.</p>
+              <div class="field full">
+                <span id="regImageLabel" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;color:var(--fire2)">Dein Bild<span class="req">Pflicht</span></span>
+                <label class="upload-box" id="regUploadBox" aria-labelledby="regImageLabel">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
+                  <span class="up-title">Bild auswählen</span>
+                  <span class="up-sub">Dein Skin-Screenshot, Profilbild oder Lieblings-Moment. Geht mit deiner Karte an Timo – große Handy-Fotos verkleinert die Seite vorher automatisch.</span>
+                  <span class="up-file" id="regUpFileName">Noch kein Bild ausgewählt</span>
+                  <input id="regImage" type="file" accept="image/*,.heic,.heif" required aria-required="true" aria-label="Bild für deine Spieler-Karte auswählen (Pflicht)">
+                </label>
+                <small class="f-err" id="err-regImage" hidden></small>
+              </div>
+              <div class="card-preview">
+                <img id="regImgPreview" alt="Vorschau deines Karten-Bildes" hidden>
+                <p id="regPreviewText">So sieht dein Karten-Bild aus – Vorschau erscheint, sobald du ein Bild ausgewählt hast.</p>
+              </div>
+              <div class="field">
+                <label for="regStyle">Dein Stil<span class="req">Pflicht</span></label>
+                <select id="regStyle" required aria-required="true">
+                  <option value="" selected>Bitte Stil auswählen</option>
+                  <option>Legendär – Gold &amp; Feuer</option>
+                  <option>Episch – Storm-Lila</option>
+                  <option>Selten – Loot-Cyan</option>
+                  <option>Rot-Schwarz Masken-Style</option>
+                  <option>Totenkopf-Style</option>
+                  <option>Goldketten-Style</option>
+                  <option>Neon-Style</option>
+                  <option>Schlichter Profi-Style</option>
+                </select>
+                <small class="f-err" id="err-regStyle" hidden></small>
+              </div>
+              <div class="field">
+                <label for="regMode">Dein Modus<span class="req">Pflicht</span></label>
+                <select id="regMode" required aria-required="true">
+                  <option value="" selected>Bitte Modus auswählen</option>
+                  <option>Zero Build Battle Royale</option>
+                  <option>Ranked Zero Build</option>
+                  <option>Reload</option>
+                  <option>OG (ohne Bauen, versprochen)</option>
+                  <option>Egal – Hauptsache kein Bauen</option>
+                </select>
+                <small class="f-err" id="err-regMode" hidden></small>
+              </div>
+              <div class="field">
+                <label for="regRole">Deine Rolle<span class="req">Pflicht</span></label>
+                <select id="regRole" required aria-required="true">
+                  <option value="" selected>Bitte Rolle auswählen</option>
+                  <option>Rusher – immer nach vorne</option>
+                  <option>Sniper – Aim wie ein Laser</option>
+                  <option>Support – Heilen &amp; Wiederbeleben</option>
+                  <option>Loot-Scout – findet alles</option>
+                  <option>Ansagen &amp; Rotation</option>
+                  <option>Clutcher – rettet die Runde</option>
+                </select>
+                <small class="f-err" id="err-regRole" hidden></small>
+              </div>
+              <div class="field">
+                <label for="regPlatform">Plattform<span class="req">Pflicht</span></label>
+                <select id="regPlatform" required aria-required="true">
+                  <option value="" selected>Bitte Plattform auswählen</option>
+                  <option>PC</option>
+                  <option>PlayStation</option>
+                  <option>Xbox</option>
+                  <option>Nintendo Switch</option>
+                  <option>Handy</option>
+                </select>
+                <small class="f-err" id="err-regPlatform" hidden></small>
+              </div>
+              <div class="field">
+                <label for="regSkill">Deine Stärke<span class="req">Pflicht</span></label>
+                <select id="regSkill" required aria-required="true">
+                  <option value="" selected>Bitte Stärke auswählen</option>
+                  <option>Aim wie ein Laser</option>
+                  <option>Rushen ohne Gnade</option>
+                  <option>Clutchen in letzter Sekunde</option>
+                  <option>Looten in Rekordzeit</option>
+                  <option>Teamplay &amp; Ansagen</option>
+                </select>
+                <small class="f-err" id="err-regSkill" hidden></small>
+              </div>
+              <div class="field">
+                <label for="regBuild">Baust du?<span class="req">Pflicht</span></label>
+                <select id="regBuild" required aria-required="true">
+                  <option value="" selected>Bitte ehrlich auswählen</option>
+                  <option>Nie im Leben</option>
+                  <option>Niemals</option>
+                  <option>Was ist Bauen?</option>
+                </select>
+                <small class="f-err" id="err-regBuild" hidden></small>
+              </div>
+              <div class="field full">
+                <label for="regCardMsg">Nachricht an Timo (freiwillig)</label>
+                <input id="regCardMsg" type="text" maxlength="140" placeholder="z. B. Bin fast jeden Abend online!" autocomplete="off">
+              </div>
             </div>
             <div class="field">
               <label for="regEmail">E-Mail-Adresse<span class="req">Pflicht</span></label>
@@ -2241,11 +2371,12 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
               </div>
               <small class="f-err" id="err-regPassword" hidden></small>
             </div>
-            <button class="btn btn-fire" id="registerBtn" type="submit">Konto erstellen</button>
+            <button class="btn btn-fire" id="registerBtn" type="submit">Konto + Spieler-Karte erstellen</button>
             <ol class="auth-steps">
-              <li><b>Schritt 1:</b> Hier Konto erstellen.</li>
+              <li><b>Schritt 1:</b> Hier Konto + Spieler-Karte erstellen.</li>
               <li><b>Schritt 2:</b> Bestätigungs-Mail öffnen und Link antippen (Spam-Ordner schauen!). Der Link bestätigt nur deine E-Mail.</li>
               <li><b>Schritt 3:</b> Hier oben bei „Anmelden“ mit E-Mail und Passwort einloggen – erst dann bist du drin!</li>
+              <li><b>Schritt 4:</b> Deine Karte wartet auf Timos Bestätigung – erst nach seinem Ja steht sie bei den Spielern.</li>
             </ol>
           </form>
         </div>
@@ -2277,10 +2408,121 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           <a class="btn btn-fire" href="#shooter">Zum Shooter</a>
           <button class="btn btn-ghost" id="logoutBtn" type="button">Abmelden</button>
         </div>
+        <p class="auth-msg card-status" id="cardStatus" role="status" aria-live="polite" hidden></p>
+        <div class="card-setup" id="cardSetup" hidden>
+          <h3>Deine Spieler-Karte machen</h3>
+          <p class="auth-sub">Fast drin, Legende! Jetzt noch Gamertag + Spieler-Karte – ohne Karte geht es in der GmbH nicht. Die Karte geht an Timo und steht erst bei den Spielern, wenn er sie bestätigt hat. Hast du schon eine Karte auf der Website, trag deinen Gamertag ein: Die Seite erkennt deine Karte, du brauchst keine neue.</p>
+          <form class="auth-form" id="cardSetupForm" novalidate>
+            <div class="field">
+              <label for="cardGamertag">Dein Gamertag<span class="req">Pflicht</span></label>
+              <input id="cardGamertag" type="text" maxlength="20" placeholder="z. B. DerWahreDeadpool" autocomplete="nickname" required aria-required="true">
+              <small class="tag-check" id="cardGamertagCheck" aria-live="polite" hidden></small>
+              <small class="f-err" id="err-cardGamertag" hidden></small>
+            </div>
+            <div class="card-fields" id="cardCardFields">
+              <h4>Deine Spieler-Karte</h4>
+              <p class="card-sub">Pflicht, Legende: Ohne Karte kein Konto. Die Karte geht an Timo – sie steht erst bei den Spielern, wenn er sie bestätigt hat.</p>
+              <div class="field full">
+                <span id="cardImageLabel" style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;color:var(--fire2)">Dein Bild<span class="req">Pflicht</span></span>
+                <label class="upload-box" id="cardUploadBox" aria-labelledby="cardImageLabel">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
+                  <span class="up-title">Bild auswählen</span>
+                  <span class="up-sub">Dein Skin-Screenshot, Profilbild oder Lieblings-Moment. Geht mit deiner Karte an Timo – große Handy-Fotos verkleinert die Seite vorher automatisch.</span>
+                  <span class="up-file" id="cardUpFileName">Noch kein Bild ausgewählt</span>
+                  <input id="cardImage" type="file" accept="image/*,.heic,.heif" required aria-required="true" aria-label="Bild für deine Spieler-Karte auswählen (Pflicht)">
+                </label>
+                <small class="f-err" id="err-cardImage" hidden></small>
+              </div>
+              <div class="card-preview">
+                <img id="cardImgPreview" alt="Vorschau deines Karten-Bildes" hidden>
+                <p id="cardPreviewText">So sieht dein Karten-Bild aus – Vorschau erscheint, sobald du ein Bild ausgewählt hast.</p>
+              </div>
+              <div class="field">
+                <label for="cardStyle">Dein Stil<span class="req">Pflicht</span></label>
+                <select id="cardStyle" required aria-required="true">
+                  <option value="" selected>Bitte Stil auswählen</option>
+                  <option>Legendär – Gold &amp; Feuer</option>
+                  <option>Episch – Storm-Lila</option>
+                  <option>Selten – Loot-Cyan</option>
+                  <option>Rot-Schwarz Masken-Style</option>
+                  <option>Totenkopf-Style</option>
+                  <option>Goldketten-Style</option>
+                  <option>Neon-Style</option>
+                  <option>Schlichter Profi-Style</option>
+                </select>
+                <small class="f-err" id="err-cardStyle" hidden></small>
+              </div>
+              <div class="field">
+                <label for="cardMode">Dein Modus<span class="req">Pflicht</span></label>
+                <select id="cardMode" required aria-required="true">
+                  <option value="" selected>Bitte Modus auswählen</option>
+                  <option>Zero Build Battle Royale</option>
+                  <option>Ranked Zero Build</option>
+                  <option>Reload</option>
+                  <option>OG (ohne Bauen, versprochen)</option>
+                  <option>Egal – Hauptsache kein Bauen</option>
+                </select>
+                <small class="f-err" id="err-cardMode" hidden></small>
+              </div>
+              <div class="field">
+                <label for="cardRole">Deine Rolle<span class="req">Pflicht</span></label>
+                <select id="cardRole" required aria-required="true">
+                  <option value="" selected>Bitte Rolle auswählen</option>
+                  <option>Rusher – immer nach vorne</option>
+                  <option>Sniper – Aim wie ein Laser</option>
+                  <option>Support – Heilen &amp; Wiederbeleben</option>
+                  <option>Loot-Scout – findet alles</option>
+                  <option>Ansagen &amp; Rotation</option>
+                  <option>Clutcher – rettet die Runde</option>
+                </select>
+                <small class="f-err" id="err-cardRole" hidden></small>
+              </div>
+              <div class="field">
+                <label for="cardPlatform">Plattform<span class="req">Pflicht</span></label>
+                <select id="cardPlatform" required aria-required="true">
+                  <option value="" selected>Bitte Plattform auswählen</option>
+                  <option>PC</option>
+                  <option>PlayStation</option>
+                  <option>Xbox</option>
+                  <option>Nintendo Switch</option>
+                  <option>Handy</option>
+                </select>
+                <small class="f-err" id="err-cardPlatform" hidden></small>
+              </div>
+              <div class="field">
+                <label for="cardSkill">Deine Stärke<span class="req">Pflicht</span></label>
+                <select id="cardSkill" required aria-required="true">
+                  <option value="" selected>Bitte Stärke auswählen</option>
+                  <option>Aim wie ein Laser</option>
+                  <option>Rushen ohne Gnade</option>
+                  <option>Clutchen in letzter Sekunde</option>
+                  <option>Looten in Rekordzeit</option>
+                  <option>Teamplay &amp; Ansagen</option>
+                </select>
+                <small class="f-err" id="err-cardSkill" hidden></small>
+              </div>
+              <div class="field">
+                <label for="cardBuild">Baust du?<span class="req">Pflicht</span></label>
+                <select id="cardBuild" required aria-required="true">
+                  <option value="" selected>Bitte ehrlich auswählen</option>
+                  <option>Nie im Leben</option>
+                  <option>Niemals</option>
+                  <option>Was ist Bauen?</option>
+                </select>
+                <small class="f-err" id="err-cardBuild" hidden></small>
+              </div>
+              <div class="field full">
+                <label for="cardCardMsg">Nachricht an Timo (freiwillig)</label>
+                <input id="cardCardMsg" type="text" maxlength="140" placeholder="z. B. Bin fast jeden Abend online!" autocomplete="off">
+              </div>
+            </div>
+            <button class="btn btn-fire" id="cardSetupBtn" type="submit">Spieler-Karte an Timo schicken</button>
+          </form>
+        </div>
       </div>
     </div>
 
-    <p class="auth-note"><b>Wichtig:</b> Battle-Pass-Rahmen, Effekte und Abzeichen legst du selbst auf deine Karte und alle Besucher sehen sie. Andere Karten-Änderungen gehen weiter nur per Anfrage und erst nach Timos Ja – und perverse Bilder kommen nicht auf die Seite.</p>
+    <p class="auth-note"><b>Wichtig:</b> Deine Spieler-Karte geht nicht automatisch live – sie wartet auf Timos Bestätigung. Battle-Pass-Rahmen, Effekte und Abzeichen legst du selbst auf deine Karte und alle Besucher sehen sie. Andere Karten-Änderungen gehen weiter nur per Anfrage und erst nach Timos Ja – und perverse Bilder kommen nicht auf die Seite.</p>
   </section>
 
   <section id="profil" data-bereich="freunde nachrichten">
@@ -5784,6 +6026,12 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var forgotBtn = document.getElementById("forgotBtn");
   var rememberBox = document.getElementById("rememberMe");
   var resetBox = document.getElementById("resetBox");
+  var googleBox = document.getElementById("googleBox");
+  var authDivider = document.getElementById("authDivider");
+  var cardStatusEl = document.getElementById("cardStatus");
+  var cardSetupEl = document.getElementById("cardSetup");
+  var cardCheckedFor = "";
+  var cardState = ""; /* checking | erkannt | wartet | fehlt */
   var welcomePrefix = "Angemeldet als";
   var recoveryMode = false;
 
@@ -5848,6 +6096,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
 
   function saveSession(data){
     var user = data.user || {};
+    var metaTag = String(((user.user_metadata || {}).gamertag) || "").trim();
     var remember = data.remember;
     if (remember === undefined)
       remember = session ? session.remember !== false : true;
@@ -5858,6 +6107,10 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
       email: user.email || data.email || "",
       gamertag: data.gamertag || gamertagOf(user),
+      /* Google-Konten haben erst mal keinen Gamertag: dann muss die
+         Spieler-Karte nachtraeglich gemacht werden. */
+      has_gamertag: data.has_gamertag !== undefined ? data.has_gamertag
+        : (metaTag ? true : (session ? session.has_gamertag !== false : false)),
       remember: remember
     };
     /* Angemeldet bleiben: dauerhaft speichern. Sonst nur für diesen Tab. */
@@ -5878,6 +6131,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       window.sessionStorage.removeItem(STORE_KEY);
     } catch (e) {}
     recoveryMode = false;
+    cardCheckedFor = "";
+    cardState = "";
     welcomePrefix = "Angemeldet als";
     if (shooterName && oldTag && shooterName.value.trim() === oldTag) {
       shooterName.value = "";
@@ -5890,6 +6145,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     formsBox.hidden = loggedIn || recoveryMode;
     userBox.hidden = !loggedIn || recoveryMode;
     if (resetBox) resetBox.hidden = !recoveryMode;
+    if (googleBox) googleBox.hidden = loggedIn || recoveryMode;
+    if (authDivider) authDivider.hidden = loggedIn || recoveryMode;
     document.querySelector(".auth-tabs").hidden = loggedIn || recoveryMode;
     if (loggedIn) {
       document.getElementById("authWelcome").textContent = welcomePrefix;
@@ -5899,6 +6156,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         (session.gamertag.charAt(0) || "?").toUpperCase();
       if (navLink) navLink.textContent = "✓ " + session.gamertag;
       if (shooterName) shooterName.value = session.gamertag.slice(0, 20);
+      updateCardZone();
     } else if (navLink) {
       navLink.textContent = "Anmelden";
     }
@@ -5973,71 +6231,154 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     btn.textContent = busy ? busyText : normalText;
   }
 
-  /* ---- Gamertag prüfen: Format + schon vergeben? ---- */
-  var tagInput = document.getElementById("regGamertag");
-  var tagCheckEl = document.getElementById("gamertagCheck");
-  var tagState = ""; /* "" | checking | free | taken | bad */
-  var tagTimer = null;
-  function normTag(s){ return String(s || "").trim().toLowerCase(); }
+  /* ---- Gamertag pruefen: Format, vorhandene Karte, vergeben? ----
+     Wer schon eine Spieler-Karte auf der Website hat (feste Karten
+     oder von Timo angenommene), wird am Gamertag erkannt - Gross-/
+     Kleinschreibung und ß/ss sind egal. Dann ist keine neue Karte
+     noetig und es wird keine doppelte Anfrage geschickt. */
+  function normTag(v){
+    return String(v || "").trim().toLowerCase()
+      .replace(/ß/g, "ss").replace(/ä/g, "ae")
+      .replace(/ö/g, "oe").replace(/ü/g, "ue")
+      .replace(/[^a-z0-9]/g, "");
+  }
   function tagFormatError(tag){
     if (tag.length < 3) return "Mindestens 3 Zeichen, Legende.";
-    if (!/^[A-Za-z0-9_.\- ]+$/.test(tag))
+    if (!/^[A-Za-zÄÖÜäöüß0-9_.\- ]+$/.test(tag))
       return "Nur Buchstaben, Zahlen, _ . - und Leerzeichen sind erlaubt.";
     return "";
   }
-  function showTagCheck(text, kind){
-    tagCheckEl.textContent = text;
-    tagCheckEl.className = "tag-check" + (kind ? " " + kind : "");
-    tagCheckEl.hidden = !text;
-    tagInput.classList.toggle("good", kind === "ok");
-  }
-  function checkGamertag(){
-    var tag = tagInput.value.trim().slice(0, 20);
-    if (!tag) { tagState = ""; showTagCheck("", ""); return Promise.resolve(false); }
-    var fmt = tagFormatError(tag);
-    if (fmt) {
-      tagState = "bad";
-      showTagCheck("❌ " + fmt, "no");
-      return Promise.resolve(false);
-    }
-    /* Schon auf einer Spieler-Karte? */
+  function rosterMatch(tag){
     var heads = document.querySelectorAll("#rosterGrid .skin-card h3");
     for (var i = 0; i < heads.length; i++) {
-      if (normTag(heads[i].textContent) === normTag(tag)) {
-        tagState = "taken";
-        showTagCheck("❌ „" + tag + "“ ist schon vergeben – nimm einen anderen Gamertag.", "no");
-        return Promise.resolve(false);
-      }
+      if (normTag(heads[i].textContent) === normTag(tag))
+        return heads[i].textContent.trim();
     }
-    tagState = "checking";
-    showTagCheck("⏳ Prüfe, ob „" + tag + "“ noch frei ist …", "wait");
+    return "";
+  }
+  function tableLookup(table, tag){
     var q = encodeURIComponent(tag.replace(/[%_]/g, " "));
-    function lookup(table){
-      return fetch(SUPABASE_URL + "/rest/v1/" + table +
-          "?select=gamertag&gamertag=ilike." + q,
-        { headers: { "apikey": SUPABASE_KEY } })
-        .then(function(r){ return r.ok ? r.json() : []; })
-        .catch(function(){ return []; });
-    }
-    return Promise.all([lookup("karten"), lookup("scores")]).then(function(res){
-      if (normTag(tagInput.value) !== normTag(tag)) return tagState === "free";
-      var taken = res.some(function(rows){
-        return (rows || []).some(function(r){ return normTag(r.gamertag) === normTag(tag); });
+    return fetch(SUPABASE_URL + "/rest/v1/" + table +
+        "?select=gamertag&gamertag=ilike." + q,
+      { headers: { "apikey": SUPABASE_KEY } })
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .catch(function(){ return []; });
+  }
+  function anfragenLookup(tag){
+    var q = encodeURIComponent(tag.replace(/[%_]/g, " "));
+    return fetch(SUPABASE_URL + "/rest/v1/anfragen" +
+        "?select=gamertag,status&gamertag=ilike." + q,
+      { headers: { "apikey": SUPABASE_KEY } })
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(rows){
+        return (rows || []).filter(function(r){
+          return normTag(r.gamertag) === normTag(tag);
+        });
+      })
+      .catch(function(){ return []; });
+  }
+  function checkTag(tag){
+    var canonical = rosterMatch(tag);
+    if (canonical)
+      return Promise.resolve({ state: "erkannt", canonical: canonical });
+    return Promise.all([tableLookup("karten", tag),
+                        tableLookup("scores", tag),
+                        anfragenLookup(tag)]).then(function(res){
+      var reqs = res[2] || [];
+      var i;
+      for (i = 0; i < reqs.length; i++) {
+        if (reqs[i].status === "angenommen")
+          return { state: "erkannt", canonical: reqs[i].gamertag };
+      }
+      for (i = 0; i < reqs.length; i++) {
+        if (reqs[i].status === "offen")
+          return { state: "wartet", canonical: reqs[i].gamertag };
+      }
+      var taken = [res[0], res[1]].some(function(rows){
+        return (rows || []).some(function(r){
+          return normTag(r.gamertag) === normTag(tag);
+        });
       });
-      tagState = taken ? "taken" : "free";
-      showTagCheck(taken
-        ? "❌ „" + tag + "“ ist schon vergeben – nimm einen anderen Gamertag."
-        : "✅ „" + tag + "“ ist noch frei – starker Name!", taken ? "no" : "ok");
-      return !taken;
+      return { state: taken ? "taken" : "free", canonical: "" };
     });
   }
-  tagInput.addEventListener("input", function(){
-    window.clearTimeout(tagTimer);
-    tagTimer = window.setTimeout(checkGamertag, 500);
-  });
-  tagInput.addEventListener("blur", checkGamertag);
+  function showTagCheck(el, input, text, kind){
+    if (!el) return;
+    el.textContent = text;
+    el.className = "tag-check" + (kind ? " " + kind : "");
+    el.hidden = !text;
+    if (input) input.classList.toggle("good", kind === "ok");
+  }
+  /* Pruefung an ein Gamertag-Feld haengen. store.state:
+     "" | checking | free | taken | bad | erkannt | wartet.
+     Bei erkannt/wartet klappen die Karten-Felder zu. */
+  function wireTagCheck(input, el, fields, store){
+    if (!input) return function(){ return Promise.resolve(store); };
+    var timer = null;
+    function check(){
+      var tag = input.value.trim().slice(0, 20);
+      if (!tag) {
+        store.state = ""; store.canonical = "";
+        showTagCheck(el, input, "", "");
+        if (fields) fields.hidden = false;
+        return Promise.resolve(store);
+      }
+      var fmt = tagFormatError(tag);
+      if (fmt) {
+        store.state = "bad"; store.canonical = "";
+        showTagCheck(el, input, "❌ " + fmt, "no");
+        return Promise.resolve(store);
+      }
+      store.state = "checking";
+      showTagCheck(el, input,
+        "⏳ Prüfe, ob „" + tag + "“ schon eine Spieler-Karte hat …", "wait");
+      return checkTag(tag).then(function(res){
+        if (normTag(input.value) !== normTag(tag)) return store;
+        store.state = res.state;
+        store.canonical = res.canonical || "";
+        if (fields)
+          fields.hidden = (res.state === "erkannt" || res.state === "wartet");
+        if (res.state === "erkannt")
+          showTagCheck(el, input, "✅ Deine Spieler-Karte wurde erkannt: „" +
+            store.canonical + "“ – sie gehört zu deinem Konto, keine neue Karte nötig.", "ok");
+        else if (res.state === "wartet")
+          showTagCheck(el, input, "⏳ Für „" + tag + "“ wartet schon eine Spieler-Karte " +
+            "auf Timos Bestätigung – keine doppelte Karte nötig.", "wait");
+        else if (res.state === "taken")
+          showTagCheck(el, input, "❌ „" + tag + "“ ist schon vergeben – nimm einen anderen Gamertag.", "no");
+        else
+          showTagCheck(el, input, "✅ „" + tag + "“ ist noch frei – starker Name! " +
+            "Jetzt unten deine Spieler-Karte ausfüllen.", "ok");
+        return store;
+      });
+    }
+    input.addEventListener("input", function(){
+      window.clearTimeout(timer);
+      timer = window.setTimeout(check, 500);
+    });
+    input.addEventListener("blur", check);
+    return check;
+  }
+  var tagInput = document.getElementById("regGamertag");
+  var regTag = { state: "", canonical: "" };
+  var checkGamertag = wireTagCheck(tagInput,
+    document.getElementById("gamertagCheck"),
+    document.getElementById("regCardFields"), regTag);
+  var cardTag = { state: "", canonical: "" };
+  var checkCardGamertag = wireTagCheck(
+    document.getElementById("cardGamertag"),
+    document.getElementById("cardGamertagCheck"),
+    document.getElementById("cardCardFields"), cardTag);
 
-  /* ---- Registrieren ---- */
+  /* ---- Registrieren: nur mit Spieler-Karte ----
+     Ohne komplette Karte (Bild Pflicht) gibt es kein Konto.
+     Ausnahme: Gamertag erkennt eine vorhandene Karte oder eine
+     schon wartende Karte - dann keine neue/doppelte Karte.
+     Die Karte geht NICHT automatisch live: Sie landet per E-Mail
+     bei Timo und in der Supabase-Tabelle anfragen (Status offen),
+     bis Timo sie bestaetigt. Die Bestaetigungs-Mail fuer die
+     E-Mail-Adresse bleibt wie bisher. */
+  var REG_BTN = "Konto + Spieler-Karte erstellen";
   registerForm.addEventListener("submit", function(ev){
     ev.preventDefault();
     var gamertag = tagInput.value.trim().slice(0, 20);
@@ -6054,20 +6395,44 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       if (bad) bad.focus();
       return;
     }
-    setBusy(registerBtn, true, "Gamertag wird geprüft …", "Konto erstellen");
-    checkGamertag().then(function(free){
-      if (!free) {
-        setBusy(registerBtn, false, "", "Konto erstellen");
+    setBusy(registerBtn, true, "Gamertag wird geprüft …", REG_BTN);
+    checkGamertag().then(function(store){
+      if (store.state === "taken" || store.state === "bad") {
+        setBusy(registerBtn, false, "", REG_BTN);
         setErr("regGamertag", "Dieser Gamertag geht so nicht – siehe Hinweis oben.");
         showMsg("❌ Bitte einen anderen Gamertag wählen.", "error");
         tagInput.focus();
         return;
       }
-      doRegister(gamertag, email, password);
+      var finalTag = (store.state === "erkannt" && store.canonical)
+        ? store.canonical : gamertag;
+      if (store.state === "erkannt" || store.state === "wartet") {
+        doRegister(finalTag, email, password, null, store.state);
+        return;
+      }
+      var read = readCard("reg");
+      if (!read.ok) {
+        setBusy(registerBtn, false, "", REG_BTN);
+        showMsg("❌ Ohne Spieler-Karte keine Registrierung – bitte die rot markierten Karten-Felder ausfüllen. Das Bild ist Pflicht, Legende!", "error");
+        if (read.first) read.first.focus();
+        return;
+      }
+      read.card.gamertag = finalTag;
+      setBusy(registerBtn, true, "Bild wird vorbereitet …", REG_BTN);
+      prepareImage(read.card.file).then(function(prepared){
+        if (!prepared.blob && read.card.file.size > 9 * 1024 * 1024) {
+          setBusy(registerBtn, false, "", REG_BTN);
+          setErr("regImage", "Das Bild ist größer als 9 MB und konnte auf diesem Gerät nicht verkleinert werden – bitte ein kleineres Bild auswählen (JPG oder PNG).");
+          showMsg("❌ Dein Karten-Bild ist zu groß – bitte ein kleineres Bild auswählen, dann geht die Registrierung.", "error");
+          return;
+        }
+        doRegister(finalTag, email, password,
+          { card: read.card, prepared: prepared }, "neu");
+      });
     });
   });
-  function doRegister(gamertag, email, password){
-    setBusy(registerBtn, true, "Konto wird erstellt …", "Konto erstellen");
+  function doRegister(gamertag, email, password, cardJob, mode){
+    setBusy(registerBtn, true, "Konto wird erstellt …", REG_BTN);
     showMsg("", "");
     authRequest("/auth/v1/signup?redirect_to=" +
         encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/#anmelden"), {
@@ -6076,36 +6441,61 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       data: { gamertag: gamertag },
       user_metadata: { gamertag: gamertag }
     }).then(function(data){
-      setBusy(registerBtn, false, "", "Konto erstellen");
-      document.getElementById("regPassword").value = "";
-      if (data.access_token) {
-        welcomePrefix = "🔥 Willkommen in der GmbH,";
-        data.remember = true;
-        saveSession(data);
-        showMsg("🎉 Willkommen in der GmbH, " + session.gamertag +
-          "! Du bist angemeldet – dein Gamertag steht beim Shooter schon bereit.", "success");
-      } else if (data.user && Array.isArray(data.user.identities) &&
-                 data.user.identities.length === 0) {
-        showMsg("Für diese E-Mail gibt es schon ein Konto – einfach hier anmelden. Passwort vergessen? Dann auf „Passwort vergessen?“ drücken.", "info");
+      if (data.user && Array.isArray(data.user.identities) &&
+          data.user.identities.length === 0) {
+        setBusy(registerBtn, false, "", REG_BTN);
+        showMsg("Für diese E-Mail gibt es schon ein Konto – einfach hier anmelden." +
+          (cardJob ? " Deine Spieler-Karte wurde noch nicht geschickt: Nach dem Anmelden machst du sie direkt in deinem Konto." : "") +
+          " Passwort vergessen? Dann auf „Passwort vergessen?“ drücken.", "info");
         document.getElementById("loginEmail").value = email;
         showTab("login");
         document.getElementById("loginPassword").focus();
-      } else {
-        showMsg("📩 Fast geschafft, " + gamertag + "! Schritt 2: Bestätigungs-Mail an " +
-          email + " öffnen und Link antippen (Spam-Ordner schauen!). Schritt 3: Danach hier mit E-Mail " +
-          "und Passwort anmelden. Erst dann bist du drin!", "success");
-        document.getElementById("loginEmail").value = email;
-        showTab("login");
-        document.getElementById("loginPassword").focus();
+        return;
       }
+      function finish(sent){
+        setBusy(registerBtn, false, "", REG_BTN);
+        document.getElementById("regPassword").value = "";
+        var cardLine = mode === "erkannt"
+          ? "✅ Deine vorhandene Spieler-Karte wurde erkannt – keine neue Karte nötig, sie steht in deinem Profil."
+          : mode === "wartet"
+          ? "⏳ Deine Spieler-Karte wartet schon auf Timos Bestätigung – keine doppelte Karte nötig."
+          : sent
+          ? "⏳ Deine Spieler-Karte wartet auf Timos Bestätigung – erst nach seinem Ja steht sie bei den Spielern."
+          : "⚠️ Deine Spieler-Karte konnte gerade nicht an Timo geschickt werden – mach sie nach dem Anmelden direkt in deinem Konto nochmal.";
+        if (data.access_token) {
+          if (mode === "neu") {
+            cardCheckedFor = normTag(gamertag);
+            cardState = sent ? "wartet" : "fehlt";
+          }
+          welcomePrefix = "🔥 Willkommen in der GmbH,";
+          data.remember = true;
+          data.has_gamertag = true;
+          saveSession(data);
+          showMsg("🎉 Willkommen in der GmbH, " + session.gamertag +
+            "! Du bist angemeldet. " + cardLine, "success");
+        } else {
+          showMsg("📩 Fast geschafft, " + gamertag + "! Schritt 2: Bestätigungs-Mail an " +
+            email + " öffnen und Link antippen (Spam-Ordner schauen!). Schritt 3: Danach hier mit E-Mail " +
+            "und Passwort anmelden. Erst dann bist du drin! " + cardLine, "success");
+          document.getElementById("loginEmail").value = email;
+          showTab("login");
+          document.getElementById("loginPassword").focus();
+        }
+      }
+      if (!cardJob) { finish(null); return; }
+      setBusy(registerBtn, true, "Spieler-Karte wird an Timo geschickt …", REG_BTN);
+      sendCardRequest(cardJob.card, email, cardJob.prepared)
+        .then(function(res){ finish(res.supa || res.mail); });
     }).catch(function(err){
-      setBusy(registerBtn, false, "", "Konto erstellen");
+      setBusy(registerBtn, false, "", REG_BTN);
       var low = String((err && err.message) || "").toLowerCase();
       if (low.indexOf("already") !== -1) setErr("regEmail", "Für diese E-Mail gibt es schon ein Konto.");
       if (low.indexOf("password") !== -1) setErr("regPassword", "Dieses Passwort geht nicht – mindestens 6 Zeichen.");
       if (low.indexOf("email") !== -1 && low.indexOf("valid") !== -1)
         setErr("regEmail", "Diese E-Mail-Adresse sieht nicht richtig aus.");
-      showMsg(friendlyError(err), "error");
+      showMsg(friendlyError(err) +
+        (cardJob ? " Deine Spieler-Karte wurde noch nicht geschickt – korrigieren und einfach nochmal absenden." : ""),
+        "error");
     });
   }
 
@@ -6247,6 +6637,401 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     });
   });
 
+  /* ---- Spieler-Karte: Felder lesen, Bild vorbereiten, an Timo ----
+     Die Karte geht auf zwei Wegen an Timo: per E-Mail (FormSubmit,
+     Bild als Anhang, wie beim Anfrage-Formular) UND in die
+     Supabase-Tabelle anfragen mit Status "offen", damit Timo sie
+     auf der Website annehmen kann. Live geht sie erst nach
+     Timos Bestaetigung. */
+  function readCard(prefix){
+    var fields = [["Style","Stil"],["Mode","Modus"],["Role","Rolle"],
+                  ["Platform","Plattform"],["Skill","Stärke"],["Build","Bau-Frage"]];
+    var card = {};
+    var ok = true;
+    var first = null;
+    fields.forEach(function(f){
+      var el = document.getElementById(prefix + f[0]);
+      var v = el ? el.value : "";
+      card[f[0].toLowerCase()] = v;
+      if (!v) {
+        ok = false;
+        if (!first) first = el;
+        setErr(prefix + f[0], "Bitte " + f[1] + " auswählen – Pflicht für deine Karte.");
+      } else setErr(prefix + f[0], "");
+    });
+    var img = document.getElementById(prefix + "Image");
+    var file = img && img.files && img.files[0];
+    if (!file) {
+      ok = false;
+      if (!first) first = img;
+      setErr(prefix + "Image", "Ohne Bild keine Spieler-Karte – bitte ein Bild auswählen (Pflicht).");
+    } else setErr(prefix + "Image", "");
+    card.file = file || null;
+    var msg = document.getElementById(prefix + "CardMsg");
+    card.nachricht = msg ? msg.value.trim().slice(0, 140) : "";
+    return { ok: ok, card: card, first: first };
+  }
+  function wireImagePreview(prefix){
+    var input = document.getElementById(prefix + "Image");
+    if (!input) return;
+    var preview = document.getElementById(prefix + "ImgPreview");
+    var nameEl = document.getElementById(prefix + "UpFileName");
+    var box = document.getElementById(prefix + "UploadBox");
+    var textEl = document.getElementById(prefix + "PreviewText");
+    var url = null;
+    input.addEventListener("change", function(){
+      var file = input.files && input.files[0];
+      if (url) { URL.revokeObjectURL(url); url = null; }
+      if (!file) {
+        if (preview) { preview.removeAttribute("src"); preview.hidden = true; }
+        if (nameEl) nameEl.textContent = "Noch kein Bild ausgewählt";
+        if (box) box.classList.remove("has-image");
+        return;
+      }
+      var looksLikeImage = !file.type || file.type.indexOf("image/") === 0 ||
+        /\.(jpe?g|png|gif|webp|heic|heif|bmp|avif)$/i.test(file.name || "");
+      if (!looksLikeImage || file.size > 30 * 1024 * 1024) {
+        input.value = "";
+        setErr(prefix + "Image", looksLikeImage
+          ? "Das Bild ist größer als 30 MB – bitte ein anderes Bild auswählen."
+          : "Das war kein Bild – bitte eine Bilddatei auswählen (z. B. JPG oder PNG).");
+        return;
+      }
+      setErr(prefix + "Image", "");
+      url = URL.createObjectURL(file);
+      if (preview) {
+        preview.onerror = function(){
+          preview.hidden = true;
+          if (textEl) textEl.textContent =
+            "Bild ausgewählt ✓ (Vorschau geht bei diesem Format nicht, geschickt wird es trotzdem.)";
+        };
+        preview.src = url;
+        preview.hidden = false;
+      }
+      if (textEl) textEl.textContent =
+        "Starkes Bild! So kommt es auf deine Spieler-Karte – sobald Timo sie bestätigt hat.";
+      if (nameEl) nameEl.textContent = "Ausgewählt: " + file.name;
+      if (box) box.classList.add("has-image");
+    });
+    ["Style","Mode","Role","Platform","Skill","Build"].forEach(function(k){
+      var el = document.getElementById(prefix + k);
+      if (el) el.addEventListener("change", function(){ setErr(prefix + k, ""); });
+    });
+  }
+  wireImagePreview("reg");
+  wireImagePreview("card");
+
+  function loadCardImage(file){
+    function viaImg(){
+      return new Promise(function(resolve, reject){
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function(){
+          resolve({ source: img, width: img.naturalWidth,
+                    height: img.naturalHeight, url: url });
+        };
+        img.onerror = function(){
+          URL.revokeObjectURL(url);
+          reject(new Error("Bild konnte nicht gelesen werden"));
+        };
+        img.src = url;
+      });
+    }
+    if (window.createImageBitmap) {
+      try {
+        return window.createImageBitmap(file, { imageOrientation: "from-image" })
+          .then(function(bmp){
+            return { source: bmp, width: bmp.width, height: bmp.height, url: "" };
+          })
+          .catch(function(){ return viaImg(); });
+      } catch (e) { /* weiter mit <img> */ }
+    }
+    return viaImg();
+  }
+  /* Bild verkleinern: Miniatur fuer Supabase (Timo-Panel + Karte)
+     und JPEG-Anhang fuer die E-Mail an Timo. */
+  function prepareImage(file){
+    if (!file) return Promise.resolve({ thumb: "", blob: null });
+    return loadCardImage(file).then(function(loaded){
+      var source = loaded.source;
+      var w = loaded.width || source.width;
+      var h = loaded.height || source.height;
+      if (!w || !h) throw new Error("Bildgröße unbekannt");
+      function draw(max){
+        var scale = Math.min(1, max / Math.max(w, h));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        var cctx = canvas.getContext("2d");
+        cctx.fillStyle = "#ffffff";
+        cctx.fillRect(0, 0, canvas.width, canvas.height);
+        cctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        return canvas;
+      }
+      var thumb = "";
+      try {
+        thumb = draw(700).toDataURL("image/jpeg", 0.72);
+        if (thumb.length > 420000) thumb = draw(560).toDataURL("image/jpeg", 0.55);
+        if (thumb.length > 600000) thumb = "";
+      } catch (e) { thumb = ""; }
+      var big = draw(1200);
+      return new Promise(function(resolve){
+        function done(blob){
+          if (loaded.url) URL.revokeObjectURL(loaded.url);
+          if (source.close) source.close();
+          resolve({ thumb: thumb, blob: blob || null });
+        }
+        if (big.toBlob) big.toBlob(done, "image/jpeg", 0.82);
+        else done(null);
+      });
+    }).catch(function(){ return { thumb: "", blob: null }; });
+  }
+  function sendCardRequest(card, email, prepared){
+    var row = {
+      gamertag: card.gamertag,
+      stil: card.style,
+      modus: card.mode,
+      rolle: card.role,
+      plattform: card.platform,
+      staerke: card.skill,
+      bauen: card.build,
+      nachricht: card.nachricht.slice(0, 220),
+      status: "offen"
+    };
+    if (prepared && prepared.thumb) row.bild = prepared.thumb;
+    var supa = fetch(SUPABASE_URL + "/rest/v1/anfragen", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json",
+                 "Prefer": "return=minimal" },
+      body: JSON.stringify(row)
+    }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+    var mail;
+    try {
+      var fd = new FormData();
+      fd.append("_subject", "Neue Spieler-Karte (Registrierung) – BAUEN? KENNEN WIR NICHT GMBH");
+      fd.append("_template", "table");
+      fd.append("_captcha", "false");
+      fd.append("Fortnite-Gamertag", card.gamertag);
+      fd.append("Stil", card.style);
+      fd.append("Modus", card.mode);
+      fd.append("Rolle", card.role);
+      fd.append("Plattform", card.platform);
+      fd.append("Stärke", card.skill);
+      fd.append("Baue ich?", card.build);
+      if (card.nachricht) fd.append("Nachricht an Timo", card.nachricht);
+      if (email) fd.append("Konto-E-Mail", email);
+      fd.append("Status", "Wartet auf Timos Bestätigung – Karte ist noch nicht live.");
+      var att = (prepared && prepared.blob) || card.file;
+      if (att && att.size <= 9 * 1024 * 1024) {
+        fd.append("attachment", att,
+          (card.gamertag.replace(/[^\w\- ]+/g, "").trim() || "spieler") + ".jpg");
+      }
+      /* no-cors: gleicher FormSubmit-Weg wie das Anfrage-Formular,
+         nur ohne Seitenwechsel, damit die Anmeldung weiterlaeuft. */
+      mail = fetch("https://formsubmit.co/weltintimo7@gmail.com", {
+        method: "POST", mode: "no-cors", body: fd
+      }).then(function(){ return true; }).catch(function(){ return false; });
+    } catch (e) {
+      mail = Promise.resolve(false);
+    }
+    return Promise.all([supa, mail]).then(function(r){
+      return { supa: r[0], mail: r[1] };
+    });
+  }
+
+  /* ---- Karten-Stand im Konto anzeigen ---- */
+  function setCardStatus(text, kind){
+    if (!cardStatusEl) return;
+    cardStatusEl.textContent = text || "";
+    cardStatusEl.className = "auth-msg card-status" + (kind ? " " + kind : "");
+    cardStatusEl.hidden = !text;
+  }
+  function applyCardState(){
+    if (!cardSetupEl) return;
+    if (cardState === "erkannt") {
+      cardSetupEl.hidden = true;
+      setCardStatus("✅ Timo hat deine Spieler-Karte angenommen – sie steht bei den Spielern und in deinem Profil.", "success");
+    } else if (cardState === "wartet") {
+      cardSetupEl.hidden = true;
+      setCardStatus("⏳ Deine Spieler-Karte wartet auf Timos Bestätigung. Erst nach seinem Ja steht sie bei den Spielern – du musst nichts mehr machen.", "info");
+    } else if (cardState === "fehlt") {
+      cardSetupEl.hidden = false;
+      var gi = document.getElementById("cardGamertag");
+      if (gi && !gi.value && session) gi.value = session.gamertag;
+      setCardStatus("🃏 Für deinen Gamertag gibt es noch keine Spieler-Karte – mach sie hier unten, Timo bestätigt sie dann.", "info");
+    }
+  }
+  function updateCardZone(){
+    if (!cardStatusEl || !cardSetupEl) return;
+    if (!session || !session.access_token) {
+      cardStatusEl.hidden = true;
+      cardSetupEl.hidden = true;
+      return;
+    }
+    if (session.has_gamertag === false) {
+      /* Google-Login ohne Gamertag: Karte muss nachtraeglich her. */
+      cardSetupEl.hidden = false;
+      setCardStatus("👋 Du bist drin – jetzt noch Gamertag + Spieler-Karte machen. Ohne Karte geht es in der GmbH nicht, und Timo bestätigt deine Karte, bevor sie bei den Spielern steht.", "info");
+      return;
+    }
+    var canonical = rosterMatch(session.gamertag);
+    if (canonical) {
+      cardSetupEl.hidden = true;
+      setCardStatus("✅ Deine Spieler-Karte wurde erkannt: „" + canonical +
+        "“ – sie steht in deinem Profil. Keine neue Karte nötig.", "success");
+      return;
+    }
+    var key = normTag(session.gamertag);
+    if (cardCheckedFor === key && cardState && cardState !== "checking") {
+      applyCardState();
+      return;
+    }
+    if (cardCheckedFor === key && cardState === "checking") return;
+    cardCheckedFor = key;
+    cardState = "checking";
+    cardSetupEl.hidden = true;
+    setCardStatus("⏳ Prüfe, ob es für „" + session.gamertag +
+      "“ schon eine Spieler-Karte gibt …", "info");
+    anfragenLookup(session.gamertag).then(function(rows){
+      if (!session || normTag(session.gamertag) !== key) return;
+      var st = "fehlt";
+      rows.forEach(function(r){
+        if (r.status === "angenommen") st = "erkannt";
+        else if (r.status === "offen" && st !== "erkannt") st = "wartet";
+      });
+      cardState = st;
+      applyCardState();
+    });
+  }
+  function persistSession(){
+    try {
+      var keep = session.remember === false
+        ? window.sessionStorage : window.localStorage;
+      keep.setItem(STORE_KEY, JSON.stringify(session));
+    } catch (e) {}
+  }
+
+  /* ---- Karte nachtraeglich machen (z. B. nach Google-Login) ---- */
+  var cardSetupForm = document.getElementById("cardSetupForm");
+  var cardSetupBtn = document.getElementById("cardSetupBtn");
+  var CARD_BTN = "Spieler-Karte an Timo schicken";
+  function finishCardSetup(finalTag, state){
+    function done(){
+      session.gamertag = finalTag;
+      session.has_gamertag = true;
+      persistSession();
+      cardCheckedFor = normTag(finalTag);
+      cardState = state;
+      setBusy(cardSetupBtn, false, "", CARD_BTN);
+      render();
+      showMsg(state === "erkannt"
+        ? "✅ Deine vorhandene Spieler-Karte wurde erkannt: „" + finalTag +
+          "“ – sie gehört jetzt zu deinem Konto und steht in deinem Profil."
+        : "⏳ Deine Spieler-Karte wartet auf Timos Bestätigung – erst nach seinem Ja steht sie bei den Spielern.",
+        state === "erkannt" ? "success" : "info");
+    }
+    if (session.has_gamertag !== false &&
+        normTag(session.gamertag) === normTag(finalTag)) { done(); return; }
+    /* Gamertag ans Konto haengen, damit die Seite ihn wiedererkennt. */
+    authRequest("/auth/v1/user", { data: { gamertag: finalTag } },
+      session.access_token, "PUT").then(done, done);
+  }
+  if (cardSetupForm) cardSetupForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!session || !session.access_token) {
+      showMsg("Bitte erst anmelden, dann deine Spieler-Karte machen.", "error");
+      return;
+    }
+    var gi = document.getElementById("cardGamertag");
+    var tag = gi.value.trim().slice(0, 20);
+    if (!tag) { setErr("cardGamertag", "Bitte einen Gamertag eintragen."); gi.focus(); return; }
+    if (tagFormatError(tag)) { setErr("cardGamertag", tagFormatError(tag)); gi.focus(); return; }
+    setErr("cardGamertag", "");
+    setBusy(cardSetupBtn, true, "Gamertag wird geprüft …", CARD_BTN);
+    checkCardGamertag().then(function(store){
+      if (store.state === "taken" || store.state === "bad") {
+        setBusy(cardSetupBtn, false, "", CARD_BTN);
+        setErr("cardGamertag", "Dieser Gamertag geht so nicht – siehe Hinweis oben.");
+        gi.focus();
+        return;
+      }
+      var finalTag = (store.state === "erkannt" && store.canonical)
+        ? store.canonical : tag;
+      if (store.state === "erkannt" || store.state === "wartet") {
+        finishCardSetup(finalTag, store.state);
+        return;
+      }
+      var read = readCard("card");
+      if (!read.ok) {
+        setBusy(cardSetupBtn, false, "", CARD_BTN);
+        showMsg("❌ Ohne Spieler-Karte geht es nicht – bitte die rot markierten Karten-Felder ausfüllen. Das Bild ist Pflicht, Legende!", "error");
+        if (read.first) read.first.focus();
+        return;
+      }
+      read.card.gamertag = finalTag;
+      setBusy(cardSetupBtn, true, "Bild wird vorbereitet …", CARD_BTN);
+      prepareImage(read.card.file).then(function(prepared){
+        if (!prepared.blob && read.card.file.size > 9 * 1024 * 1024) {
+          setBusy(cardSetupBtn, false, "", CARD_BTN);
+          setErr("cardImage", "Das Bild ist größer als 9 MB und konnte auf diesem Gerät nicht verkleinert werden – bitte ein kleineres Bild auswählen (JPG oder PNG).");
+          showMsg("❌ Dein Karten-Bild ist zu groß – bitte ein kleineres Bild auswählen.", "error");
+          return;
+        }
+        setBusy(cardSetupBtn, true, "Spieler-Karte wird an Timo geschickt …", CARD_BTN);
+        sendCardRequest(read.card, session.email, prepared).then(function(res){
+          if (!(res.supa || res.mail)) {
+            setBusy(cardSetupBtn, false, "", CARD_BTN);
+            showMsg("❌ Deine Spieler-Karte konnte nicht an Timo geschickt werden – Internet prüfen und einfach nochmal tippen.", "error");
+            return;
+          }
+          finishCardSetup(finalTag, "wartet");
+        });
+      });
+    });
+  });
+
+  /* ---- Mit Google anmelden (Supabase Auth OAuth) ----
+     Ehrlich: Google muss in Supabase aktiviert sein
+     (Authentication -> Providers -> Google, mit Google-Client-ID).
+     Ist es das noch nicht, meldet Supabase einen Fehler - den
+     fangen wir vorher ab und zeigen eine verstaendliche Meldung,
+     statt den Spieler auf einer kaputten Fehlerseite landen zu
+     lassen. Nach dem Google-Login kommen die Tokens im Hash
+     zurueck (restoreFromHash) und die Spieler-Karte wird oben
+     im Konto nachtraeglich gemacht. */
+  var googleBtn = document.getElementById("googleBtn");
+  if (googleBtn) googleBtn.addEventListener("click", function(){
+    var label = document.getElementById("googleBtnLabel");
+    var url = SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" +
+      encodeURIComponent("https://bauen-kennen-wir-nicht.vercel.app/#anmelden");
+    googleBtn.disabled = true;
+    if (label) label.textContent = "Google wird geöffnet …";
+    showMsg("", "");
+    function fail(text){
+      googleBtn.disabled = false;
+      if (label) label.textContent = "Mit Google anmelden";
+      showMsg(text, "error");
+    }
+    fetch(url, { redirect: "manual" }).then(function(res){
+      if (res.type === "opaqueredirect" || res.status === 0 ||
+          (res.status >= 300 && res.status < 400)) {
+        window.location.href = url;
+        return;
+      }
+      return res.text().then(function(text){
+        var low = String(text || "").toLowerCase();
+        if (low.indexOf("not enabled") !== -1 ||
+            low.indexOf("unsupported provider") !== -1) {
+          fail("❌ Google-Anmeldung ist noch nicht freigeschaltet – Timo muss Google erst in Supabase aktivieren. Bis dahin geht Anmelden mit E-Mail wie bisher, Legende.");
+        } else {
+          fail("❌ Google-Anmeldung geht gerade nicht – bitte mit E-Mail anmelden oder es später nochmal versuchen.");
+        }
+      });
+    }).catch(function(){
+      fail("❌ Google-Anmeldung gerade nicht erreichbar – Internet prüfen oder einfach mit E-Mail anmelden.");
+    });
+  });
+
   /* ---- Abmelden ---- */
   logoutBtn.addEventListener("click", function(){
     var token = session && session.access_token;
@@ -6297,16 +7082,38 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     });
   }
 
-  /* Rückkehr aus der Bestätigungs-Mail: Tokens stehen im Hash. */
+  /* Rueckkehr aus Bestätigungs-Mail oder Google-Login: Tokens
+     (oder ein Fehler) stehen im Hash bzw. in der Adresse. */
   function restoreFromHash(){
     var hash = window.location.hash || "";
-    if (hash.indexOf("access_token=") === -1) return false;
     var params = {};
     hash.replace(/^#/, "").split("&").forEach(function(pair){
       var kv = pair.split("=");
       if (kv[0]) params[decodeURIComponent(kv[0])] =
         decodeURIComponent((kv[1] || "").replace(/\+/g, " "));
     });
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      if (!params.error && sp.get("error")) {
+        params.error = sp.get("error");
+        params.error_description = sp.get("error_description") || "";
+      }
+    } catch (e) {}
+    if (params.error || params.error_description) {
+      var desc = String(params.error_description || params.error || "").toLowerCase();
+      try { window.history.replaceState(null, "", "#anmelden"); } catch (e) {}
+      if (desc.indexOf("not enabled") !== -1 ||
+          desc.indexOf("unsupported provider") !== -1) {
+        showMsg("❌ Google-Anmeldung ist noch nicht freigeschaltet – Timo muss Google erst in Supabase aktivieren. Bis dahin geht Anmelden mit E-Mail wie bisher, Legende.", "error");
+      } else if (desc.indexOf("access_denied") !== -1 ||
+                 desc.indexOf("cancel") !== -1) {
+        showMsg("Google-Anmeldung abgebrochen – kein Problem, mit E-Mail geht es hier genauso weiter.", "info");
+      } else {
+        showMsg("❌ Die Anmeldung über den Link hat nicht geklappt – bitte hier mit E-Mail und Passwort anmelden oder Google nochmal versuchen.", "error");
+      }
+      return false;
+    }
+    if (hash.indexOf("access_token=") === -1) return false;
     if (!params.access_token) return false;
     var isRecovery = params.type === "recovery";
     try { window.history.replaceState(null, "", "#anmelden"); } catch (e) {}
@@ -6333,6 +7140,17 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         showMsg("🔑 Fast geschafft, " + session.gamertag +
           "! Setz jetzt unten dein neues Passwort.", "info");
         document.getElementById("newPassword").focus();
+      } else if (session.has_gamertag === false) {
+        var viaGoogle = user.app_metadata &&
+          user.app_metadata.provider === "google";
+        showMsg("🎉 " + (viaGoogle ? "Mit Google angemeldet" : "Angemeldet") +
+          " – willkommen in der GmbH! Jetzt noch unten Gamertag + Spieler-Karte machen. " +
+          "Timo bestätigt deine Karte, erst dann steht sie bei den Spielern.", "success");
+        var gi2 = document.getElementById("cardGamertag");
+        if (gi2) gi2.focus();
+      } else if (rosterMatch(session.gamertag)) {
+        showMsg("🎉 Willkommen in der GmbH, " + session.gamertag +
+          "! ✅ Deine vorhandene Spieler-Karte wurde erkannt – sie steht in deinem Profil.", "success");
       } else {
         showMsg("🎉 E-Mail bestätigt – willkommen in der GmbH, " + session.gamertag +
           "! Du bist angemeldet.", "success");
@@ -6443,8 +7261,28 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       note.textContent = "Das ist deine Karte aus der Spieler-Liste – geändert wird sie nur per Anfrage und erst nach Timos Ja.";
     } else {
       note.innerHTML = "Für deinen Gamertag gibt es noch keine eigene Spieler-Karte. " +
-        "Stell eine <a href=\"#anfrage\" style=\"color:var(--fire2);font-weight:600\">Anfrage</a> – " +
-        "sobald Timo dich annimmt, erscheint deine Karte hier und bei den Spielern.";
+        "Mach sie direkt bei <a href=\"#anmelden\" style=\"color:var(--fire2);font-weight:600\">Anmelden</a> in deinem Konto – " +
+        "sie wartet dann auf Timos Bestätigung und erscheint hier und bei den Spielern, sobald er Ja sagt.";
+      var myTag = me.gamertag;
+      fetch(SUPABASE_URL + "/rest/v1/anfragen?select=gamertag,status&gamertag=ilike." +
+          encodeURIComponent(String(myTag).replace(/[%_]/g, " ")),
+        { headers: { "apikey": SUPABASE_KEY } })
+        .then(function(r){ return r.ok ? r.json() : []; })
+        .then(function(rows){
+          if (!me || norm(me.gamertag) !== norm(myTag)) return;
+          var st = "";
+          (rows || []).forEach(function(r){
+            if (norm(r.gamertag) !== norm(myTag)) return;
+            if (r.status === "angenommen") st = "angenommen";
+            else if (r.status === "offen" && st !== "angenommen") st = "offen";
+          });
+          if (st === "offen")
+            note.textContent = "⏳ Deine Spieler-Karte wartet auf Timos Bestätigung. " +
+              "Erst nach seinem Ja steht sie hier und bei den Spielern – du musst nichts mehr machen.";
+          else if (st === "angenommen")
+            note.textContent = "✅ Timo hat deine Spieler-Karte angenommen – sie erscheint gleich hier und bei den Spielern. Seite einfach kurz neu laden.";
+        })
+        .catch(function(){});
     }
   }
 
