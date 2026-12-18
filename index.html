@@ -3709,14 +3709,14 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     </div>
 
     <div class="update-box">
-      <span class="update-version">Fortnite-Update v44.10</span>
-      <div class="countdown" role="timer" aria-label="Countdown bis zum Fortnite-Update v44.10 am Donnerstag, 17. Dezember 2026 um 10 Uhr">
+      <span class="update-version">Fortnite-Update v44.20</span>
+      <div class="countdown" role="timer" aria-label="Countdown bis zum Fortnite-Update v44.20 am Freitag, 8. Januar 2027 um 10 Uhr">
         <div class="cd-cell"><div class="cd-num" id="updDays">–</div><div class="cd-lbl">Tage</div></div>
         <div class="cd-cell"><div class="cd-num" id="updHours">–</div><div class="cd-lbl">Std.</div></div>
         <div class="cd-cell"><div class="cd-num" id="updMins">–</div><div class="cd-lbl">Min.</div></div>
         <div class="cd-cell"><div class="cd-num" id="updSecs">–</div><div class="cd-lbl">Sek.</div></div>
       </div>
-      <p class="update-note" id="updNote"><b>Donnerstag, 17. Dezember 2026, 10:00 Uhr</b> – geplant, Uhrzeit kann sich ändern. Sobald das Update da ist: droppen, looten, Aim an!</p>
+      <p class="update-note" id="updNote"><b>Freitag, 8. Januar 2027, 10:00 Uhr</b> – geplant, Uhrzeit kann sich ändern. Sobald das Update da ist: droppen, looten, Aim an!</p>
     </div>
   </section>
 
@@ -5079,14 +5079,14 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   });
 
 
-  /* ---- Countdown zum Fortnite-Update v44.10 ---- */
+  /* ---- Countdown zum Fortnite-Update v44.20 ---- */
   var updDays = document.getElementById("updDays");
   var updHours = document.getElementById("updHours");
   var updMins = document.getElementById("updMins");
   var updSecs = document.getElementById("updSecs");
   var updNote = document.getElementById("updNote");
   if (updDays && updHours && updMins && updSecs) {
-    var updTarget = new Date("2026-12-17T10:00:00+01:00").getTime();
+    var updTarget = new Date("2027-01-08T10:00:00+01:00").getTime();
     function updPad(n){ return (n < 10 ? "0" : "") + n; }
     var updTimer = null;
     function updateUpdateCountdown(){
@@ -5099,7 +5099,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         updSecs.textContent = "00";
         if (updNote && !updNote.dataset.done) {
           updNote.dataset.done = "1";
-          updNote.innerHTML = "<b>Update-Tag ist da!</b> v44.10 sollte jetzt live sein – droppen, looten, Aim an. Bauen? Kennen wir nicht!";
+          updNote.innerHTML = "<b>Update-Tag ist da!</b> v44.20 sollte jetzt live sein – droppen, looten, Aim an. Bauen? Kennen wir nicht!";
         }
         if (updTimer) { window.clearInterval(updTimer); updTimer = null; }
         return;
