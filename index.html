@@ -34,6 +34,23 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:clip}
   body{
+    /* Nur Grundfarbe: der Verlauf liegt in der fixen #bgScene-Ebene,
+       damit er beim Scrollen nicht staendig neu gemalt wird. */
+    background:#251307;
+    color:var(--text);
+    font-family:"Barlow",system-ui,sans-serif;
+    line-height:1.55;
+    overflow-x:clip;
+    min-height:100vh;
+  }
+  /* Canvas UEBER den Karten (z 4, unter Navi/Knoepfen): sonst verdecken
+     die deckenden Panels Sternschnuppen, Regen und Flammen fast ganz
+     und es bleibt nur ein stehendes Bild. Keine Klicks. */
+  #embers{position:fixed;top:0;left:0;width:100%;max-width:100vw;height:100lvh;pointer-events:none;z-index:4;opacity:.95}
+  /* ---- Hintergrund-Szene: Galaxie-Nebel, Logo-Wasserzeichen,
+     Storm-Wolken und Tag/Nacht-Licht. Alles fix hinter dem Inhalt
+     (z-index 0), keine Klicks, nur transform/opacity-Animationen. ---- */
+  #bgScene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
     background:
       radial-gradient(900px 520px at 12% -80px, rgba(139,92,246,.38), transparent 62%),
       radial-gradient(900px 520px at 88% -80px, rgba(34,211,238,.22), transparent 62%),
@@ -41,18 +58,7 @@
       radial-gradient(800px 500px at 88% 42%, rgba(255,61,0,.22), transparent 60%),
       radial-gradient(700px 500px at 8% 78%, rgba(255,140,0,.18), transparent 60%),
       radial-gradient(1100px 460px at 50% 112%, rgba(255,106,0,.22), transparent 66%),
-      linear-gradient(180deg,#371e0e 0%, #251307 36%, #1c0f06 100%);
-    color:var(--text);
-    font-family:"Barlow",system-ui,sans-serif;
-    line-height:1.55;
-    overflow-x:clip;
-    min-height:100vh;
-  }
-  #embers{position:fixed;top:0;left:0;width:100%;max-width:100vw;height:100%;pointer-events:none;z-index:1;opacity:.9}
-  /* ---- Hintergrund-Szene: Galaxie-Nebel, Logo-Wasserzeichen,
-     Storm-Wolken und Tag/Nacht-Licht. Alles fix hinter dem Inhalt
-     (z-index 0), keine Klicks, nur transform/opacity-Animationen. ---- */
-  #bgScene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+      linear-gradient(180deg,#371e0e 0%, #251307 36%, #1c0f06 100%);}
   #bgScene>*{position:absolute;pointer-events:none}
   .bg-nebula{
     inset:-14%;
@@ -64,38 +70,34 @@
       radial-gradient(30% 24% at 52% 46%, rgba(255,160,60,.12), transparent 70%);
     opacity:var(--nebula-op,.6);
     transition:opacity 2.5s ease;
-    animation:bgNebulaDrift 95s ease-in-out infinite alternate;
-    will-change:transform;
+    animation:bgNebulaDrift 34s ease-in-out infinite alternate;
   }
   @keyframes bgNebulaDrift{
-    from{transform:translate3d(-1.6%,-1%,0) scale(1)}
-    to{transform:translate3d(1.6%,1.4%,0) scale(1.05)}
+    from{transform:translate3d(-2.6%,-1.6%,0) scale(1)}
+    to{transform:translate3d(2.6%,2%,0) scale(1.07)}
   }
   .bg-watermark{
     width:min(84vmin,780px);aspect-ratio:1/1;object-fit:cover;border-radius:50%;
     left:50%;top:50%;transform:translate(-50%,-50%);
-    opacity:var(--wm-op,.075);mix-blend-mode:screen;
-    -webkit-mask-image:radial-gradient(circle,#000 50%,transparent 71%);
-    mask-image:radial-gradient(circle,#000 50%,transparent 71%);
+    opacity:var(--wm-op,.075);
     transition:opacity 2.5s ease;
   }
   .bg-cloud{
-    width:64vw;height:27vh;border-radius:50%;filter:blur(38px);
-    background:radial-gradient(ellipse at center, rgba(139,92,246,.36), rgba(109,40,217,.15) 55%, transparent 72%);
+    width:64vw;height:27vh;border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(139,92,246,.42), rgba(109,40,217,.18) 55%, transparent 72%);
     opacity:var(--cloud-op,.75);
     transition:opacity 2.5s ease;
-    will-change:transform;
   }
-  .bg-cloud.c1{top:-7%;left:-20%;animation:bgCloudDrift 115s ease-in-out infinite alternate}
-  .bg-cloud.c2{top:15%;right:-24%;width:56vw;height:23vh;animation:bgCloudDrift 145s ease-in-out infinite alternate-reverse}
-  .bg-cloud.c3{top:57%;left:-26%;width:58vw;height:24vh;opacity:calc(var(--cloud-op,.75)*.62);animation:bgCloudDrift 165s ease-in-out infinite alternate}
+  .bg-cloud.c1{top:-7%;left:-20%;animation:bgCloudDrift 28s ease-in-out infinite alternate}
+  .bg-cloud.c2{top:15%;right:-24%;width:56vw;height:23vh;animation:bgCloudDrift 40s ease-in-out infinite alternate-reverse}
+  .bg-cloud.c3{top:57%;left:-26%;width:58vw;height:24vh;opacity:calc(var(--cloud-op,.75)*.62);animation:bgCloudDrift 50s ease-in-out infinite alternate}
   @keyframes bgCloudDrift{
     from{transform:translate3d(0,0,0)}
-    to{transform:translate3d(11vw,2.2vh,0)}
+    to{transform:translate3d(22vw,3.5vh,0)}
   }
   .bg-daylight{inset:0;opacity:0;transition:opacity 2.5s ease}
   /* Tag: heller und waermer, weniger Sterne/Nebel */
-  html[data-daypart="day"]{--nebula-op:.34;--cloud-op:.45;--wm-op:.055}
+  html[data-daypart="day"]{--nebula-op:.34;--cloud-op:.45;--wm-op:.03}
   html[data-daypart="day"] .bg-daylight{
     opacity:1;
     background:
@@ -103,7 +105,7 @@
       linear-gradient(180deg, rgba(255,176,66,.20), rgba(255,122,26,.07) 44%, transparent 74%);
   }
   /* Daemmerung: Lila-Orange-Mix */
-  html[data-daypart="dusk"]{--nebula-op:.52;--cloud-op:.68;--wm-op:.07}
+  html[data-daypart="dusk"]{--nebula-op:.52;--cloud-op:.68;--wm-op:.04}
   html[data-daypart="dusk"] .bg-daylight{
     opacity:1;
     background:
@@ -111,7 +113,7 @@
       linear-gradient(180deg, rgba(109,40,217,.20), rgba(255,85,0,.08) 48%, transparent 76%);
   }
   /* Nacht: dunkler, Nebel/Wolken/Wasserzeichen am staerksten */
-  html[data-daypart="night"]{--nebula-op:.68;--cloud-op:.82;--wm-op:.085}
+  html[data-daypart="night"]{--nebula-op:.68;--cloud-op:.82;--wm-op:.05}
   html[data-daypart="night"] .bg-daylight{
     opacity:1;
     background:linear-gradient(180deg, rgba(9,5,34,.36), rgba(9,5,34,.14) 46%, transparent 78%);
@@ -120,10 +122,13 @@
   body.bg-paused #bgScene>*{animation-play-state:paused!important}
   @media (max-width:640px){
     .bg-watermark{width:min(112vmin,560px)}
-    .bg-cloud{filter:blur(27px)}
   }
   @media (prefers-reduced-motion:reduce){
-    #bgScene>*{animation:none!important;transition:none}
+    #bgScene>*{transition:none}
+    .bg-nebula{animation-duration:120s}
+    .bg-cloud.c1{animation-duration:130s}
+    .bg-cloud.c2{animation-duration:170s}
+    .bg-cloud.c3{animation-duration:210s}
   }
   .wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 20px}
 
@@ -5011,19 +5016,21 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
 
   /* ---- Hintergrund: Galaxie-Sterne, Feuer-Sternschnuppen, Feuerregen,
      Glut-Funken, Vulkan-Lava-Risse und Flammen am unteren Rand.
-     Alles auf einem Canvas hinter dem Inhalt (z-index 1), Teilchen fest
-     gedeckelt, ca. 30 Bilder/s, kein shadowBlur: flüssig auch auf
-     schwachen Handys. Pausiert bei verstecktem Tab und im Vollbild;
-     bei prefers-reduced-motion bleibt ein ruhiges, stehendes Bild.
+     Alles auf einem Canvas ueber den Karten (z-index 4, keine Klicks),
+     Teilchen fest gedeckelt, ca. 30 Bilder/s, kein shadowBlur/Filter:
+     flüssig auch auf schwachen Handys. Pausiert bei verstecktem Tab
+     und im (echten wie unechten) Spiel-Vollbild. Bei
+     prefers-reduced-motion laeuft alles nur langsamer und mit
+     weniger Teilchen weiter statt einzufrieren.
      Nebel, Storm-Wolken, Wasserzeichen und Tag/Nacht-Licht liegen als
      CSS-Ebene (#bgScene) darunter. */
   var canvas = document.getElementById("embers");
   var ctx = canvas.getContext("2d");
   var W = 0, H = 0, sparks = [], stars = [], meteors = [], rain = [], cracks = [], flames = [];
   var isSmall = window.innerWidth < 640;
-  var COUNT = reduceMotion ? 0 : (isSmall ? 12 : 18);
-  var RAIN_COUNT = reduceMotion ? 0 : (isSmall ? 10 : 16);
-  var STAR_COUNT = isSmall ? 55 : 95;
+  var COUNT = reduceMotion ? 6 : (isSmall ? 9 : 14);
+  var RAIN_COUNT = reduceMotion ? 5 : (isSmall ? 8 : 12);
+  var STAR_COUNT = reduceMotion ? 30 : (isSmall ? 42 : 70);
   var MAX_METEORS = isSmall ? 1 : 2;
   var starAlpha = 1; /* Tag/Nacht: tags weniger Sterne, nachts volle Kraft */
 
@@ -5033,8 +5040,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     if (document.documentElement.getAttribute("data-daypart") !== d){
       document.documentElement.setAttribute("data-daypart", d);
     }
-    starAlpha = d === "day" ? 0.38 : (d === "dusk" ? 0.72 : 1);
-    if (reduceMotion && W > 0) drawStill();
+    starAlpha = d === "day" ? 0.55 : (d === "dusk" ? 0.8 : 1);
   }
   updateDaypart();
   window.setInterval(updateDaypart, 60000);
@@ -5045,7 +5051,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   document.addEventListener("visibilitychange", syncBgPause);
   document.addEventListener("fullscreenchange", syncBgPause);
   var bgTime = 0;
-  var nextMeteorAt = 700;
+  var nextMeteorAt = 350;
 
   /* Vorgerechneter Glüh-Sprite für den Sternschnuppen-Kopf */
   var glowSprite = document.createElement("canvas");
@@ -5067,8 +5073,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       stars.push({
         x: Math.random() * W,
         y: Math.pow(Math.random(), 1.35) * H * 0.92,
-        r: 0.5 + Math.random() * 1.1,
-        base: 0.16 + Math.random() * 0.46,
+        r: 0.8 + Math.random() * 1.4,
+        base: 0.34 + Math.random() * 0.52,
         phase: Math.random() * Math.PI * 2,
         speed: 0.4 + Math.random() * 0.9,
         warm: Math.random() < 0.35
@@ -5135,12 +5141,12 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   /* Bewegte Flammenzungen am unteren Rand, Anzahl gedeckelt */
   function makeFlames(){
     flames = [];
-    var n = Math.max(14, Math.min(32, Math.round(W / 46)));
+    var n = Math.max(10, Math.min(22, Math.round(W / 56)));
     for (var i = 0; i < n; i++){
       flames.push({
         x: (i + 0.5) * (W / n) + (Math.random() - 0.5) * 14,
         w: (W / n) * (0.85 + Math.random() * 0.5),
-        h: 34 + Math.random() * 52,
+        h: 46 + Math.random() * 58,
         phase: Math.random() * Math.PI * 2,
         speed: 0.7 + Math.random() * 0.8
       });
@@ -5156,9 +5162,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   }
   function drawFlames(t){
     var passes = [
-      [1, "rgba(255,61,0,0.15)"],
-      [0.68, "rgba(255,122,26,0.19)"],
-      [0.4, "rgba(255,194,28,0.21)"]
+      [1, "rgba(255,61,0,0.24)"],
+      [0.68, "rgba(255,122,26,0.28)"],
+      [0.4, "rgba(255,194,28,0.30)"]
     ];
     for (var p = 0; p < passes.length; p++){
       ctx.fillStyle = passes[p][1];
@@ -5173,31 +5179,31 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       }
     }
   }
-  function drawStill(){
-    ctx.clearRect(0, 0, W, H);
-    drawStars(0);
-    drawVolcano(0);
-    drawFlames(0);
-  }
-  function resize(){
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+  function resize(force){
+    var iw = window.innerWidth, ih = window.innerHeight;
+    /* Handy-Adressleiste ein-/ausblenden aendert nur die Hoehe etwas:
+       dafuer NICHT neu aufbauen (ruckelt sonst bei jedem Scrollen). */
+    if (!force && W > 0 && Math.abs(iw - lastIw) < 2 && Math.abs(ih - lastIh) < 140) return;
+    lastIw = iw; lastIh = ih;
+    var scale = Math.min(1, 1100 / iw);
+    W = canvas.width = Math.round(iw * scale);
+    H = canvas.height = Math.round(ih * scale);
     makeStars();
     makeCracks();
     makeFlames();
-    if (reduceMotion) drawStill();
   }
+  var lastIw = 0, lastIh = 0;
   function spawn(seedY){
     return {
       x: Math.random() * W,
       y: seedY ? Math.random() * H : H + 12,
-      r: 0.8 + Math.random() * 2.4,
+      r: 1.4 + Math.random() * 2.6,
       vy: -(0.35 + Math.random() * 1.15),
       vx: (Math.random() - 0.5) * 0.55,
       sway: Math.random() * Math.PI * 2,
       swaySpeed: 0.008 + Math.random() * 0.02,
       hue: 18 + Math.random() * 28,
-      alpha: 0.35 + Math.random() * 0.6
+      alpha: 0.65 + Math.random() * 0.35
     };
   }
   /* Feuerregen: kleine Funken fallen von oben, kurze Schweife */
@@ -5208,8 +5214,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       r: 0.7 + Math.random() * 1.2,
       vy: 58 + Math.random() * 82,
       vx: (Math.random() - 0.5) * 34,
-      len: 11 + Math.random() * 17,
-      alpha: 0.28 + Math.random() * 0.38,
+      len: 16 + Math.random() * 18,
+      alpha: 0.55 + Math.random() * 0.4,
       hue: 20 + Math.random() * 24
     };
   }
@@ -5225,7 +5231,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       ctx.moveTo(r.x, r.y);
       ctx.lineTo(tailX, tailY);
       ctx.strokeStyle = "hsla(" + r.hue + ",100%,58%," + (r.alpha * 0.55).toFixed(3) + ")";
-      ctx.lineWidth = r.r;
+      ctx.lineWidth = r.r * 1.5;
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
@@ -5242,10 +5248,10 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       y: -30 + Math.random() * H * 0.38,
       vx: Math.cos(angle) * speed * dir,
       vy: Math.sin(angle) * speed,
-      len: 130 + Math.random() * 150,
+      len: 210 + Math.random() * 180,
       life: 0,
       maxLife: 1500 + Math.random() * 700,
-      size: 15 + Math.random() * 13,
+      size: 26 + Math.random() * 18,
       embers: []
     });
   }
@@ -5258,7 +5264,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     var ux = m.vx / speed, uy = m.vy / speed;
     var tailX = m.x - ux * m.len, tailY = m.y - uy * m.len;
     /* Feuerschweif in drei Lagen: breit und weich bis schmal und hell */
-    var layers = [[7, 0.10, "255,85,0"], [3.4, 0.28, "255,140,40"], [1.6, 0.75, "255,224,170"]];
+    var layers = [[11, 0.16, "255,85,0"], [5, 0.42, "255,140,40"], [2.2, 0.92, "255,224,170"]];
     ctx.lineCap = "round";
     for (var i = 0; i < layers.length; i++){
       var grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
@@ -5272,7 +5278,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       ctx.stroke();
     }
     /* Funken, die der Schweif abwirft */
-    if (Math.random() < 0.55 && m.embers.length < 22){
+    if (Math.random() < 0.4 && m.embers.length < 10){
       m.embers.push({
         x: m.x - ux * Math.random() * m.len * 0.5,
         y: m.y - uy * Math.random() * m.len * 0.5,
@@ -5299,18 +5305,23 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     ctx.drawImage(glowSprite, m.x - s / 2, m.y - s / 2, s, s);
     ctx.globalAlpha = 1;
     ctx.beginPath();
-    ctx.arc(m.x, m.y, 2.1, 0, Math.PI * 2);
+    ctx.arc(m.x, m.y, 3, 0, Math.PI * 2);
     ctx.fillStyle = "rgba(255,250,235," + (0.95 * alpha).toFixed(3) + ")";
     ctx.fill();
     return m.life < m.maxLife && m.x > -m.len - 60 && m.x < W + m.len + 60 && m.y < H + 80;
   }
-  var lastEmberTs = 0;
+  var lastEmberTs = 0, bgFrame = 0, bgGameFs = false;
   function tick(ts){
     requestAnimationFrame(tick);
-    if (document.hidden || document.fullscreenElement){ lastEmberTs = ts || 0; return; }
+    if ((bgFrame++ & 15) === 0)
+      bgGameFs = !!document.querySelector(".kk-fs,.sh-fs,.zb-fs");
+    if (document.hidden || document.fullscreenElement || bgGameFs){ lastEmberTs = ts || 0; return; }
     if (!ts) return;
-    var dt = lastEmberTs ? ts - lastEmberTs : 16;
-    if (dt < 28) return; /* ca. 30 Bilder/s reichen fuer den Hintergrund */
+    /* Erster Frame: dt gross genug, sonst bleibt lastEmberTs 0 und
+       die dt-Pruefung unten wuerde jeden Frame verwerfen (Canvas bliebe
+       fuer immer leer - genau der "nur ein Bild"-Fehler). */
+    var dt = lastEmberTs ? ts - lastEmberTs : 50;
+    if (dt < (reduceMotion ? 48 : 28)) return; /* ca. 30 Bilder/s reichen */
     dt = Math.min(dt, 50);
     lastEmberTs = ts;
     bgTime += dt;
@@ -5321,7 +5332,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     drawFlames(bgTime);
     if (bgTime >= nextMeteorAt && meteors.length < MAX_METEORS){
       spawnMeteor();
-      nextMeteorAt = bgTime + 2400 + Math.random() * 3100;
+      nextMeteorAt = bgTime + (reduceMotion ? 6000 + Math.random() * 4000 : 1700 + Math.random() * 2200);
     }
     for (var k = meteors.length - 1; k >= 0; k--){
       if (!drawMeteor(meteors[k], dt)) meteors.splice(k, 1);
@@ -5340,7 +5351,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       ctx.fill();
     }
   }
-  resize();
+  resize(true);
   var resizeQueued = false;
   window.addEventListener("resize", function(){
     if (resizeQueued) return;
@@ -5397,7 +5408,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       s.r = 1.2 + Math.random() * 2.4;
       sparks.push(s);
     }
-    if (sparks.length > 44) sparks.splice(0, sparks.length - 44);
+    if (sparks.length > 26) sparks.splice(0, sparks.length - 26);
   }
 
   var copyBtn = document.getElementById("copyBtn");
