@@ -1447,6 +1447,7 @@
   .bp-btn:hover{transform:translateY(-1px);color:#ffd9a8;background:rgba(255,106,0,.2)}
   .bp-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .bp-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+  #bpRetry[hidden]{display:none!important}
   .bp-btn-claim{
     color:#fff8f0;border-color:rgba(255,220,150,.8);
     background:linear-gradient(180deg,#ffb347,#ff6a00 60%,#e63e00);
@@ -3460,6 +3461,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         </div>
 
         <p class="bp-msg" id="bpMsg" role="status" aria-live="polite"></p>
+        <p class="bp-clear-row"><button class="bp-btn bp-btn-claim" id="bpRetry" type="button" hidden>🔄 Speichern nochmal versuchen</button></p>
         <div class="bp-controls">
           <label for="bpPage">Stufen
             <select id="bpPage" aria-label="Battle-Pass-Stufen auswählen"></select>
@@ -8138,6 +8140,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var SUPABASE_KEY = "sb_publishable_1aZM03D2XlDUHRcbnqrWLw_0JLfOaSI";
   var publicCards = {}; /* norm(Gamertag) -> Zeile aus karten */
   var syncing = false, syncAgain = false, syncForce = false;
+  var syncGen = 0, selGen = 0, fetchPending = false;
+  var firstFetchDone = false, mergeBeforeSync = false, pendingSelMsg = false;
+  var retryBtn = document.getElementById("bpRetry");
   var syncTimer = null, fetchSeq = 0, cardsFetch = null, lastSyncSig = "";
   var TYPES = [
     { key: "rahmen", label: "Rahmen" },
@@ -8358,6 +8363,10 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       .replace(/ö/g, "oe").replace(/ü/g, "ue")
       .replace(/[^a-z0-9]/g, "");
   }
+  /* Karten-Abgleich: "Weißbrot420" und "Weisbrot420" sind dieselbe
+     Karte (ß/ss und Gross/Klein egal), sonst landen Belohnungen
+     auf einer Zeile, die zur Karte nicht gefunden wird. */
+  function cardKey(s){ return norm(s).replace(/ss/g, "s"); }
   function rewardById(id){
     for (var i = 0; i < REWARDS.length; i++) {
       if (REWARDS[i].id === id) return REWARDS[i];
@@ -8386,8 +8395,10 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     if (raw.equipped) {
       TYPES.forEach(function(t){
         var r = rewardById(raw.equipped[t.key]);
-        if (r && r.type === t.key && d.claimed.indexOf(r.id) !== -1) {
+        if (r && r.type === t.key &&
+            (d.claimed.indexOf(r.id) !== -1 || d.xp >= r.xp)) {
           d.equipped[t.key] = r.id;
+          if (d.claimed.indexOf(r.id) === -1) d.claimed.push(r.id);
         }
       });
     }
@@ -8412,7 +8423,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   }
   function saveData(selChanged){
     if (!me || !data) return;
-    if (selChanged) data.selDirty = true;
+    if (selChanged) { data.selDirty = true; selGen++; pendingSelMsg = true; }
     saveLocal();
     queueSync();
   }
@@ -8421,7 +8432,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   function canonicalTag(){
     var heads = document.querySelectorAll("#spieler .skin-card h3");
     for (var i = 0; i < heads.length; i++) {
-      if (norm(heads[i].textContent) === norm(me)) {
+      if (cardKey(heads[i].textContent) === cardKey(me)) {
         return heads[i].textContent.trim();
       }
     }
@@ -8461,8 +8472,15 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   }
   function accessToken(){
     try {
-      var s = JSON.parse(window.localStorage.getItem(LOGIN_KEY) || "null");
-      return (s && s.access_token) || "";
+      var raw = window.localStorage.getItem(LOGIN_KEY) ||
+        window.sessionStorage.getItem(LOGIN_KEY);
+      var s = JSON.parse(raw || "null");
+      if (!s || !s.access_token) return "";
+      /* Abgelaufener Token wuerde von Supabase mit 401 abgelehnt,
+         obwohl das Speichern auch ohne Token erlaubt ist. */
+      if (s.expires_at &&
+          s.expires_at < Math.floor(Date.now() / 1000) + 30) return "";
+      return s.access_token;
     } catch (e) { return ""; }
   }
   function kartenRequest(path, method, body){
@@ -8481,7 +8499,12 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       return res.text().then(function(text){
         var out = null;
         try { out = text ? JSON.parse(text) : null; } catch (e) {}
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) {
+          var err = new Error((out && (out.message || out.hint)) ||
+            ("HTTP " + res.status));
+          err.status = res.status;
+          throw err;
+        }
         return out;
       });
     });
@@ -8502,22 +8525,39 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     }
     syncing = true; syncAgain = false; syncForce = false;
     var tag = me;
+    var attemptSelGen = selGen, attemptXp = data.xp;
     kartenRequest("/rest/v1/karten?on_conflict=gamertag", "POST", row)
     .then(function(out){
       var saved = (Array.isArray(out) && out[0]) ? out[0] : row;
       saved.xp = Math.max(0, Math.floor(Number(saved.xp) || 0));
-      publicCards[norm(saved.gamertag)] = saved;
+      publicCards[cardKey(saved.gamertag)] = saved;
+      syncGen++;
+      if (retryBtn) retryBtn.hidden = true;
       lastSyncSig = rowSig(saved);
       if (me === tag && data) {
         data.syncedXp = saved.xp;
         if (rowSig(currentRow()) === lastSyncSig) data.selDirty = false;
         saveLocal();
+        if (pendingSelMsg && !data.selDirty) {
+          pendingSelMsg = false;
+          setMsg("✅ Gespeichert! Deine Auswahl ist jetzt auf deiner " +
+            "Spieler-Karte drauf – für alle Besucher sichtbar.");
+        }
       }
-    }).catch(function(){
+    }).catch(function(err){
       if (me === tag) {
-        setMsg("Deine Auswahl ist hier drauf, aber noch nicht für alle " +
-          "gespeichert. Internet prüfen – Deadpool versucht es gleich " +
-          "automatisch nochmal.");
+        setMsg("⚠️ Deine Auswahl ist hier drauf, aber noch nicht für " +
+          "alle gespeichert (" + (err && err.message ? err.message :
+          "kein Internet?") + "). Tipp auf „Speichern nochmal " +
+          "versuchen“ – Deadpool versucht es auch automatisch nochmal.");
+        if (retryBtn) {
+          retryBtn.hidden = false;
+          /* Nur wenn der Spieler gerade selbst etwas angelegt hat:
+             zur Meldung scrollen, damit er den Fehler auch sieht. */
+          if (pendingSelMsg) {
+            retryBtn.scrollIntoView({ block: "center", behavior: "smooth" });
+          }
+        }
       }
       if (!syncTimer) {
         syncTimer = window.setTimeout(function(){
@@ -8526,34 +8566,63 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       }
     }).then(function(){
       syncing = false;
-      if (syncAgain || (me === tag && data &&
-          (data.selDirty || data.xp !== data.syncedXp))) {
+      /* Nur sofort nochmal, wenn sich waehrend des Speicherns etwas
+         geaendert hat. Sonst wuerde ein Fehler endlos neu versuchen;
+         dafuer gibt es den Retry-Knopf + Automatik nach 20 Sekunden. */
+      if (me === tag && data &&
+          (selGen !== attemptSelGen || data.xp !== attemptXp)) {
         var f = syncForce; syncAgain = false; syncForce = false;
         queueSync(f);
       } else {
         applyToCards();
+        if (fetchPending && !cardsFetch) {
+          fetchPending = false;
+          fetchCards();
+        }
       }
     });
   }
+  if (retryBtn) retryBtn.addEventListener("click", function(){
+    retryBtn.hidden = true;
+    setMsg("Speichere deine Auswahl für alle …");
+    queueSync(true);
+  });
   function fetchCards(){
+    if (syncing) { fetchPending = true; return; }
     var seq = ++fetchSeq;
     var tag = me;
+    var genAtStart = syncGen, selAtStart = selGen;
     var req = kartenRequest(
       "/rest/v1/karten?select=gamertag,rahmen,effekt,abzeichen,xp", "GET")
     .then(function(rows){
       if (seq !== fetchSeq) return;
+      if (genAtStart !== syncGen || selAtStart !== selGen) {
+        /* Waehrend des Abrufs wurde hier etwas angelegt/gespeichert:
+           diese Antwort ist veraltet und darf die frische Auswahl
+           (und XP) nicht ueberschreiben. Erst zusammenfuehren,
+           dann speichern. */
+        if (!firstFetchDone) mergeBeforeSync = true;
+        else if (tag && me === tag && data &&
+            (data.selDirty || data.xp !== data.syncedXp)) queueSync(true);
+        else applyToCards();
+        return;
+      }
       publicCards = {};
       (Array.isArray(rows) ? rows : []).forEach(function(row){
         if (!row || !row.gamertag) return;
         row.xp = Math.max(0, Math.floor(Number(row.xp) || 0));
-        var k = norm(row.gamertag);
+        var k = cardKey(row.gamertag);
         if (!publicCards[k] || row.xp >= publicCards[k].xp) {
           publicCards[k] = row;
         }
       });
-      if (!tag || me !== tag || !data) { applyToCards(); return; }
-      var row = publicCards[norm(tag)];
-      if (!row) { applyToCards(); queueSync(true); return; }
+      if (!tag || me !== tag || !data) {
+        firstFetchDone = true; applyToCards(); return;
+      }
+      var row = publicCards[cardKey(tag)];
+      if (!row) {
+        firstFetchDone = true; applyToCards(); queueSync(true); return;
+      }
       var before = data.xp + "|" + data.equipped.rahmen + "|" +
         data.equipped.effekt + "|" + data.equipped.abzeichen + "|" +
         data.rank + "|" + JSON.stringify(data.profile) + "|" +
@@ -8566,7 +8635,16 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           effekt: serverSel.effekt, abzeichen: serverSel.abzeichen };
         data.rank = serverSel.rank;
         data.profile = serverSel.profile;
+      } else if (!firstFetchDone) {
+        TYPES.forEach(function(t){
+          if (!data.equipped[t.key] && serverSel[t.key]) {
+            data.equipped[t.key] = serverSel[t.key];
+          }
+        });
+        if (!data.rank) data.rank = serverSel.rank;
+        if (!hasProfile(data.profile)) data.profile = serverSel.profile;
       }
+      firstFetchDone = true;
       data.xp = mergedXp;
       data.syncedXp = row.xp;
       TYPES.forEach(function(t){
@@ -8602,7 +8680,10 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       }
     }).then(function(){
       if (cardsFetch === req) cardsFetch = null;
-      if (syncAgain) {
+      if (mergeBeforeSync) {
+        mergeBeforeSync = false; syncAgain = false; syncForce = false;
+        fetchCards();
+      } else if (syncAgain) {
         var f = syncForce; syncAgain = false; syncForce = false;
         queueSync(f);
       }
@@ -8780,9 +8861,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       }
       var h = cards[i].querySelector("h3");
       if (!h) continue;
-      var own = !!(me && data && norm(h.textContent) === norm(me));
+      var own = !!(me && data && cardKey(h.textContent) === cardKey(me));
       if (own) found = true;
-      var row = publicCards[norm(h.textContent)];
+      var row = publicCards[cardKey(h.textContent)];
       var xp = own ? data.xp : (row ? row.xp : 0);
       var sel;
       if (own) {
@@ -9063,6 +9144,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     abzeichen: document.getElementById("ceAbzeichen")
   };
   var editorFor = "", editorDirty = false, editorHasCard = false;
+  var ceTouched = {}; /* welche Editor-Felder der Spieler angefasst hat */
   function ceSetMsg(text, kind){
     if (!ceMsg) return;
     ceMsg.hidden = !text;
@@ -9122,7 +9204,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     var loggedIn = !!(me && data);
     ceLocked.hidden = loggedIn;
     ceForm.hidden = !loggedIn;
-    if (!loggedIn) { editorFor = ""; editorDirty = false; return; }
+    if (!loggedIn) {
+      editorFor = ""; editorDirty = false; ceTouched = {}; return;
+    }
     var saveBtn = document.getElementById("ceSave");
     if (saveBtn) saveBtn.disabled = !hasRealCard;
     if (ceIntro) {
@@ -9136,8 +9220,19 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           "Spieler-Karte \u2013 erst muss Timo deine Karte annehmen, dann " +
           "kannst du sie hier frei selbst gestalten.";
     }
-    if (editorDirty && editorFor === norm(me)) return;
+    if (editorDirty && editorFor === norm(me)) {
+      /* Nicht angefasste Rang-/Belohnungs-Felder frisch fuellen,
+         damit Speichern nichts mit alten Werten ueberschreibt,
+         was inzwischen im Battle-Pass-Menue angelegt wurde. */
+      if (!ceTouched.ceRank) fillRankSelect(ceFields.rank);
+      TYPES.forEach(function(t){
+        var sel = ceFields[t.key];
+        if (sel && !ceTouched[sel.id]) fillRewardSelect(sel, t.key);
+      });
+      return;
+    }
     editorFor = norm(me);
+    ceTouched = {};
     var p = data.profile || {};
     var stilInList = ["Legend\u00E4r \u2013 Gold & Feuer",
       "Episch \u2013 Storm-Lila", "Selten \u2013 Loot-Cyan",
@@ -9160,8 +9255,14 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     fillRewardSelect(ceFields.abzeichen, "abzeichen");
   }
   if (ceForm) {
-    ceForm.addEventListener("input", function(){ editorDirty = true; });
-    ceForm.addEventListener("change", function(){ editorDirty = true; });
+    ceForm.addEventListener("input", function(ev){
+      editorDirty = true;
+      if (ev.target && ev.target.id) ceTouched[ev.target.id] = true;
+    });
+    ceForm.addEventListener("change", function(ev){
+      editorDirty = true;
+      if (ev.target && ev.target.id) ceTouched[ev.target.id] = true;
+    });
     ceForm.addEventListener("submit", function(ev){
       ev.preventDefault();
       if (!me || !data) return;
@@ -9171,13 +9272,27 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           "error");
         return;
       }
+      var curProfile = data.profile || {};
+      var stilValue = ceTouched.ceStilCustom
+        ? ((ceFields.stilCustom && ceFields.stilCustom.value.trim()) ||
+           (ceTouched.ceStil && ceFields.stil ? ceFields.stil.value : ""))
+        : ceTouched.ceStil
+          ? (ceFields.stil ? ceFields.stil.value : "")
+          : (curProfile.stil || "");
       var profile = cleanProfile({
-        stil: (ceFields.stilCustom && ceFields.stilCustom.value.trim()) ||
-              (ceFields.stil ? ceFields.stil.value : ""),
-        rolle: ceFields.rolle ? ceFields.rolle.value : "",
-        plattform: ceFields.plattform ? ceFields.plattform.value : "",
-        staerke: ceFields.staerke ? ceFields.staerke.value : "",
-        bauen: ceFields.bauen ? ceFields.bauen.value : ""
+        stil: stilValue,
+        rolle: ceTouched.ceRolle
+          ? (ceFields.rolle ? ceFields.rolle.value : "")
+          : (curProfile.rolle || ""),
+        plattform: ceTouched.cePlattform
+          ? (ceFields.plattform ? ceFields.plattform.value : "")
+          : (curProfile.plattform || ""),
+        staerke: ceTouched.ceStaerke
+          ? (ceFields.staerke ? ceFields.staerke.value : "")
+          : (curProfile.staerke || ""),
+        bauen: ceTouched.ceBauen
+          ? (ceFields.bauen ? ceFields.bauen.value : "")
+          : (curProfile.bauen || "")
       });
       var rawTexts = [profile.stil, profile.rolle, profile.plattform,
                       profile.staerke, profile.bauen,
@@ -9189,7 +9304,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           "ge\u00E4ndert.", "error");
         return;
       }
-      var rankId = ceFields.rank ? ceFields.rank.value : "";
+      var rankId = ceTouched.ceRank
+        ? (ceFields.rank ? ceFields.rank.value : "")
+        : (data.rank || "");
       if (rankId && !rankUnlocked(rankById(rankId), data.xp)) {
         ceSetMsg("\uD83D\uDD12 Dieser Rang ist noch gesperrt \u2013 " +
           "schalte ihn erst per Level frei.", "error");
@@ -9199,12 +9316,13 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       data.rank = rankId || null;
       ["rahmen", "effekt", "abzeichen"].forEach(function(type){
         var sel = ceFields[type];
-        if (!sel || sel.disabled) return;
+        if (!sel || sel.disabled || !ceTouched[sel.id]) return;
         var r = sel.value ? rewardById(sel.value) : null;
         data.equipped[type] =
           (r && r.type === type && isClaimed(r)) ? r.id : null;
       });
       editorDirty = false;
+      ceTouched = {};
       saveData(true);
       render();
       bpFanfare();
@@ -9218,6 +9336,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       if (!me || !data || !editorHasCard) return;
       data.profile = {};
       editorDirty = false;
+      ceTouched = {};
       saveData(true);
       render();
       ceSetMsg("Deine Karte ist wieder im Original-Zustand \u2013 " +
@@ -9317,7 +9436,12 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   }
 
   function claim(r){
-    if (!data || isClaimed(r) || data.xp < r.xp) return;
+    if (!data || isClaimed(r)) return;
+    if (data.xp < r.xp) {
+      setMsg("🔒 " + r.name + " ist noch gesperrt – dir fehlen " +
+        (r.xp - data.xp).toLocaleString("de-DE") + " XP.");
+      return;
+    }
     data.claimed.push(r.id);
     saveData();
     render();
@@ -9325,12 +9449,21 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     setMsg("Abgeholt: " + r.name + "! Tipp auf „Auf Karte legen“, wenn es drauf soll.");
   }
   function equip(r){
-    if (!data || !isClaimed(r)) return;
+    if (!data) return;
+    if (!isClaimed(r)) {
+      if (data.xp >= r.xp) data.claimed.push(r.id);
+      else {
+        setMsg("🔒 " + r.name + " ist noch gesperrt – dir fehlen " +
+          (r.xp - data.xp).toLocaleString("de-DE") + " XP.");
+        return;
+      }
+    }
     data.equipped[r.type] = r.id;
     saveData(true);
     render();
     celebrate(r, "🔥 Jetzt auf deiner Karte!");
-    setMsg(r.name + " ist jetzt auf deiner Karte und für alle sichtbar. Wegmachen geht hier im Menü.");
+    setMsg(r.name + " ist jetzt auf deiner Karte drauf und wird für " +
+      "alle gespeichert … Wegmachen geht hier im Menü.");
   }
   function unequip(type){
     if (!data || !data.equipped[type]) return;
