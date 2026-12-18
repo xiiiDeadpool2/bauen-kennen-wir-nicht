@@ -1959,7 +1959,7 @@
   .gm-box{max-width:920px;margin:0 auto;border:2px solid rgba(255,194,28,.65);border-radius:26px;padding:26px 22px 22px;background:radial-gradient(560px 260px at 15% 0%,rgba(255,90,0,.24),transparent 62%),radial-gradient(560px 260px at 85% 0%,rgba(34,211,238,.18),transparent 62%),linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 0 52px rgba(255,140,0,.22)}
   .gm-sign{text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-size:1rem}
   .gm-sign b{color:#fff3e2}
-  .gm-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .gm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
   .gm-card{border:1px solid var(--line);border-radius:20px;padding:24px 22px;text-align:center;background:rgba(10,5,3,.5);display:flex;flex-direction:column;align-items:center}
   .gm-card.arena{border-color:rgba(34,211,238,.5)}
   .gm-tag{padding:3px 13px;border-radius:999px;border:1px solid rgba(255,180,90,.55);color:var(--gold);font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
@@ -1981,7 +1981,8 @@
   .gm-foot .gm-note b{color:var(--gold)}
   a.sh-small-btn{display:inline-flex;align-items:center;text-decoration:none}
   .gm-kicker{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-size:.92rem;margin-bottom:8px}
-  @media (max-width:640px){#spiele{scroll-margin-top:300px}.gm-grid{grid-template-columns:1fr}.gm-box{padding:22px 14px 18px}}
+  @media (max-width:900px){.gm-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){#spiele{scroll-margin-top:300px}.gm-box{padding:22px 14px 18px}}
 
   /* ---- Bereiche: Start / Spieler / Spielhalle / Freunde / Nachrichten (Test) ---- */
   html[data-aktiv="start"] [data-bereich]:not([data-bereich~="start"]),
@@ -2071,9 +2072,89 @@
     h1,.sec-head h2,.arena .big,.clip-empty h3,.lobby-status h2,.gm-card h3,.bereich-karte h3,
     h1 .fire-text,.sec-head h2 .fire-text,.stat .num,.vr-count,.sec-head .rule{animation:none}
   }
+
+  /* ---- Keks-Klicker: Spiel 3 in der Null-Bau-Spielhalle ---- */
+  #klicker{scroll-margin-top:130px}
+  .kk-box{max-width:1040px;margin:0 auto;border:2px solid rgba(255,194,28,.6);border-radius:26px;padding:24px;background:radial-gradient(620px 320px at 18% 0%,rgba(255,90,0,.28),transparent 62%),radial-gradient(560px 320px at 88% 8%,rgba(139,92,246,.22),transparent 62%),linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 0 52px rgba(255,140,0,.24)}
+  .kk-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .kk-top .gm-kicker{margin:0}
+  .kk-sound{min-height:44px}
+  .kk-layout{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:18px;align-items:start}
+  .kk-stage-panel,.kk-up-panel,.kk-rank-panel,.kk-help-panel{border:1px solid var(--line);border-radius:20px;background:rgba(10,5,3,.5);padding:20px}
+  .kk-stage{position:relative;min-height:340px;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 46%,rgba(255,140,0,.28),rgba(255,61,0,.08) 42%,transparent 68%),radial-gradient(circle at 18% 82%,rgba(139,92,246,.2),transparent 42%)}
+  .kk-stage::before,.kk-stage::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .kk-stage::before{width:310px;height:310px;border:2px dashed rgba(255,194,28,.34);animation:kkSpin 18s linear infinite}
+  .kk-stage::after{width:258px;height:258px;background:conic-gradient(from 0deg,transparent,rgba(255,106,0,.34),transparent 28%,rgba(255,194,28,.28),transparent 55%,rgba(255,61,0,.3),transparent 82%);filter:blur(14px);animation:kkSpin 7s linear infinite reverse}
+  @keyframes kkSpin{to{transform:rotate(360deg)}}
+  .kk-cookie-wrap{position:relative;z-index:2;animation:kkFloat 2.6s ease-in-out infinite}
+  @keyframes kkFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}
+  .kk-cookie{position:relative;width:min(272px,68vw);aspect-ratio:1;border-radius:50%;border:5px solid #7c2d12;cursor:pointer;color:#431407;background:radial-gradient(circle at 34% 28%,#fbbf24 0 8%,transparent 24%),radial-gradient(circle at 68% 72%,rgba(124,45,18,.5),transparent 34%),radial-gradient(circle at 50% 45%,#f59e0b 0%,#d97706 45%,#92400e 78%,#78350f 100%);box-shadow:0 24px 46px rgba(0,0,0,.58),0 0 0 9px rgba(255,106,0,.12),0 0 58px rgba(255,106,0,.62),inset 0 -18px 28px rgba(69,26,3,.55),inset 0 14px 24px rgba(255,237,213,.38);animation:kkPulse 1.8s ease-in-out infinite;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+  .kk-cookie:hover{filter:brightness(1.06)}
+  .kk-cookie:focus-visible{outline:4px solid var(--gold);outline-offset:6px}
+  .kk-cookie.squash{animation:kkSquash .3s ease}
+  @keyframes kkPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  @keyframes kkSquash{0%{transform:scale(1,1)}35%{transform:scale(1.13,.82) rotate(-2deg)}65%{transform:scale(.94,1.1) rotate(1.5deg)}100%{transform:scale(1,1)}}
+  .kk-chip{position:absolute;width:34px;height:27px;border-radius:48% 52% 55% 45%;background:radial-gradient(circle at 35% 30%,#7c2d12,#2a0d04 72%);box-shadow:inset 0 3px 5px rgba(255,237,213,.22),0 3px 5px rgba(0,0,0,.32);pointer-events:none}
+  .kk-face{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-family:"Anton",sans-serif;font-size:clamp(1.05rem,4vw,1.35rem);letter-spacing:.06em;text-transform:uppercase;color:#fff7ed;text-shadow:0 3px 0 rgba(69,26,3,.75),0 0 18px rgba(255,61,0,.8);pointer-events:none;white-space:nowrap}
+  .kk-fx{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+  .kk-plus{position:absolute;transform:translate(-50%,-50%);font-family:"Anton",sans-serif;font-size:clamp(1.35rem,5vw,2rem);color:#ffe9b0;text-shadow:0 3px 0 rgba(0,0,0,.65),0 0 18px rgba(255,140,0,.9);animation:kkRise .9s ease-out forwards;white-space:nowrap}
+  @keyframes kkRise{to{transform:translate(-50%,-190%) rotate(-4deg);opacity:0}}
+  .kk-crumb{position:absolute;width:9px;height:9px;border-radius:35% 65% 55% 45%;background:var(--c,#f59e0b);box-shadow:0 0 12px rgba(255,140,0,.85);animation:kkCrumb .78s ease-out forwards}
+  @keyframes kkCrumb{to{transform:translate(var(--x),var(--y)) rotate(260deg) scale(.35);opacity:0}}
+  .kk-golden{position:absolute;z-index:5;width:82px;height:82px;border-radius:50%;border:4px solid #fef3c7;cursor:pointer;background:radial-gradient(circle at 35% 28%,#fff7cc,#facc15 42%,#d97706 82%);box-shadow:0 0 0 7px rgba(250,204,21,.18),0 0 44px rgba(250,204,21,.95),inset 0 -10px 18px rgba(146,64,14,.5);font-size:2rem;animation:kkGold .72s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent}
+  .kk-golden[hidden]{display:none}
+  .kk-golden:focus-visible{outline:4px solid #fff7cc;outline-offset:4px}
+  @keyframes kkGold{from{transform:scale(.92) rotate(-8deg)}to{transform:scale(1.1) rotate(8deg)}}
+  .kk-count{text-align:center;margin-top:16px}
+  .kk-count-num{font-family:"Anton",sans-serif;font-size:clamp(2.5rem,8vw,4.2rem);line-height:1;color:#ffe9b0;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 34px rgba(255,140,0,.65);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .kk-count-lbl{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fire2);margin-top:5px}
+  .kk-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .kk-stat{border:1px solid rgba(255,140,40,.38);border-radius:14px;padding:11px 8px;text-align:center;background:rgba(26,13,7,.68)}
+  .kk-stat b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:1.28rem;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .kk-stat span{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.09em;text-transform:uppercase;font-size:.86rem;color:var(--muted)}
+  .kk-msg{min-height:3.1em;margin-top:14px;text-align:center;font-weight:600;color:#ffd9a8}
+  .kk-rebirth{margin-top:16px;border:1px solid rgba(167,139,250,.62);border-radius:18px;padding:17px;background:radial-gradient(360px 160px at 50% 0%,rgba(139,92,246,.34),transparent 68%),rgba(26,13,7,.72);text-align:center}
+  .kk-rebirth h3,.kk-up-panel h3,.kk-rank-panel h3,.kk-help-panel h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.06em;text-transform:uppercase}
+  .kk-rebirth h3 span,.kk-up-panel h3 span,.kk-rank-panel h3 span{color:var(--fire2)}
+  .kk-rebirth p,.kk-help-panel p{color:var(--muted);font-size:.96rem;margin-top:7px}
+  .kk-rebirth p b,.kk-help-panel p b{color:var(--gold)}
+  .kk-rebirth-btn{width:100%;margin-top:14px;justify-content:center}
+  .kk-rebirth-btn[disabled]{opacity:.48;cursor:not-allowed;filter:grayscale(.55)}
+  .kk-confirm{margin-top:14px;border:1px dashed rgba(255,194,28,.65);border-radius:14px;padding:14px;background:rgba(10,5,3,.68);text-align:left}
+  .kk-confirm[hidden]{display:none}
+  .kk-confirm p{margin:0;color:#ffe9b0}
+  .kk-confirm .sh-controls{justify-content:flex-start}
+  .kk-up-head{display:flex;flex-wrap:wrap;gap:8px;align-items:end;justify-content:space-between;margin-bottom:14px}
+  .kk-up-head p{color:var(--dim);font-size:.92rem}
+  .kk-upgrades{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kk-up{display:grid;grid-template-columns:48px minmax(0,1fr);gap:11px;align-items:center;width:100%;min-height:92px;padding:12px;border-radius:16px;border:1px solid rgba(255,194,28,.58);background:linear-gradient(180deg,rgba(58,28,8,.88),rgba(26,13,7,.9));color:var(--text);text-align:left;cursor:pointer;box-shadow:0 0 18px rgba(255,140,0,.16);transition:transform .13s ease,border-color .13s ease,filter .13s ease;-webkit-tap-highlight-color:transparent}
+  .kk-up:hover:not([disabled]){transform:translateY(-2px);border-color:rgba(255,220,130,.95);filter:brightness(1.08)}
+  .kk-up:active:not([disabled]){transform:scale(.98)}
+  .kk-up:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .kk-up[disabled]{opacity:.46;filter:grayscale(.72);cursor:not-allowed;box-shadow:none}
+  .kk-up-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.65rem;background:radial-gradient(circle at 50% 32%,rgba(255,194,28,.38),rgba(255,85,0,.14));border:1px solid rgba(255,180,90,.5)}
+  .kk-up-main{min-width:0}
+  .kk-up-name{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.13rem;line-height:1.08;letter-spacing:.04em;text-transform:uppercase}
+  .kk-level{padding:1px 7px;border-radius:999px;background:rgba(255,194,28,.16);border:1px solid rgba(255,194,28,.5);color:var(--gold);font-size:.78rem;letter-spacing:.06em}
+  .kk-up-desc{display:block;color:var(--muted);font-size:.87rem;line-height:1.3;margin-top:3px}
+  .kk-up-price{display:block;margin-top:6px;font-weight:800;color:#ffe9b0;font-variant-numeric:tabular-nums}
+  .kk-up[disabled] .kk-up-price{color:var(--dim)}
+  .kk-bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px;align-items:start}
+  .kk-rank-note{color:var(--dim);font-size:.9rem;margin-top:12px}
+  .kk-rank-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}
+  .kk-rank-form input{min-width:0;min-height:50px;padding:11px 13px;border-radius:12px;background:rgba(10,5,3,.68);border:1px solid var(--line);color:var(--text);font:inherit}
+  .kk-rank-form input:focus{outline:none;border-color:rgba(255,140,40,.8);box-shadow:0 0 0 3px rgba(255,106,0,.28)}
+  .kk-rank-form input[readonly]{color:#ffe9b0;border-color:rgba(255,194,28,.55)}
+  .kk-rank-msg{min-height:1.5em;margin-top:9px;color:var(--gold);font-weight:600;font-size:.94rem}
+  .kk-rank-list .rank-score{font-size:1.08rem;text-align:right}
+  .kk-rank-list .rank-score small{display:block;font-family:"Barlow",sans-serif;font-size:.76rem;color:var(--muted);font-weight:600}
+  @media (max-width:920px){.kk-layout{grid-template-columns:1fr}.kk-stage-panel{max-width:560px;width:100%;margin:0 auto}}
+  @media (max-width:760px){.kk-bottom{grid-template-columns:1fr}#klicker{scroll-margin-top:200px}}
+  @media (max-width:620px){.kk-box{padding:18px 13px}.kk-stage-panel,.kk-up-panel,.kk-rank-panel,.kk-help-panel{padding:16px 13px}.kk-stage{min-height:300px}.kk-upgrades{grid-template-columns:1fr}.kk-rank-form{grid-template-columns:1fr}.kk-rank-form .btn{justify-content:center}.kk-top{justify-content:center;text-align:center}}
+  @media (prefers-reduced-motion:reduce){.kk-stage::before,.kk-stage::after,.kk-cookie-wrap,.kk-cookie,.kk-golden{animation:none}.kk-plus,.kk-crumb{animation-duration:.01s}.kk-up{transition:none}.kk-up:hover:not([disabled]){transform:none}}
 </style>
 <script>
-window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:"start",test:"start",sounds:"start",spruch:"start",update:"start",teamabend:"start",ideen:"start",faq:"start",spieler:"spieler","karte-anpassen":"spieler",siege:"spieler",clips:"spieler",anfrage:"spieler",spiele:"spielhalle",shooter:"spielhalle",battlepass:"spielhalle",zerobuild:"spielhalle",profil:"freunde",freunde:"freunde",nachrichten:"nachrichten",chat:"nachrichten",anmelden:"anmelden"};
+window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:"start",test:"start",sounds:"start",spruch:"start",update:"start",teamabend:"start",ideen:"start",faq:"start",spieler:"spieler","karte-anpassen":"spieler",siege:"spieler",clips:"spieler",anfrage:"spieler",spiele:"spielhalle",shooter:"spielhalle",battlepass:"spielhalle",zerobuild:"spielhalle",klicker:"spielhalle",profil:"freunde",freunde:"freunde",nachrichten:"nachrichten",chat:"nachrichten",anmelden:"anmelden"};
 (function(){var h=window.location.hash||"";var id=h.replace(/^#/,"");var a=h.indexOf("access_token=")>-1?"anmelden":(window.BEREICH[id]||"start");document.documentElement.setAttribute("data-aktiv",a);})();
 </script>
 </head>
@@ -2184,7 +2265,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       </a>
       <a class="bereich-karte" href="#spiele">
         <h3>Die <span>Spielhalle</span></h3>
-        <p>„60 Sekunden Mauerfrei“ und „Drop ohne Dach“ spielen, XP sammeln und Belohnungen im gratis Battle Pass freischalten.</p>
+        <p>„60 Sekunden Mauerfrei“, „Drop ohne Dach“ und den „Keks-Klicker“ spielen, XP sammeln und Belohnungen im gratis Battle Pass freischalten.</p>
         <span class="los">In die Spielhalle →</span>
       </a>
       <a class="bereich-karte" href="#freunde">
@@ -3157,7 +3238,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       <p><b>Feierabend? Kennen wir nicht.</b> Das ist das Start-Menü der GmbH: Spiel aussuchen, Knopf drücken, losballern. Der Bauen-Knopf wurde ausgebaut und liegt jetzt im Keller – neben den Wänden.</p>
     </div>
     <div class="gm-box">
-      <p class="gm-sign">🎮 Start-Menü · <b>2 Spiele · 0 Wände · 100 % Aim</b></p>
+      <p class="gm-sign">🎮 Start-Menü · <b>3 Spiele · 0 Wände · 100 % Aim</b></p>
       <div class="gm-grid">
         <article class="gm-card">
           <span class="gm-tag">Spiel 1 · Der Aim-Test</span>
@@ -3177,11 +3258,20 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           <button class="build-btn gm-play" type="button" data-gm-start="arena">▶ Droppen &amp; los!</button>
           <a class="gm-look" href="#zerobuild">Erst mal gucken, nicht droppen</a>
         </article>
+        <article class="gm-card">
+          <span class="gm-tag">Spiel 3 · Der Feuer-Keks</span>
+          <div class="gm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc21c" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.2" fill="#ffc21c"/><circle cx="15" cy="10" r="1.2" fill="#ffc21c"/><circle cx="11" cy="15" r="1.2" fill="#ffc21c"/><circle cx="16" cy="16" r="1" fill="#ffc21c"/></svg></div>
+          <h3>Keks-<span>Klicker</span></h3>
+          <p>Tippe den riesigen <b>Feuer-Keks</b>, kaufe verrückte Upgrades und werde wiedergeboren: Jede Wiedergeburt gibt <b>+25 % mehr Kekse</b> – für immer!</p>
+          <ul class="gm-meta"><li>18 Upgrades</li><li>Goldener Keks</li><li>Wiedergeburten</li><li>Rangliste</li></ul>
+          <a class="build-btn gm-play" href="#klicker" style="text-decoration:none;justify-content:center;display:inline-flex;align-items:center">🍪 Keks tippen!</a>
+          <a class="gm-look" href="#klicker">Erst mal gucken, nicht knabbern</a>
+        </article>
       </div>
       <div class="gm-foot">
         <a class="sh-small-btn" href="#battlepass">🎁 Zum Battle Pass</a>
         <a class="sh-small-btn" href="#anmelden">Anmelden &amp; XP sichern</a>
-        <p class="gm-note">Angemeldet ist <b>jeder Punkt 1 XP</b> für den gratis Battle Pass – egal, welches Spiel du nimmst. Bauen gibt 0 XP. Für immer.</p>
+        <p class="gm-note">Angemeldet ist <b>jeder Punkt 1 XP</b> für den gratis Battle Pass – beim Keks-Klicker geben <b>100 Kekse 1 XP</b>. Bauen gibt 0 XP. Für immer.</p>
       </div>
     </div>
   </section>
@@ -3412,6 +3502,100 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           <h3>Punkte &amp; XP</h3>
           <p>Kill <b>+120</b>, Truhe <b>+40</b>, jede Sekunde überleben <b>+4</b>, Top 10 bis <b>+250</b> und <b>Victory Royale +500</b>. Angemeldet zählt alles als XP für den Battle Pass – genau wie beim Shooter.</p>
           <p>Der <b>Storm</b> wird immer enger und tut weh. Wer draußen steht, verliert Leben. Also: rein in den Kreis, Aim an, Bauen aus!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="klicker" data-bereich="spielhalle">
+    <div class="sec-head">
+      <h2>Keks-<span class="fire-text">Klicker</span></h2>
+      <div class="rule"></div>
+      <p>Der riesige <b>Feuer-Keks der GmbH</b>: Tippen, Upgrades kaufen, Kekse pro Sekunde sammeln – und mit jeder <b>Wiedergeburt +25&nbsp;% mehr Kekse</b> für immer. Bauen? Kennen wir nicht. Backen? Oh ja!</p>
+    </div>
+
+    <div class="kk-box">
+      <div class="kk-top">
+        <p class="gm-kicker">🎮 Null-Bau-Spielhalle · Spiel 3</p>
+        <button class="sh-small-btn kk-sound" id="kkSoundBtn" type="button" aria-pressed="true">🔊 Sound: An</button>
+      </div>
+
+      <div class="kk-layout">
+        <div class="kk-stage-panel">
+          <div class="kk-stage" id="kkStage">
+            <div class="kk-cookie-wrap">
+              <button class="kk-cookie" id="kkCookie" type="button" aria-label="Feuer-Keks antippen und Kekse sammeln">
+                <span class="kk-chip" style="left:17%;top:18%"></span>
+                <span class="kk-chip" style="left:66%;top:14%;width:27px;height:22px"></span>
+                <span class="kk-chip" style="left:78%;top:43%;width:30px;height:24px"></span>
+                <span class="kk-chip" style="left:15%;top:62%;width:29px;height:23px"></span>
+                <span class="kk-chip" style="left:43%;top:76%;width:36px;height:28px"></span>
+                <span class="kk-chip" style="left:70%;top:72%;width:25px;height:20px"></span>
+                <span class="kk-chip" style="left:38%;top:24%;width:24px;height:19px"></span>
+                <span class="kk-face">Tip mich!</span>
+              </button>
+            </div>
+            <button class="kk-golden" id="kkGolden" type="button" hidden aria-label="Goldenen Keks antippen und Bonus abholen">🍪</button>
+            <div class="kk-fx" id="kkFx" aria-hidden="true"></div>
+          </div>
+
+          <div class="kk-count" aria-live="off">
+            <div class="kk-count-num" id="kkCookies">0</div>
+            <div class="kk-count-lbl">🍪 Kekse</div>
+          </div>
+          <div class="kk-stats">
+            <div class="kk-stat"><b id="kkPerClick">+1</b><span>pro Tipp</span></div>
+            <div class="kk-stat"><b id="kkPerSec">0</b><span>pro Sekunde</span></div>
+            <div class="kk-stat"><b id="kkRebirths">0</b><span>Wiedergeburten</span></div>
+            <div class="kk-stat"><b id="kkBonus">+0 %</b><span>Keks-Bonus</span></div>
+          </div>
+          <p class="kk-msg" id="kkMsg" role="status" aria-live="polite">Tippe den Feuer-Keks an, Legende! Jeder Tipp zählt – und der Keks hüpft vor Freude.</p>
+
+          <div class="kk-rebirth">
+            <h3>♻️ <span>Wiedergeburt</span></h3>
+            <p id="kkRebirthText">Starte neu und bekomme für immer <b>+25&nbsp;% mehr Kekse</b> – pro Tipp und pro Sekunde. Jede weitere Wiedergeburt legt nochmal 25&nbsp;% drauf.</p>
+            <button class="build-btn kk-rebirth-btn" id="kkRebirthBtn" type="button" disabled>Wiedergeburt · 50.000 🍪</button>
+            <div class="kk-confirm" id="kkConfirm" hidden>
+              <p id="kkConfirmText"></p>
+              <div class="sh-controls">
+                <button class="btn btn-fire" id="kkConfirmYes" type="button">Ja, wiedergeboren werden!</button>
+                <button class="sh-small-btn" id="kkConfirmNo" type="button">Abbrechen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kk-up-panel">
+          <div class="kk-up-head">
+            <h3>🔥 Upgrades <span>der GmbH</span></h3>
+            <p>Preis steigt mit jeder Stufe · Ausgegraut = noch zu teuer</p>
+          </div>
+          <div class="kk-upgrades" id="kkUpgrades"></div>
+        </div>
+      </div>
+
+      <div class="kk-bottom">
+        <div class="kk-rank-panel">
+          <h3>👑 Rangliste · <span>Top Klicker</span></h3>
+          <ol class="rank-list kk-rank-list" id="kkRankList"></ol>
+          <p class="rank-empty" id="kkRankEmpty">Rangliste wird geladen …</p>
+          <form class="kk-rank-form" id="kkRankForm">
+            <input id="kkName" type="text" maxlength="30" autocomplete="off" placeholder="Dein Gamertag" aria-label="Dein Gamertag für die Keks-Rangliste">
+            <button class="btn btn-fire" id="kkRankSave" type="submit">Eintragen</button>
+          </form>
+          <p class="kk-rank-msg" id="kkRankMsg" role="status" aria-live="polite"></p>
+          <p class="kk-rank-note" id="kkRankNote">Gezählt werden deine Kekse insgesamt und deine Wiedergeburten. Angemeldet steht dein Gamertag automatisch hier und dein Stand wird laufend eingetragen.</p>
+        </div>
+
+        <div class="kk-help-panel">
+          <h3>So läuft's</h3>
+          <p><b>Tippen</b> gibt Kekse, <b>Upgrades</b> geben noch mehr – pro Tipp oder automatisch pro Sekunde. Dein Fortschritt bleibt auf diesem Gerät gespeichert, auch wenn du die Seite zumachst. Beim Wiederkommen gibt es <b>Offline-Kekse</b> für bis zu 8 Stunden.</p>
+          <p>Der <b>goldene Keks</b> taucht zufällig auf: Schnell antippen für einen fetten Bonus! <b>Angemeldet</b> geben je <b>100 Kekse 1 XP</b> für den gratis Battle Pass.</p>
+          <div class="sh-controls" style="justify-content:flex-start">
+            <a class="sh-small-btn" href="#battlepass">🎁 Zum Battle Pass</a>
+            <a class="sh-small-btn" href="#spiele">Zum Start-Menü</a>
+          </div>
         </div>
       </div>
     </div>
@@ -9590,7 +9774,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var SUB={
     start:[["Lobby","#lobby"],["Was wir nicht tun","#was"],["Regeln","#regeln"],["Bau-Test","#test"],["Sound Board","#sounds"],["Spruch","#spruch"],["Update","#update"],["Team-Abend","#teamabend"],["Ideen","#ideen"],["FAQ","#faq"]],
     spieler:[["Unsere Spieler","#spieler"],["Karte anpassen","#karte-anpassen"],["Siege","#siege"],["Video-Clips","#clips"],["Anfrage stellen","#anfrage"]],
-    spielhalle:[["Spielhalle","#spiele"],["60 Sekunden Mauerfrei","#shooter"],["Battle Pass","#battlepass"],["Drop ohne Dach","#zerobuild"]],
+    spielhalle:[["Spielhalle","#spiele"],["60 Sekunden Mauerfrei","#shooter"],["Battle Pass","#battlepass"],["Drop ohne Dach","#zerobuild"],["Keks-Klicker","#klicker"]],
     freunde:[["Profil","#profil"],["Freunde & Anfragen","#freunde"],["Anmelden","#anmelden"]],
     nachrichten:[["Nachrichten","#nachrichten"],["Team-Live-Chat","#chat"]],
     anmelden:[["Anmelden","#anmelden"],["Profil","#profil"],["Freunde","#freunde"]]
@@ -9999,6 +10183,777 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
 
   fromStorage();
   loadAccepted();
+})();
+</script>
+<script>
+/* ---- Keks-Klicker: Spiel 3 in der Null-Bau-Spielhalle ----
+   Fortschritt auf dem Geraet (localStorage), Offline-Kekse bis
+   8 Stunden, Wiedergeburt = +25 % pro Stufe (1,25 hoch Anzahl),
+   Rangliste ueber Supabase-Tabelle klicker (Fallback: lokal),
+   angemeldet 1 Battle-Pass-XP pro 100 Kekse. Sounds sind kleine
+   eingebettete MP3s und spielen erst nach einem Tipp. */
+(function(){
+  "use strict";
+  var section = document.getElementById("klicker");
+  if (!section) return;
+  var cookieBtn = document.getElementById("kkCookie");
+  var stage = document.getElementById("kkStage");
+  var fx = document.getElementById("kkFx");
+  var goldenBtn = document.getElementById("kkGolden");
+  var cookiesEl = document.getElementById("kkCookies");
+  var perClickEl = document.getElementById("kkPerClick");
+  var perSecEl = document.getElementById("kkPerSec");
+  var rebirthsEl = document.getElementById("kkRebirths");
+  var bonusEl = document.getElementById("kkBonus");
+  var msgEl = document.getElementById("kkMsg");
+  var soundBtn = document.getElementById("kkSoundBtn");
+  var upgradesEl = document.getElementById("kkUpgrades");
+  var rebirthBtn = document.getElementById("kkRebirthBtn");
+  var rebirthText = document.getElementById("kkRebirthText");
+  var confirmBox = document.getElementById("kkConfirm");
+  var confirmText = document.getElementById("kkConfirmText");
+  var confirmYes = document.getElementById("kkConfirmYes");
+  var confirmNo = document.getElementById("kkConfirmNo");
+  var rankList = document.getElementById("kkRankList");
+  var rankEmpty = document.getElementById("kkRankEmpty");
+  var rankForm = document.getElementById("kkRankForm");
+  var rankNameInput = document.getElementById("kkName");
+  var rankSaveBtn = document.getElementById("kkRankSave");
+  var rankMsg = document.getElementById("kkRankMsg");
+  var rankNote = document.getElementById("kkRankNote");
+
+  var STORE_KEY = "bkwng-keks-klicker";
+  var LOCAL_RANK_KEY = "bkwng-keks-rangliste-lokal";
+  var LOGIN_KEY = "bkwng-login";
+  var SUPABASE_URL = "https://ratiyfgsyzyukecfunsz.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_1aZM03D2XlDUHRcbnqrWLw_0JLfOaSI";
+  var OFFLINE_CAP_SEC = 8 * 60 * 60;
+
+  var UPGRADES = [
+    { id:"finger", icon:"👆", name:"Starker Finger", click:1, sec:0, cost:15, growth:1.16 },
+    { id:"lama", icon:"🦙", name:"Loot-Lama", click:0, sec:1, cost:60, growth:1.15 },
+    { id:"ofen", icon:"🔥", name:"Feuer-Ofen", click:0, sec:5, cost:300, growth:1.16 },
+    { id:"ak", icon:"🎯", name:"Goldene AK", click:8, sec:0, cost:900, growth:1.17 },
+    { id:"storm", icon:"🌩️", name:"Storm-Maschine", click:0, sec:22, cost:1800, growth:1.16 },
+    { id:"fabrik", icon:"🏭", name:"GmbH-Fabrik", click:0, sec:90, cost:7500, growth:1.17 },
+    { id:"rakete", icon:"🚀", name:"Keks-Rakete", click:45, sec:0, cost:15000, growth:1.18 },
+    { id:"deadpool", icon:"⚔️", name:"Deadpool-Helfer", click:0, sec:380, cost:32000, growth:1.17 },
+    { id:"totenkopf", icon:"💀", name:"Totenkopf-Ofen", click:0, sec:1600, cost:130000, growth:1.18 },
+    { id:"legendaer", icon:"👑", name:"Legendärer Keks", click:260, sec:0, cost:420000, growth:1.19 },
+    { id:"portal", icon:"🌀", name:"Keks-Portal", click:0, sec:7500, cost:1400000, growth:1.18 },
+    { id:"unreal", icon:"💎", name:"Unreal-Keks", click:0, sec:32000, cost:6000000, growth:1.19 },
+    { id:"victory", icon:"🏆", name:"Victory-Backstube", click:0, sec:140000, cost:28000000, growth:1.19 },
+    { id:"galaxie", icon:"🌌", name:"Galaxie-Ofen", click:0, sec:650000, cost:140000000, growth:1.20 },
+    { id:"zeit", icon:"⏳", name:"Zeit-Keks", click:1800, sec:0, cost:650000000, growth:1.20 },
+    { id:"multiversum", icon:"🌠", name:"Multiversum-Bäckerei", click:0, sec:3200000, cost:3000000000, growth:1.20 },
+    { id:"imperium", icon:"🏢", name:"GmbH-Keks-Imperium", click:0, sec:16000000, cost:18000000000, growth:1.21 },
+    { id:"endgame", icon:"♾️", name:"Endgame-Keks", click:12000, sec:80000000, cost:120000000000, growth:1.22 }
+  ];
+
+  var SOUNDS = {
+    pop: "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyLjEyLjEwMgAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAACQAABGIAQUFBQUFBQUFBQUFZWVlZWVlZWVlZWXBwcHBwcHBwcHBwiIiIiIiIiIiIiIigoKCgoKCgoKCgoLi4uLi4uLi4uLi40NDQ0NDQ0NDQ0NDo6Ojo6Ojo6Ojo6P//////////////AAAAAExhdmM2Mi4yOAAAAAAAAAAAAAAAACQEOAAAAAAAAARiAszUPwAAAAAAAAAAAAAAAAD/80DEAA54TtkVQxgAIAqBmKR13d3c4iJuBgYGIBAEAQiA5iMP5cEAQOcvg/8hUD6VAgCbygY/8HwfP//lwff//Lg+f/5cPna5QjbbalSoUyUUMJEbJYusM1658VhJYwBkq9KgVRDGzf/zQsQhG3jW9l2PWACbSLx1FRAcEmV2vhG91tYeliNeuXQFC4NrEwWDu1Z0qWCB8EnSJAJmz1WkVEgbYGiQWOqsc5wxVRfHiMipbwobFxUOyppnjxgSF2/6E76QVK3euFF0hZEggbQfq//zQMQPFolS5lPJGAAgAmWbhKvqWdSCUDQHMcRFU8qCpMR5ps1fRRbCIV2puRiHy5oCEXqaBEouBAgZvFTSp9z3A4Hm1BHojTT3Cg6q6j2WuQ9y2BFaVJWq3gEbseqoVQhU8dU2Frog//NCxA8WQb7SUkjFCAIZjGD4xrVUKFXJSVZQ1nnAICFTsbVRPSoVmMKhlK2/2ylKXf3mMkxnKz//Uok8InxEeEoh3Ly0hcInoEoLYSyyUcS+uJTpKo8VlJd1llskjbDJVZx7GBAIkuNZ//NAxBIVUY7SXjJGTtbYpNQRM1EyMzUuqonXZm14GFYIVTEt2UTFAV6XsTH5+fttyrNjz4BAqMDTQ2CoaUBR50FSzd+kV33REhfX3U6vhroqEJot2222ttHj42AgJQ2Mecb6VaptNj3/80LEFxSxhrpfRxgCurIKOqzQMXxoKP57HxwwpjX/jUuqUy5sfNr6hQE4kHWBNynlnfaJaiudUeEWSiL1vh1Z1yv518qgiHZCBAmbzwo3HmZZgoGfmnHnDNYwAD8mL2nwqpvko4qnkZD/80DEIBnB8jABmxgA4hVvCEAxeX+RC0IsHoX/mSKdikmZSfY8RLnShNUc6f+f78QszK1UXJuYZZXRRnE54wWC4ow+WrtVMJUkcAG1ovE3+Ksb/clCCA0IxZmav/6ulAsd/7tu5zX+Af/zQsQUFrsqPAWZOAEguC6fJhKI34qJjAi/5QbkhqU/9CRo6YTHv/8qOMcVVjjv//zyBo8PuRHkdh1P///8mSHRwwkaOmFx4qYaPFf////9SJw8GUxBTUUzLjEwMFVVVVVVVVVVVVVVVf/zQMQVAAADSAHAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+    buy: "data:audio/mpeg;base64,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",
+    gold: "data:audio/mpeg;base64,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",
+    rebirth: "data:audio/mpeg;base64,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"
+  };
+  var audioCache = {};
+
+  function freshState(){
+    return { cookies:0, total:0, levels:{}, rebirths:0, sound:true,
+             last:Date.now(), xpByTag:{}, rankName:"" };
+  }
+  function cleanNum(v){
+    var n = Number(v);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
+  function loadState(){
+    var s = freshState(), raw = null;
+    try { raw = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null"); }
+    catch (e) { raw = null; }
+    if (!raw || typeof raw !== "object") return s;
+    s.cookies = cleanNum(raw.cookies);
+    s.total = Math.max(cleanNum(raw.total), s.cookies);
+    s.rebirths = Math.min(10000, Math.floor(cleanNum(raw.rebirths)));
+    s.sound = raw.sound !== false;
+    if (isFinite(Number(raw.last)) && Number(raw.last) > 0) s.last = Number(raw.last);
+    if (raw.levels && typeof raw.levels === "object") {
+      UPGRADES.forEach(function(u){
+        var lv = Math.floor(cleanNum(raw.levels[u.id]));
+        if (lv > 0) s.levels[u.id] = Math.min(10000, lv);
+      });
+    }
+    if (raw.xpByTag && typeof raw.xpByTag === "object") {
+      Object.keys(raw.xpByTag).slice(0, 50).forEach(function(k){
+        s.xpByTag[k] = Math.floor(cleanNum(raw.xpByTag[k]));
+      });
+    }
+    s.rankName = String(raw.rankName || "").trim().slice(0, 30);
+    return s;
+  }
+  var state = loadState();
+  var me = null;
+  var sharedRanks = null; /* null = noch unbekannt, false = nur lokal */
+  var rankRows = [];
+  var lastTick = Date.now();
+  var lastSave = 0;
+  var squashTimer = null;
+  var goldenTimer = null, goldenHideTimer = null;
+  var pendingXp = 0, xpTimer = null, lastXpMsg = 0;
+  var lastRankSync = 0, lastRankTotal = -1, lastRankRebirths = -1;
+  var rankSyncing = false;
+
+  function norm(s){
+    return String(s || "").toLowerCase()
+      .replace(/ß/g, "ss").replace(/ä/g, "ae")
+      .replace(/ö/g, "oe").replace(/ü/g, "ue")
+      .replace(/[^a-z0-9]/g, "");
+  }
+  function fmt(n){
+    n = cleanNum(n);
+    if (n < 1000000) return Math.floor(n).toLocaleString("de-DE");
+    var units = ["Mio.", "Mrd.", "Bio.", "Brd.", "Tril.", "Trd."];
+    var v = n / 1000000, i = 0;
+    while (v >= 1000 && i < units.length - 1) { v /= 1000; i++; }
+    var txt = v.toLocaleString("de-DE", { maximumFractionDigits: v >= 100 ? 0 : v >= 10 ? 1 : 2 });
+    return txt + " " + units[i];
+  }
+  function fmtRate(n){
+    n = cleanNum(n);
+    if (n > 0 && n < 100 && Math.abs(n - Math.round(n)) > 0.001) {
+      return n.toLocaleString("de-DE", { maximumFractionDigits: 1 });
+    }
+    return fmt(n);
+  }
+  function multiplier(){ return Math.pow(1.25, state.rebirths); }
+  function bonusPercent(){ return (multiplier() - 1) * 100; }
+  function levelOf(u){ return state.levels[u.id] || 0; }
+  function priceOf(u){ return Math.ceil(u.cost * Math.pow(u.growth, levelOf(u))); }
+  function basePerClick(){
+    var v = 1;
+    UPGRADES.forEach(function(u){ v += u.click * levelOf(u); });
+    return v;
+  }
+  function basePerSec(){
+    var v = 0;
+    UPGRADES.forEach(function(u){ v += u.sec * levelOf(u); });
+    return v;
+  }
+  function perClick(){ return basePerClick() * multiplier(); }
+  function perSec(){ return basePerSec() * multiplier(); }
+  function rebirthCost(){ return Math.ceil(25000 * Math.pow(6, state.rebirths)); }
+  function save(){
+    state.last = Date.now();
+    lastSave = state.last;
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function setMsg(t){ msgEl.textContent = t; }
+  function buzz(ms){ if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
+
+  function playSound(name){
+    if (!state.sound || !SOUNDS[name]) return;
+    try {
+      if (!audioCache[name]) {
+        audioCache[name] = new Audio(SOUNDS[name]);
+        audioCache[name].preload = "auto";
+      }
+      var a = audioCache[name].cloneNode();
+      a.volume = name === "pop" ? 0.5 : 0.75;
+      var p = a.play();
+      if (p && p.catch) p.catch(function(){});
+    } catch (e) {}
+  }
+
+  function ensureXpBaseline(){
+    if (!me) return;
+    var k = norm(me);
+    if (k && state.xpByTag[k] === undefined) {
+      state.xpByTag[k] = Math.floor(state.total / 100);
+    }
+  }
+  function queueXp(xp){
+    pendingXp += xp;
+    if (xpTimer) return;
+    xpTimer = window.setTimeout(function(){
+      xpTimer = null;
+      var amount = pendingXp;
+      pendingXp = 0;
+      if (amount <= 0) return;
+      try {
+        document.dispatchEvent(new CustomEvent("bkwng-shooter-end", {
+          detail: { score: amount }
+        }));
+      } catch (e) {}
+      if (Date.now() - lastXpMsg > 25000) {
+        lastXpMsg = Date.now();
+        setMsg("🎁 +" + fmt(amount) + " XP für den gratis Battle Pass! Weiter tippen, Legende – 100 Kekse geben 1 XP.");
+      }
+    }, 90);
+  }
+  function addCookies(amount){
+    amount = cleanNum(amount);
+    if (amount <= 0) return 0;
+    ensureXpBaseline();
+    state.cookies += amount;
+    state.total += amount;
+    if (me) {
+      var k = norm(me);
+      var earned = Math.floor(state.total / 100);
+      var already = state.xpByTag[k] || 0;
+      if (earned > already) {
+        state.xpByTag[k] = earned;
+        queueXp(earned - already);
+      }
+    }
+    maybeAutoRankSync();
+    return amount;
+  }
+
+  var upgradeBtns = [];
+  function upgradeDesc(u){
+    var parts = [];
+    if (u.click) parts.push("+" + fmt(u.click) + " Kekse pro Tipp");
+    if (u.sec) parts.push("+" + fmt(u.sec) + " Kekse pro Sekunde");
+    return parts.join(" · ");
+  }
+  function buildUpgrades(){
+    upgradesEl.innerHTML = "";
+    upgradeBtns = UPGRADES.map(function(u, idx){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "kk-up";
+      btn.setAttribute("data-kk-upgrade", String(idx));
+      var icon = document.createElement("span");
+      icon.className = "kk-up-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = u.icon;
+      var main = document.createElement("span");
+      main.className = "kk-up-main";
+      var name = document.createElement("span");
+      name.className = "kk-up-name";
+      var nameText = document.createElement("span");
+      nameText.textContent = u.name;
+      var level = document.createElement("span");
+      level.className = "kk-level";
+      name.appendChild(nameText);
+      name.appendChild(level);
+      var desc = document.createElement("span");
+      desc.className = "kk-up-desc";
+      desc.textContent = upgradeDesc(u);
+      var price = document.createElement("span");
+      price.className = "kk-up-price";
+      main.appendChild(name);
+      main.appendChild(desc);
+      main.appendChild(price);
+      btn.appendChild(icon);
+      btn.appendChild(main);
+      btn.addEventListener("click", function(){ buyUpgrade(idx); });
+      upgradesEl.appendChild(btn);
+      return { btn: btn, level: level, price: price };
+    });
+  }
+  function renderUpgrades(){
+    UPGRADES.forEach(function(u, idx){
+      var ui = upgradeBtns[idx];
+      if (!ui) return;
+      var price = priceOf(u);
+      ui.level.textContent = "Stufe " + levelOf(u);
+      ui.price.textContent = "🍪 " + fmt(price) + " Kekse";
+      ui.btn.disabled = state.cookies < price;
+      ui.btn.setAttribute("aria-label", u.name + ", Stufe " + levelOf(u) +
+        ", kostet " + fmt(price) + " Kekse, " + upgradeDesc(u));
+    });
+  }
+  function updateAffordability(){
+    UPGRADES.forEach(function(u, idx){
+      var ui = upgradeBtns[idx];
+      if (ui) ui.btn.disabled = state.cookies < priceOf(u);
+    });
+  }
+  function render(light){
+    cookiesEl.textContent = fmt(state.cookies);
+    perClickEl.textContent = "+" + fmtRate(perClick());
+    perSecEl.textContent = fmtRate(perSec());
+    rebirthsEl.textContent = fmt(state.rebirths);
+    var bp = bonusPercent();
+    bonusEl.textContent = "+" + (bp < 1000
+      ? bp.toLocaleString("de-DE", { maximumFractionDigits: 2 })
+      : fmt(bp)) + " %";
+    var cost = rebirthCost();
+    rebirthBtn.disabled = state.cookies < cost;
+    if (light) { updateAffordability(); return; }
+    rebirthBtn.textContent = "♻️ Wiedergeburt · " + fmt(cost) + " 🍪";
+    var nextBonus = (Math.pow(1.25, state.rebirths + 1) - 1) * 100;
+    rebirthText.innerHTML = "Du hast <b>" + fmt(state.rebirths) +
+      " Wiedergeburt" + (state.rebirths === 1 ? "" : "en") +
+      "</b> und aktuell <b>+" + (bp < 1000
+        ? bp.toLocaleString("de-DE", { maximumFractionDigits: 2 }) : fmt(bp)) +
+      " % mehr Kekse</b>. Die nächste gibt für immer <b>+" +
+      (nextBonus < 1000
+        ? nextBonus.toLocaleString("de-DE", { maximumFractionDigits: 2 })
+        : fmt(nextBonus)) + " %</b> – pro Tipp und pro Sekunde.";
+    soundBtn.textContent = state.sound ? "🔊 Sound: An" : "🔇 Sound: Aus";
+    soundBtn.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    renderUpgrades();
+  }
+
+  function spawnFx(x, y, amount, golden){
+    var plus = document.createElement("span");
+    plus.className = "kk-plus";
+    plus.textContent = "+" + fmt(amount) + (golden ? " ✨" : "");
+    plus.style.left = x + "px";
+    plus.style.top = y + "px";
+    if (golden) plus.style.color = "#fef08a";
+    fx.appendChild(plus);
+    window.setTimeout(function(){ plus.remove(); }, 950);
+    var colors = golden
+      ? ["#fef08a", "#facc15", "#fff7cc", "#f59e0b"]
+      : ["#f59e0b", "#ff6a00", "#ffc21c", "#92400e", "#ffe9b0"];
+    for (var i = 0; i < (golden ? 18 : 11); i++) {
+      var c = document.createElement("i");
+      c.className = "kk-crumb";
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 55 + Math.random() * (golden ? 130 : 95);
+      c.style.left = x + "px";
+      c.style.top = y + "px";
+      c.style.setProperty("--x", Math.cos(angle) * dist + "px");
+      c.style.setProperty("--y", (Math.sin(angle) * dist - 35) + "px");
+      c.style.setProperty("--c", colors[i % colors.length]);
+      var size = 6 + Math.random() * 8;
+      c.style.width = size + "px";
+      c.style.height = size + "px";
+      fx.appendChild(c);
+      (function(node){ window.setTimeout(function(){ node.remove(); }, 820); })(c);
+    }
+    while (fx.children.length > 90) fx.firstChild.remove();
+  }
+  function stagePoint(ev){
+    var r = stage.getBoundingClientRect();
+    if (ev && ev.clientX) {
+      return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+    }
+    return { x: r.width / 2, y: r.height / 2 };
+  }
+
+  cookieBtn.addEventListener("click", function(ev){
+    var gain = addCookies(perClick());
+    playSound("pop");
+    buzz(12);
+    cookieBtn.classList.remove("squash");
+    void cookieBtn.offsetWidth;
+    cookieBtn.classList.add("squash");
+    if (squashTimer) window.clearTimeout(squashTimer);
+    squashTimer = window.setTimeout(function(){
+      cookieBtn.classList.remove("squash");
+    }, 320);
+    var p = stagePoint(ev);
+    spawnFx(p.x, p.y, gain, false);
+    render(true);
+    if (Date.now() - lastSave > 1500) save();
+  });
+
+  function buyUpgrade(idx){
+    var u = UPGRADES[idx];
+    var price = priceOf(u);
+    if (state.cookies < price) {
+      setMsg("Noch " + fmt(price - state.cookies) + " Kekse fehlen für " +
+        u.name + ". Weiter tippen, Legende!");
+      return;
+    }
+    state.cookies -= price;
+    state.levels[u.id] = levelOf(u) + 1;
+    playSound("buy");
+    buzz(25);
+    setMsg(u.icon + " " + u.name + " ist jetzt Stufe " + levelOf(u) +
+      "! " + upgradeDesc(u) + " – der Feuer-Keks glüht.");
+    save();
+    render();
+  }
+
+  soundBtn.addEventListener("click", function(){
+    state.sound = !state.sound;
+    save();
+    render();
+    if (state.sound) playSound("buy");
+    setMsg(state.sound
+      ? "🔊 Sound an: Pop beim Tippen, Ding beim Kauf, Fanfare bei der Wiedergeburt!"
+      : "🔇 Sound aus. Der Keks hüpft trotzdem weiter.");
+  });
+
+  rebirthBtn.addEventListener("click", function(){
+    var cost = rebirthCost();
+    if (state.cookies < cost) {
+      setMsg("Für die Wiedergeburt brauchst du " + fmt(cost) +
+        " Kekse. Noch " + fmt(cost - state.cookies) + " fehlen!");
+      return;
+    }
+    var nextBonus = (Math.pow(1.25, state.rebirths + 1) - 1) * 100;
+    confirmText.innerHTML = "<b>Sicher, Legende?</b> Deine <b>" +
+      fmt(state.cookies) + " Kekse</b> und <b>alle Upgrade-Stufen</b> " +
+      "werden auf 0 zurückgesetzt. Dafür bekommst du für immer <b>+" +
+      (nextBonus < 1000
+        ? nextBonus.toLocaleString("de-DE", { maximumFractionDigits: 2 })
+        : fmt(nextBonus)) + " % mehr Kekse</b> (Wiedergeburt Nr. " +
+      fmt(state.rebirths + 1) + "). Deine Kekse insgesamt und deine " +
+      "Ranglisten-Werte bleiben.";
+    confirmBox.hidden = false;
+    confirmYes.focus();
+  });
+  confirmNo.addEventListener("click", function(){
+    confirmBox.hidden = true;
+    setMsg("Alles klar, keine Wiedergeburt. Der Keks bleibt, wie er ist – heiß und riesig.");
+    rebirthBtn.focus();
+  });
+  confirmYes.addEventListener("click", function(){
+    var cost = rebirthCost();
+    if (state.cookies < cost) {
+      confirmBox.hidden = true;
+      setMsg("Zu wenige Kekse für die Wiedergeburt – erst wieder " +
+        fmt(cost) + " sammeln!");
+      render();
+      return;
+    }
+    state.cookies = 0;
+    state.levels = {};
+    state.rebirths += 1;
+    confirmBox.hidden = true;
+    playSound("rebirth");
+    buzz([60, 50, 120]);
+    var r = stage.getBoundingClientRect();
+    spawnFx(r.width / 2, r.height / 2, perClick(), true);
+    setMsg("♻️ WIEDERGEBURT Nr. " + fmt(state.rebirths) +
+      "! Ab jetzt gibt es für immer +" +
+      (bonusPercent() < 1000
+        ? bonusPercent().toLocaleString("de-DE", { maximumFractionDigits: 2 })
+        : fmt(bonusPercent())) +
+      " % mehr Kekse. Von vorne, aber viel stärker!");
+    save();
+    render();
+    maybeAutoRankSync(true);
+  });
+
+  function scheduleGolden(first){
+    if (goldenTimer) window.clearTimeout(goldenTimer);
+    var wait = first ? 30000 + Math.random() * 45000
+                     : 60000 + Math.random() * 80000;
+    goldenTimer = window.setTimeout(showGolden, wait);
+  }
+  function showGolden(){
+    goldenBtn.style.left = (4 + Math.random() * 68) + "%";
+    goldenBtn.style.top = (4 + Math.random() * 62) + "%";
+    goldenBtn.hidden = false;
+    setMsg("✨ Ein GOLDENER KEKS ist da! Schnell antippen, bevor er weg ist!");
+    if (goldenHideTimer) window.clearTimeout(goldenHideTimer);
+    goldenHideTimer = window.setTimeout(function(){
+      goldenBtn.hidden = true;
+      scheduleGolden(false);
+    }, 12000);
+  }
+  goldenBtn.addEventListener("click", function(ev){
+    if (goldenBtn.hidden) return;
+    goldenBtn.hidden = true;
+    if (goldenHideTimer) window.clearTimeout(goldenHideTimer);
+    var bonus = Math.max(75, perClick() * 20 + perSec() * 45 + state.cookies * 0.05);
+    addCookies(bonus);
+    playSound("gold");
+    buzz([35, 40, 70]);
+    var p = stagePoint(ev);
+    spawnFx(p.x, p.y, bonus, true);
+    setMsg("✨ GOLDENER KEKS! +" + fmt(bonus) +
+      " Kekse Bonus. Die GmbH backt vor Freude!");
+    save();
+    render();
+    scheduleGolden(false);
+  });
+
+  function collectElapsed(now, capSec){
+    var elapsed = Math.max(0, (now - lastTick) / 1000);
+    lastTick = now;
+    var used = Math.min(elapsed, capSec);
+    var gain = perSec() * used;
+    if (gain > 0) addCookies(gain);
+    return { elapsed: elapsed, gain: gain };
+  }
+  window.setInterval(function(){
+    var now = Date.now();
+    collectElapsed(now, OFFLINE_CAP_SEC);
+    render(true);
+    if (now - lastSave > 2500) save();
+  }, 250);
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) {
+      save();
+    } else {
+      var got = collectElapsed(Date.now(), OFFLINE_CAP_SEC);
+      if (got.gain >= 1 && got.elapsed > 60) {
+        setMsg("🍪 Willkommen zurück! Deine Upgrades haben dir +" +
+          fmt(got.gain) + " Offline-Kekse gebacken.");
+      }
+      render();
+      save();
+    }
+  });
+  window.addEventListener("beforeunload", save);
+
+  /* ---- Rangliste: Supabase public.klicker, Fallback lokal ---- */
+  function sessionData(){
+    try {
+      return JSON.parse(window.localStorage.getItem(LOGIN_KEY) || "null") ||
+             JSON.parse(window.sessionStorage.getItem(LOGIN_KEY) || "null");
+    } catch (e) { return null; }
+  }
+  function rankRequest(path, method, body){
+    var headers = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
+    var sess = sessionData();
+    if (sess && sess.access_token) {
+      headers["Authorization"] = "Bearer " + sess.access_token;
+    }
+    if (method === "POST") {
+      headers["Prefer"] = "resolution=merge-duplicates,return=representation";
+    }
+    return fetch(SUPABASE_URL + path, {
+      method: method, headers: headers,
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function(res){
+      return res.text().then(function(text){
+        var out = null;
+        try { out = text ? JSON.parse(text) : null; } catch (e) {}
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return out;
+      });
+    });
+  }
+  function cleanRankRows(data){
+    var byName = {};
+    (Array.isArray(data) ? data : []).forEach(function(row){
+      if (!row) return;
+      var name = String(row.gamertag || "").trim().slice(0, 30);
+      var kekse = Math.floor(cleanNum(row.kekse));
+      var wb = Math.floor(cleanNum(row.wiedergeburten));
+      if (!name) return;
+      var k = name.toLowerCase();
+      if (!byName[k] || kekse > byName[k].kekse) {
+        byName[k] = { gamertag: name, kekse: kekse,
+                      wiedergeburten: Math.max(wb, byName[k] ? byName[k].wiedergeburten : 0) };
+      } else if (wb > byName[k].wiedergeburten) {
+        byName[k].wiedergeburten = wb;
+      }
+    });
+    return Object.keys(byName).map(function(k){ return byName[k]; })
+      .sort(function(a, b){
+        return b.kekse - a.kekse || b.wiedergeburten - a.wiedergeburten;
+      }).slice(0, 10);
+  }
+  function localRankRows(){
+    var rows = [];
+    try { rows = JSON.parse(window.localStorage.getItem(LOCAL_RANK_KEY) || "[]") || []; }
+    catch (e) { rows = []; }
+    var name = me || state.rankName;
+    if (name && state.total > 0) {
+      rows = rows.concat([{ gamertag: name, kekse: Math.floor(state.total),
+                            wiedergeburten: state.rebirths }]);
+    }
+    return cleanRankRows(rows);
+  }
+  function saveLocalRank(name){
+    var rows = [];
+    try { rows = JSON.parse(window.localStorage.getItem(LOCAL_RANK_KEY) || "[]") || []; }
+    catch (e) { rows = []; }
+    rows.push({ gamertag: name, kekse: Math.floor(state.total),
+                wiedergeburten: state.rebirths });
+    try {
+      window.localStorage.setItem(LOCAL_RANK_KEY,
+        JSON.stringify(cleanRankRows(rows)));
+    } catch (e) {}
+  }
+  function renderRanks(){
+    var rows = sharedRanks ? rankRows : localRankRows();
+    rankList.innerHTML = "";
+    rankEmpty.hidden = rows.length > 0;
+    if (!rows.length) {
+      rankEmpty.textContent = sharedRanks === null
+        ? "Rangliste wird geladen …"
+        : "Noch keine Einträge – tippe Kekse und sei der erste Top Klicker!";
+    }
+    var own = (me || state.rankName || "").toLowerCase();
+    rows.forEach(function(row, idx){
+      var li = document.createElement("li");
+      if (own && row.gamertag.toLowerCase() === own) li.className = "fresh";
+      var no = document.createElement("span");
+      no.className = "rank-no";
+      no.textContent = idx + 1;
+      var name = document.createElement("span");
+      name.className = "rank-name";
+      name.textContent = row.gamertag;
+      var small = document.createElement("small");
+      small.textContent = "♻️ " + fmt(row.wiedergeburten) + " Wiedergeburt" +
+        (row.wiedergeburten === 1 ? "" : "en");
+      name.appendChild(small);
+      var score = document.createElement("span");
+      score.className = "rank-score";
+      score.textContent = fmt(row.kekse);
+      var scoreSmall = document.createElement("small");
+      scoreSmall.textContent = "Kekse gesamt";
+      score.appendChild(scoreSmall);
+      li.appendChild(no);
+      li.appendChild(name);
+      li.appendChild(score);
+      rankList.appendChild(li);
+    });
+    if (sharedRanks) {
+      rankNote.textContent = "Gemeinsame Rangliste für alle – jeder sieht dieselben Top Klicker. Gezählt werden Kekse insgesamt und Wiedergeburten." +
+        (me ? " Du bist angemeldet: Dein Gamertag steht automatisch hier und dein Stand wird laufend eingetragen."
+            : " Trag deinen Gamertag ein oder melde dich an, dann geht es automatisch.");
+    } else if (sharedRanks === false) {
+      rankNote.textContent = "Die gemeinsame Rangliste ist noch nicht freigeschaltet oder gerade nicht erreichbar – hier siehst du ehrlich nur die Rangliste auf diesem Gerät. Dein Fortschritt bleibt gespeichert und zählt, sobald Timo die gemeinsame Liste freischaltet.";
+    }
+  }
+  function loadRanks(){
+    return rankRequest(
+      "/rest/v1/klicker?select=gamertag,kekse,wiedergeburten&order=kekse.desc&limit=50",
+      "GET")
+    .then(function(data){
+      sharedRanks = true;
+      rankRows = cleanRankRows(data);
+      renderRanks();
+      maybeAutoRankSync(true);
+    }).catch(function(){
+      sharedRanks = false;
+      renderRanks();
+    });
+  }
+  function submitRank(name, manual){
+    name = String(name || "").trim().slice(0, 30);
+    if (!name) return Promise.resolve(false);
+    if (rankSyncing) return Promise.resolve(false);
+    rankSyncing = true;
+    if (manual) {
+      rankSaveBtn.disabled = true;
+      rankSaveBtn.textContent = "Wird eingetragen …";
+      rankMsg.textContent = "Dein Keks-Stand wird eingetragen …";
+    }
+    var total = Math.floor(state.total);
+    var wb = state.rebirths;
+    var pattern = name.replace(/[%_\\]/g, "\\$&");
+    return rankRequest("/rest/v1/klicker?select=gamertag,kekse,wiedergeburten&gamertag=ilike." +
+        encodeURIComponent(pattern), "GET")
+    .then(function(rows){
+      var best = cleanRankRows(rows)[0] || null;
+      var row = {
+        gamertag: best ? best.gamertag : name,
+        kekse: Math.max(total, best ? best.kekse : 0),
+        wiedergeburten: Math.max(wb, best ? best.wiedergeburten : 0)
+      };
+      if (best && row.kekse === best.kekse &&
+          row.wiedergeburten === best.wiedergeburten) return row;
+      return rankRequest("/rest/v1/klicker?on_conflict=gamertag", "POST", row)
+        .then(function(){ return row; });
+    }).then(function(row){
+      sharedRanks = true;
+      lastRankSync = Date.now();
+      lastRankTotal = total;
+      lastRankRebirths = wb;
+      if (manual) {
+        rankMsg.textContent = "👑 Eingetragen, " + row.gamertag + "! " +
+          fmt(row.kekse) + " Kekse gesamt und " + fmt(row.wiedergeburten) +
+          " Wiedergeburt" + (row.wiedergeburten === 1 ? "" : "en") +
+          " stehen in der gemeinsamen Rangliste.";
+        playSound("buy");
+      }
+      return loadRanks().then(function(){ return true; });
+    }).catch(function(){
+      sharedRanks = false;
+      saveLocalRank(name);
+      renderRanks();
+      if (manual) {
+        rankMsg.textContent = "Auf diesem Gerät eingetragen, " + name +
+          "! Die gemeinsame Rangliste ist noch nicht freigeschaltet – dein Stand bleibt hier gespeichert.";
+      }
+      return false;
+    }).then(function(ok){
+      rankSyncing = false;
+      if (manual) {
+        rankSaveBtn.disabled = false;
+        rankSaveBtn.textContent = "Eintragen";
+      }
+      return ok;
+    });
+  }
+  function maybeAutoRankSync(force){
+    if (!me || sharedRanks !== true || rankSyncing || state.total <= 0) return;
+    var now = Date.now();
+    if (!force && now - lastRankSync < 45000 &&
+        state.total - lastRankTotal < 5000 &&
+        state.rebirths === lastRankRebirths) return;
+    if (!force && now - lastRankSync < 8000) return;
+    submitRank(me, false);
+  }
+  rankForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = me || rankNameInput.value.trim().slice(0, 30);
+    if (!name) {
+      rankNameInput.classList.remove("shake");
+      void rankNameInput.offsetWidth;
+      rankNameInput.classList.add("shake");
+      rankMsg.textContent = "Erst Gamertag eintippen, dann Krone abholen!";
+      rankNameInput.focus();
+      return;
+    }
+    if (state.total <= 0) {
+      rankMsg.textContent = "Erst den Feuer-Keks antippen – mit 0 Keksen gibt es keine Krone!";
+      cookieBtn.focus();
+      return;
+    }
+    state.rankName = name;
+    save();
+    submitRank(name, true);
+  });
+
+  function setMe(tag){
+    me = tag ? String(tag).trim().slice(0, 30) : null;
+    if (me) {
+      state.rankName = me;
+      rankNameInput.value = me;
+      rankNameInput.readOnly = true;
+      rankNameInput.title = "Angemeldet – dein Gamertag wird automatisch genommen.";
+      ensureXpBaseline();
+      save();
+      maybeAutoRankSync(true);
+    } else {
+      rankNameInput.readOnly = false;
+      rankNameInput.removeAttribute("title");
+      rankNameInput.value = state.rankName || "";
+    }
+    renderRanks();
+  }
+  document.addEventListener("bkwng-auth", function(ev){
+    var d = (ev && ev.detail) || {};
+    setMe(d.loggedIn ? d.gamertag : null);
+  });
+
+  /* Start: Offline-Kekse fuer die Zeit seit dem letzten Besuch. */
+  buildUpgrades();
+  var startTag = null;
+  var sess = sessionData();
+  if (sess && sess.access_token && sess.gamertag) startTag = sess.gamertag;
+  var offlineSec = Math.min(OFFLINE_CAP_SEC,
+    Math.max(0, (Date.now() - state.last) / 1000));
+  var offlineGain = perSec() * offlineSec;
+  lastTick = Date.now();
+  if (offlineGain >= 1) {
+    addCookies(offlineGain);
+    setMsg("🍪 Willkommen zurück! Während du weg warst, haben deine Upgrades +" +
+      fmt(offlineGain) + " Offline-Kekse gebacken" +
+      (offlineSec >= OFFLINE_CAP_SEC ? " (maximal 8 Stunden zählen)" : "") + ".");
+  }
+  setMe(startTag);
+  render();
+  save();
+  renderRanks();
+  loadRanks();
+  scheduleGolden(true);
+  window.setInterval(function(){
+    if (!document.hidden) loadRanks();
+  }, 120000);
 })();
 </script>
 </body>
