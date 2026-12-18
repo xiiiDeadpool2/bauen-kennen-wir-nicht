@@ -3523,9 +3523,24 @@
   .vd-btn{border:1px solid rgba(255,180,90,.7);background:rgba(30,16,8,.85);color:#fff4e8;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em;font-size:1.02rem;padding:9px 18px;border-radius:12px;cursor:pointer}
   .vd-btn.start{background:linear-gradient(180deg,#ff8a1e,#e63e00);font-size:1.2rem;padding:11px 30px;box-shadow:0 0 26px rgba(255,106,0,.7)}
   .vd-btn:disabled{opacity:.55;cursor:default}
-  .vd-panel{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,5,26,.55);z-index:9;padding:14px}
+  .vd-panel{position:absolute;inset:0;display:grid;place-items:center;background:rgba(12,5,26,.55);z-index:9;padding:14px;touch-action:pan-y}
   .vd-panel[hidden]{display:none}
-  .vd-card{background:linear-gradient(180deg,rgba(46,26,13,.96),rgba(28,15,7,.97));border:2px solid rgba(255,180,90,.65);border-radius:20px;padding:22px;max-width:560px;width:100%;max-height:94%;overflow:auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .vd-card{background:linear-gradient(180deg,rgba(46,26,13,.96),rgba(28,15,7,.97));border:2px solid rgba(255,180,90,.65);border-radius:20px;padding:22px;max-width:560px;width:100%;max-height:94%;overflow:auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* Einladen-Fenster: grosser Zurueck-Knopf immer oben sichtbar (nicht erst
+     am Ende der langen Spielerliste), damit man jederzeit rauskommt.
+     Er liegt ueber dem Fenster, scrollt also nicht mit weg; die Karte
+     bekommt oben Platz, damit er nichts verdeckt. */
+  #vdInvitePanel{padding-top:78px}
+  #vdInvitePanel .vd-card{max-height:100%}
+  .vd-panel-back{position:absolute;top:10px;left:10px;z-index:12;min-height:54px;
+    display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:14px;
+    border:2px solid #ffd9a8;background:linear-gradient(180deg,#ff8a1e,#e63e00);color:#fff;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.05em;
+    font-size:1.2rem;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 24px rgba(255,106,0,.65);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .vd-panel-back:active{transform:scale(.96)}
+  .vd-panel-back:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+  .vd-close-hint{color:#fde68a!important;font-weight:600;font-size:.92rem}
   .vd-card h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,5vw,2.4rem)}
   .vd-card h3 span{color:var(--fire2)}
   .vd-card p{color:var(--muted);margin-top:8px}
@@ -5116,9 +5131,11 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           <button class="vd-mode" type="button" data-vd-mode="trio">Trio</button>
           <button class="vd-mode" type="button" data-vd-mode="squad">Squad</button>
         </div>
-        <div class="vd-panel" id="vdInvitePanel" hidden>
+        <div class="vd-panel" id="vdInvitePanel" hidden role="dialog" aria-modal="true" aria-label="Spieler einladen">
+          <button class="vd-panel-back" id="vdInviteBack" type="button" aria-label="Einladen-Fenster schließen und zurück in die Lobby">← Zurück zur Lobby</button>
           <div class="vd-card">
             <h3>Spieler <span>einladen</span></h3>
+            <p class="vd-close-hint">Raus geht es jederzeit: <b>← Zurück</b> oben links, neben das Fenster tippen oder Handy-Zurück-Taste.</p>
             <p>Dein Lobby-Code – gib ihn den anderen oder lade die Website-Spieler direkt ein. Die Einladung landet bei ihnen in den <b>Nachrichten</b> und hier im Spiel.</p>
             <div class="vd-code" id="vdCode">····</div>
             <div class="vd-invite-list" id="vdInviteList"></div>
@@ -16303,10 +16320,46 @@ function invitePlayer(name,btn){
     msg.textContent="Senden hat nicht geklappt – gib "+name+" den Code "+code+" direkt.";
   });
 }
-$("vdInviteBtn").addEventListener("click",function(){
-  buildInviteList();$("vdInvitePanel").hidden=false;ensureThree();
+/* Einladen-Fenster oeffnen/schliessen – drei Ausgaenge, damit niemand
+   darin festhaengt: grosser Zurueck-Knopf oben, Tippen neben das Fenster
+   und die Handy-Zurueck-Taste. Fuer die Zurueck-Taste legen wir beim
+   Oeffnen einen eigenen Verlaufseintrag an (gleiche Adresse, gleicher
+   Hash – die Bereichs-Navigation bleibt unberuehrt); Zurueck loest dann
+   popstate aus und schliesst nur das Fenster statt das Spiel zu verlassen.
+   Schliesst man per Knopf/Aussentipp, nehmen wir den Eintrag mit
+   history.back() wieder heraus, damit kein leerer Zurueck-Schritt bleibt. */
+var vdInviteHistory=false;
+function openInvitePanel(){
+  buildInviteList();
+  $("vdInvitePanel").hidden=false;
+  if(!vdInviteHistory){
+    try{history.pushState({vdEinladen:true},"");vdInviteHistory=true;}catch(e){}
+  }
+  ensureThree();
+}
+function closeInvitePanel(fromBack){
+  var panel=$("vdInvitePanel");
+  if(panel.hidden){vdInviteHistory=false;return;}
+  panel.hidden=true;
+  if(vdInviteHistory){
+    vdInviteHistory=false;
+    if(!fromBack){try{history.back();}catch(e){}}
+  }
+}
+$("vdInviteBtn").addEventListener("click",openInvitePanel);
+$("vdInviteClose").addEventListener("click",function(){closeInvitePanel(false);});
+$("vdInviteBack").addEventListener("click",function(){closeInvitePanel(false);});
+/* Tippen neben die Karte (auf den abgedunkelten Bereich) schliesst auch */
+$("vdInvitePanel").addEventListener("click",function(ev){
+  if(ev.target===this)closeInvitePanel(false);
 });
-$("vdInviteClose").addEventListener("click",function(){$("vdInvitePanel").hidden=true;});
+window.addEventListener("popstate",function(){
+  if(vdInviteHistory&&!$("vdInvitePanel").hidden)closeInvitePanel(true);
+  else vdInviteHistory=false;
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&!$("vdInvitePanel").hidden)closeInvitePanel(false);
+});
 $("vdJoinBtn").addEventListener("click",function(){$("vdJoinPanel").hidden=false;$("vdJoinCode").focus();});
 $("vdJoinClose").addEventListener("click",function(){$("vdJoinPanel").hidden=true;});
 $("vdCopyCode").addEventListener("click",function(){
