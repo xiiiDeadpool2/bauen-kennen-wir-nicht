@@ -2073,49 +2073,73 @@
     h1 .fire-text,.sec-head h2 .fire-text,.stat .num,.vr-count,.sec-head .rule{animation:none}
   }
 
-  /* ---- Keks-Klicker: Spiel 3 in der Null-Bau-Spielhalle ---- */
+  /* ---- Keks-Klicker: Spiel 3 in der Null-Bau-Spielhalle ----
+     Handy-Ansicht wie das Vorschau-Bild: Punkte gross ueber dem
+     riesigen Feuer-Keks, Upgrades in zwei Spalten, Rangliste unten. */
   #klicker{scroll-margin-top:130px}
-  .kk-box{max-width:1040px;margin:0 auto;border:2px solid rgba(255,194,28,.6);border-radius:26px;padding:24px;background:radial-gradient(620px 320px at 18% 0%,rgba(255,90,0,.28),transparent 62%),radial-gradient(560px 320px at 88% 8%,rgba(139,92,246,.22),transparent 62%),linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 0 52px rgba(255,140,0,.24)}
-  .kk-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .kk-box{max-width:680px;margin:0 auto;border:2px solid rgba(255,194,28,.65);border-radius:28px;padding:20px 16px 22px;background:radial-gradient(520px 300px at 50% 0%,rgba(255,90,0,.34),transparent 62%),radial-gradient(420px 260px at 88% 30%,rgba(139,92,246,.18),transparent 62%),linear-gradient(180deg,#1d0c04,#0d0402 70%);box-shadow:0 0 52px rgba(255,140,0,.28),inset 0 0 0 1px rgba(0,0,0,.6)}
+  .kk-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
   .kk-top .gm-kicker{margin:0}
   .kk-sound{min-height:44px}
-  .kk-layout{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:18px;align-items:start}
-  .kk-stage-panel,.kk-up-panel,.kk-rank-panel,.kk-help-panel{border:1px solid var(--line);border-radius:20px;background:rgba(10,5,3,.5);padding:20px}
-  .kk-stage{position:relative;min-height:340px;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 46%,rgba(255,140,0,.28),rgba(255,61,0,.08) 42%,transparent 68%),radial-gradient(circle at 18% 82%,rgba(139,92,246,.2),transparent 42%)}
+  .kk-count{text-align:center;margin-top:8px}
+  .kk-count-num{font-family:"Anton",sans-serif;font-size:clamp(2.9rem,11vw,4.6rem);line-height:1.02;color:#ffe9b0;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 38px rgba(255,140,0,.7);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .kk-count-num .kk-count-word{color:var(--fire2)}
+  .kk-per-sec{margin-top:6px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .kk-per-sec b{color:var(--gold);font-variant-numeric:tabular-nums}
+  .kk-stage{position:relative;min-height:min(420px,96vw);display:grid;place-items:center;overflow:hidden;border-radius:22px;margin-top:10px;background:radial-gradient(circle at 50% 48%,rgba(255,140,0,.34),rgba(255,61,0,.1) 44%,transparent 70%),radial-gradient(3px 3px at 14% 22%,#ffc21c,transparent 60%),radial-gradient(2px 2px at 84% 16%,#ffe9b0,transparent 60%),radial-gradient(3px 3px at 90% 64%,#ff6a00,transparent 60%),radial-gradient(2px 2px at 8% 72%,#ffb347,transparent 60%),radial-gradient(2px 2px at 26% 88%,#ffc21c,transparent 60%),radial-gradient(3px 3px at 72% 90%,#ffe9b0,transparent 60%)}
   .kk-stage::before,.kk-stage::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-  .kk-stage::before{width:310px;height:310px;border:2px dashed rgba(255,194,28,.34);animation:kkSpin 18s linear infinite}
-  .kk-stage::after{width:258px;height:258px;background:conic-gradient(from 0deg,transparent,rgba(255,106,0,.34),transparent 28%,rgba(255,194,28,.28),transparent 55%,rgba(255,61,0,.3),transparent 82%);filter:blur(14px);animation:kkSpin 7s linear infinite reverse}
+  .kk-stage::before{width:min(390px,92vw);height:min(390px,92vw);border:2px dashed rgba(255,194,28,.36);animation:kkSpin 18s linear infinite}
+  .kk-stage::after{width:min(330px,80vw);height:min(330px,80vw);background:conic-gradient(from 0deg,transparent,rgba(255,106,0,.38),transparent 28%,rgba(255,194,28,.3),transparent 55%,rgba(255,61,0,.34),transparent 82%);filter:blur(15px);animation:kkSpin 7s linear infinite reverse}
   @keyframes kkSpin{to{transform:rotate(360deg)}}
-  .kk-cookie-wrap{position:relative;z-index:2;animation:kkFloat 2.6s ease-in-out infinite}
-  @keyframes kkFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}
-  .kk-cookie{position:relative;width:min(272px,68vw);aspect-ratio:1;border-radius:50%;border:5px solid #7c2d12;cursor:pointer;color:#431407;background:radial-gradient(circle at 34% 28%,#fbbf24 0 8%,transparent 24%),radial-gradient(circle at 68% 72%,rgba(124,45,18,.5),transparent 34%),radial-gradient(circle at 50% 45%,#f59e0b 0%,#d97706 45%,#92400e 78%,#78350f 100%);box-shadow:0 24px 46px rgba(0,0,0,.58),0 0 0 9px rgba(255,106,0,.12),0 0 58px rgba(255,106,0,.62),inset 0 -18px 28px rgba(69,26,3,.55),inset 0 14px 24px rgba(255,237,213,.38);animation:kkPulse 1.8s ease-in-out infinite;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
-  .kk-cookie:hover{filter:brightness(1.06)}
+  .kk-flame{position:absolute;z-index:1;font-size:2.1rem;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,106,0,.9));animation:kkFlicker .55s ease-in-out infinite alternate}
+  .kk-flame.f1{left:6%;bottom:9%}
+  .kk-flame.f2{right:6%;bottom:12%;animation-delay:.18s;font-size:2.5rem}
+  .kk-flame.f3{left:12%;top:7%;animation-delay:.32s;font-size:1.6rem}
+  .kk-flame.f4{right:12%;top:9%;animation-delay:.1s;font-size:1.7rem}
+  @keyframes kkFlicker{from{transform:scale(.92) rotate(-4deg)}to{transform:scale(1.14) rotate(4deg) translateY(-4px)}}
+  .kk-cookie-wrap{position:relative;z-index:2;animation:kkFloat 2.2s ease-in-out infinite}
+  @keyframes kkFloat{0%,100%{transform:translateY(6px) rotate(-1.4deg)}50%{transform:translateY(-14px) rotate(1.6deg)}}
+  .kk-cookie{position:relative;width:min(348px,78vw);aspect-ratio:1;border-radius:50%;border:6px solid #7c2d12;cursor:pointer;color:#431407;background:radial-gradient(circle at 34% 28%,#fbbf24 0 8%,transparent 24%),radial-gradient(circle at 68% 72%,rgba(124,45,18,.5),transparent 34%),radial-gradient(circle at 50% 45%,#fbbf24 0%,#f59e0b 34%,#d97706 62%,#92400e 84%,#78350f 100%);box-shadow:0 26px 50px rgba(0,0,0,.62),0 0 0 10px rgba(255,106,0,.14),0 0 74px rgba(255,106,0,.75),inset 0 -20px 30px rgba(69,26,3,.55),inset 0 16px 26px rgba(255,237,213,.42);animation:kkPulse 1.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+  .kk-cookie:hover{filter:brightness(1.07)}
   .kk-cookie:focus-visible{outline:4px solid var(--gold);outline-offset:6px}
   .kk-cookie.squash{animation:kkSquash .3s ease}
-  @keyframes kkPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
-  @keyframes kkSquash{0%{transform:scale(1,1)}35%{transform:scale(1.13,.82) rotate(-2deg)}65%{transform:scale(.94,1.1) rotate(1.5deg)}100%{transform:scale(1,1)}}
-  .kk-chip{position:absolute;width:34px;height:27px;border-radius:48% 52% 55% 45%;background:radial-gradient(circle at 35% 30%,#7c2d12,#2a0d04 72%);box-shadow:inset 0 3px 5px rgba(255,237,213,.22),0 3px 5px rgba(0,0,0,.32);pointer-events:none}
-  .kk-face{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-family:"Anton",sans-serif;font-size:clamp(1.05rem,4vw,1.35rem);letter-spacing:.06em;text-transform:uppercase;color:#fff7ed;text-shadow:0 3px 0 rgba(69,26,3,.75),0 0 18px rgba(255,61,0,.8);pointer-events:none;white-space:nowrap}
+  @keyframes kkPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  @keyframes kkSquash{0%{transform:scale(1,1)}35%{transform:scale(1.14,.8) rotate(-2deg)}65%{transform:scale(.93,1.12) rotate(1.5deg)}100%{transform:scale(1,1)}}
+  .kk-chip{position:absolute;width:40px;height:32px;border-radius:48% 52% 55% 45%;background:radial-gradient(circle at 35% 30%,#7c2d12,#2a0d04 72%);box-shadow:inset 0 3px 5px rgba(255,237,213,.22),0 3px 5px rgba(0,0,0,.32);pointer-events:none}
+  .kk-face{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font-family:"Anton",sans-serif;font-size:clamp(1.25rem,5vw,1.7rem);letter-spacing:.06em;text-transform:uppercase;color:#fff7ed;text-shadow:0 3px 0 rgba(69,26,3,.75),0 0 20px rgba(255,61,0,.85);pointer-events:none;white-space:nowrap}
   .kk-fx{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-  .kk-plus{position:absolute;transform:translate(-50%,-50%);font-family:"Anton",sans-serif;font-size:clamp(1.35rem,5vw,2rem);color:#ffe9b0;text-shadow:0 3px 0 rgba(0,0,0,.65),0 0 18px rgba(255,140,0,.9);animation:kkRise .9s ease-out forwards;white-space:nowrap}
-  @keyframes kkRise{to{transform:translate(-50%,-190%) rotate(-4deg);opacity:0}}
-  .kk-crumb{position:absolute;width:9px;height:9px;border-radius:35% 65% 55% 45%;background:var(--c,#f59e0b);box-shadow:0 0 12px rgba(255,140,0,.85);animation:kkCrumb .78s ease-out forwards}
+  .kk-plus{position:absolute;transform:translate(-50%,-50%);font-family:"Anton",sans-serif;font-size:clamp(1.5rem,6vw,2.3rem);color:#ffe9b0;text-shadow:0 3px 0 rgba(0,0,0,.65),0 0 20px rgba(255,140,0,.95);animation:kkRise .95s ease-out forwards;white-space:nowrap}
+  @keyframes kkRise{to{transform:translate(-50%,-210%) rotate(-4deg);opacity:0}}
+  .kk-crumb{position:absolute;width:9px;height:9px;border-radius:35% 65% 55% 45%;background:var(--c,#f59e0b);box-shadow:0 0 12px rgba(255,140,0,.9);animation:kkCrumb .78s ease-out forwards}
   @keyframes kkCrumb{to{transform:translate(var(--x),var(--y)) rotate(260deg) scale(.35);opacity:0}}
-  .kk-golden{position:absolute;z-index:5;width:82px;height:82px;border-radius:50%;border:4px solid #fef3c7;cursor:pointer;background:radial-gradient(circle at 35% 28%,#fff7cc,#facc15 42%,#d97706 82%);box-shadow:0 0 0 7px rgba(250,204,21,.18),0 0 44px rgba(250,204,21,.95),inset 0 -10px 18px rgba(146,64,14,.5);font-size:2rem;animation:kkGold .72s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent}
+  .kk-golden{position:absolute;z-index:5;width:88px;height:88px;border-radius:50%;border:4px solid #fef3c7;cursor:pointer;background:radial-gradient(circle at 35% 28%,#fff7cc,#facc15 42%,#d97706 82%);box-shadow:0 0 0 7px rgba(250,204,21,.18),0 0 48px rgba(250,204,21,.95),inset 0 -10px 18px rgba(146,64,14,.5);font-size:2.1rem;animation:kkGold .72s ease-in-out infinite alternate;-webkit-tap-highlight-color:transparent}
   .kk-golden[hidden]{display:none}
   .kk-golden:focus-visible{outline:4px solid #fff7cc;outline-offset:4px}
   @keyframes kkGold{from{transform:scale(.92) rotate(-8deg)}to{transform:scale(1.1) rotate(8deg)}}
-  .kk-count{text-align:center;margin-top:16px}
-  .kk-count-num{font-family:"Anton",sans-serif;font-size:clamp(2.5rem,8vw,4.2rem);line-height:1;color:#ffe9b0;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 34px rgba(255,140,0,.65);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-  .kk-count-lbl{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--fire2);margin-top:5px}
-  .kk-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-  .kk-stat{border:1px solid rgba(255,140,40,.38);border-radius:14px;padding:11px 8px;text-align:center;background:rgba(26,13,7,.68)}
-  .kk-stat b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:1.28rem;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .kk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  .kk-stat{border:1px solid rgba(255,140,40,.42);border-radius:14px;padding:11px 6px;text-align:center;background:rgba(26,13,7,.72)}
+  .kk-stat b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:1.3rem;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
   .kk-stat span{font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.09em;text-transform:uppercase;font-size:.86rem;color:var(--muted)}
-  .kk-msg{min-height:3.1em;margin-top:14px;text-align:center;font-weight:600;color:#ffd9a8}
-  .kk-rebirth{margin-top:16px;border:1px solid rgba(167,139,250,.62);border-radius:18px;padding:17px;background:radial-gradient(360px 160px at 50% 0%,rgba(139,92,246,.34),transparent 68%),rgba(26,13,7,.72);text-align:center}
-  .kk-rebirth h3,.kk-up-panel h3,.kk-rank-panel h3,.kk-help-panel h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.06em;text-transform:uppercase}
+  .kk-msg{min-height:3.1em;margin-top:12px;text-align:center;font-weight:600;color:#ffd9a8}
+  .kk-up-panel,.kk-rank-panel,.kk-help-panel{border:1px solid var(--line);border-radius:20px;background:rgba(10,5,3,.52);padding:18px 14px;margin-top:16px}
+  .kk-up-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:end;justify-content:space-between;margin-bottom:14px}
+  .kk-up-head p{color:var(--dim);font-size:.92rem}
+  .kk-rebirth h3,.kk-up-panel h3,.kk-rank-panel h3,.kk-help-panel h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.55rem;letter-spacing:.06em;text-transform:uppercase}
   .kk-rebirth h3 span,.kk-up-panel h3 span,.kk-rank-panel h3 span{color:var(--fire2)}
+  .kk-upgrades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kk-up{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;min-height:132px;padding:12px;border-radius:16px;border:1px solid rgba(255,194,28,.58);background:linear-gradient(180deg,rgba(66,32,9,.92),rgba(26,13,7,.94));color:var(--text);text-align:left;cursor:pointer;box-shadow:0 0 18px rgba(255,140,0,.16);transition:transform .13s ease,border-color .13s ease,filter .13s ease;-webkit-tap-highlight-color:transparent}
+  .kk-up:hover:not([disabled]){transform:translateY(-2px);border-color:rgba(255,220,130,.95);filter:brightness(1.1)}
+  .kk-up:active:not([disabled]){transform:scale(.97)}
+  .kk-up:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .kk-up[disabled]{opacity:.58;filter:grayscale(.65);cursor:not-allowed;box-shadow:none}
+  .kk-up-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:radial-gradient(circle at 50% 32%,rgba(255,194,28,.42),rgba(255,85,0,.16));border:1px solid rgba(255,180,90,.55)}
+  .kk-up-main{min-width:0;width:100%}
+  .kk-up-name{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.14rem;line-height:1.08;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+  .kk-level{padding:1px 7px;border-radius:999px;background:rgba(255,194,28,.16);border:1px solid rgba(255,194,28,.5);color:var(--gold);font-size:.76rem;letter-spacing:.06em;white-space:nowrap}
+  .kk-up-desc{display:block;color:var(--muted);font-size:.86rem;line-height:1.3;margin-top:3px}
+  .kk-up-price{display:block;margin-top:auto;padding-top:6px;font-weight:800;color:#ffe9b0;font-variant-numeric:tabular-nums}
+  .kk-up[disabled] .kk-up-price{color:var(--dim)}
+  .kk-rebirth{margin-top:16px;border:1px solid rgba(167,139,250,.62);border-radius:20px;padding:18px 16px;background:radial-gradient(360px 160px at 50% 0%,rgba(139,92,246,.36),transparent 68%),rgba(26,13,7,.76);text-align:center}
   .kk-rebirth p,.kk-help-panel p{color:var(--muted);font-size:.96rem;margin-top:7px}
   .kk-rebirth p b,.kk-help-panel p b{color:var(--gold)}
   .kk-rebirth-btn{width:100%;margin-top:14px;justify-content:center}
@@ -2124,22 +2148,10 @@
   .kk-confirm[hidden]{display:none}
   .kk-confirm p{margin:0;color:#ffe9b0}
   .kk-confirm .sh-controls{justify-content:flex-start}
-  .kk-up-head{display:flex;flex-wrap:wrap;gap:8px;align-items:end;justify-content:space-between;margin-bottom:14px}
-  .kk-up-head p{color:var(--dim);font-size:.92rem}
-  .kk-upgrades{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .kk-up{display:grid;grid-template-columns:48px minmax(0,1fr);gap:11px;align-items:center;width:100%;min-height:92px;padding:12px;border-radius:16px;border:1px solid rgba(255,194,28,.58);background:linear-gradient(180deg,rgba(58,28,8,.88),rgba(26,13,7,.9));color:var(--text);text-align:left;cursor:pointer;box-shadow:0 0 18px rgba(255,140,0,.16);transition:transform .13s ease,border-color .13s ease,filter .13s ease;-webkit-tap-highlight-color:transparent}
-  .kk-up:hover:not([disabled]){transform:translateY(-2px);border-color:rgba(255,220,130,.95);filter:brightness(1.08)}
-  .kk-up:active:not([disabled]){transform:scale(.98)}
-  .kk-up:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-  .kk-up[disabled]{opacity:.46;filter:grayscale(.72);cursor:not-allowed;box-shadow:none}
-  .kk-up-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.65rem;background:radial-gradient(circle at 50% 32%,rgba(255,194,28,.38),rgba(255,85,0,.14));border:1px solid rgba(255,180,90,.5)}
-  .kk-up-main{min-width:0}
-  .kk-up-name{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.13rem;line-height:1.08;letter-spacing:.04em;text-transform:uppercase}
-  .kk-level{padding:1px 7px;border-radius:999px;background:rgba(255,194,28,.16);border:1px solid rgba(255,194,28,.5);color:var(--gold);font-size:.78rem;letter-spacing:.06em}
-  .kk-up-desc{display:block;color:var(--muted);font-size:.87rem;line-height:1.3;margin-top:3px}
-  .kk-up-price{display:block;margin-top:6px;font-weight:800;color:#ffe9b0;font-variant-numeric:tabular-nums}
-  .kk-up[disabled] .kk-up-price{color:var(--dim)}
-  .kk-bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:18px;align-items:start}
+  .kk-rank-list{margin-top:14px}
+  .kk-rank-list li:nth-child(1){border-color:rgba(255,194,28,.9);background:linear-gradient(90deg,rgba(255,194,28,.2),rgba(26,13,7,.7));box-shadow:0 0 20px rgba(255,170,0,.3)}
+  .kk-rank-list li:nth-child(2){border-color:rgba(229,231,235,.65);background:linear-gradient(90deg,rgba(209,213,219,.16),rgba(26,13,7,.7))}
+  .kk-rank-list li:nth-child(3){border-color:rgba(245,158,11,.75);background:linear-gradient(90deg,rgba(180,83,9,.22),rgba(26,13,7,.7))}
   .kk-rank-note{color:var(--dim);font-size:.9rem;margin-top:12px}
   .kk-rank-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:14px}
   .kk-rank-form input{min-width:0;min-height:50px;padding:11px 13px;border-radius:12px;background:rgba(10,5,3,.68);border:1px solid var(--line);color:var(--text);font:inherit}
@@ -2148,10 +2160,9 @@
   .kk-rank-msg{min-height:1.5em;margin-top:9px;color:var(--gold);font-weight:600;font-size:.94rem}
   .kk-rank-list .rank-score{font-size:1.08rem;text-align:right}
   .kk-rank-list .rank-score small{display:block;font-family:"Barlow",sans-serif;font-size:.76rem;color:var(--muted);font-weight:600}
-  @media (max-width:920px){.kk-layout{grid-template-columns:1fr}.kk-stage-panel{max-width:560px;width:100%;margin:0 auto}}
-  @media (max-width:760px){.kk-bottom{grid-template-columns:1fr}#klicker{scroll-margin-top:200px}}
-  @media (max-width:620px){.kk-box{padding:18px 13px}.kk-stage-panel,.kk-up-panel,.kk-rank-panel,.kk-help-panel{padding:16px 13px}.kk-stage{min-height:300px}.kk-upgrades{grid-template-columns:1fr}.kk-rank-form{grid-template-columns:1fr}.kk-rank-form .btn{justify-content:center}.kk-top{justify-content:center;text-align:center}}
-  @media (prefers-reduced-motion:reduce){.kk-stage::before,.kk-stage::after,.kk-cookie-wrap,.kk-cookie,.kk-golden{animation:none}.kk-plus,.kk-crumb{animation-duration:.01s}.kk-up{transition:none}.kk-up:hover:not([disabled]){transform:none}}
+  @media (max-width:760px){#klicker{scroll-margin-top:200px}}
+  @media (max-width:420px){.kk-box{padding:16px 11px 18px}.kk-up-panel,.kk-rank-panel,.kk-help-panel{padding:15px 11px}.kk-up{padding:10px;min-height:126px}.kk-up-name{font-size:1.04rem}.kk-rank-form{grid-template-columns:1fr}.kk-rank-form .btn{justify-content:center}}
+  @media (prefers-reduced-motion:reduce){.kk-stage::before,.kk-stage::after,.kk-cookie-wrap,.kk-cookie,.kk-golden,.kk-flame{animation:none}.kk-plus,.kk-crumb{animation-duration:.01s}.kk-up{transition:none}.kk-up:hover:not([disabled]){transform:none}}
 </style>
 <script>
 window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:"start",test:"start",sounds:"start",spruch:"start",update:"start",teamabend:"start",ideen:"start",faq:"start",spieler:"spieler","karte-anpassen":"spieler",siege:"spieler",clips:"spieler",anfrage:"spieler",spiele:"spielhalle",shooter:"spielhalle",battlepass:"spielhalle",zerobuild:"spielhalle",klicker:"spielhalle",profil:"freunde",freunde:"freunde",nachrichten:"nachrichten",chat:"nachrichten",anmelden:"anmelden"};
@@ -3521,81 +3532,79 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         <button class="sh-small-btn kk-sound" id="kkSoundBtn" type="button" aria-pressed="true">🔊 Sound: An</button>
       </div>
 
-      <div class="kk-layout">
-        <div class="kk-stage-panel">
-          <div class="kk-stage" id="kkStage">
-            <div class="kk-cookie-wrap">
-              <button class="kk-cookie" id="kkCookie" type="button" aria-label="Feuer-Keks antippen und Kekse sammeln">
-                <span class="kk-chip" style="left:17%;top:18%"></span>
-                <span class="kk-chip" style="left:66%;top:14%;width:27px;height:22px"></span>
-                <span class="kk-chip" style="left:78%;top:43%;width:30px;height:24px"></span>
-                <span class="kk-chip" style="left:15%;top:62%;width:29px;height:23px"></span>
-                <span class="kk-chip" style="left:43%;top:76%;width:36px;height:28px"></span>
-                <span class="kk-chip" style="left:70%;top:72%;width:25px;height:20px"></span>
-                <span class="kk-chip" style="left:38%;top:24%;width:24px;height:19px"></span>
-                <span class="kk-face">Tip mich!</span>
-              </button>
-            </div>
-            <button class="kk-golden" id="kkGolden" type="button" hidden aria-label="Goldenen Keks antippen und Bonus abholen">🍪</button>
-            <div class="kk-fx" id="kkFx" aria-hidden="true"></div>
-          </div>
+      <div class="kk-count" aria-live="off">
+        <div class="kk-count-num"><span id="kkCookies">0</span> <span class="kk-count-word">Kekse</span></div>
+        <div class="kk-per-sec">🍪 pro Sekunde: <b id="kkPerSec">0</b></div>
+      </div>
 
-          <div class="kk-count" aria-live="off">
-            <div class="kk-count-num" id="kkCookies">0</div>
-            <div class="kk-count-lbl">🍪 Kekse</div>
-          </div>
-          <div class="kk-stats">
-            <div class="kk-stat"><b id="kkPerClick">+1</b><span>pro Tipp</span></div>
-            <div class="kk-stat"><b id="kkPerSec">0</b><span>pro Sekunde</span></div>
-            <div class="kk-stat"><b id="kkRebirths">0</b><span>Wiedergeburten</span></div>
-            <div class="kk-stat"><b id="kkBonus">+0 %</b><span>Keks-Bonus</span></div>
-          </div>
-          <p class="kk-msg" id="kkMsg" role="status" aria-live="polite">Tippe den Feuer-Keks an, Legende! Jeder Tipp zählt – und der Keks hüpft vor Freude.</p>
-
-          <div class="kk-rebirth">
-            <h3>♻️ <span>Wiedergeburt</span></h3>
-            <p id="kkRebirthText">Starte neu und bekomme für immer <b>+25&nbsp;% mehr Kekse</b> – pro Tipp und pro Sekunde. Jede weitere Wiedergeburt legt nochmal 25&nbsp;% drauf.</p>
-            <button class="build-btn kk-rebirth-btn" id="kkRebirthBtn" type="button" disabled>Wiedergeburt · 50.000 🍪</button>
-            <div class="kk-confirm" id="kkConfirm" hidden>
-              <p id="kkConfirmText"></p>
-              <div class="sh-controls">
-                <button class="btn btn-fire" id="kkConfirmYes" type="button">Ja, wiedergeboren werden!</button>
-                <button class="sh-small-btn" id="kkConfirmNo" type="button">Abbrechen</button>
-              </div>
-            </div>
-          </div>
+      <div class="kk-stage" id="kkStage">
+        <span class="kk-flame f1" aria-hidden="true">🔥</span>
+        <span class="kk-flame f2" aria-hidden="true">🔥</span>
+        <span class="kk-flame f3" aria-hidden="true">🔥</span>
+        <span class="kk-flame f4" aria-hidden="true">🔥</span>
+        <div class="kk-cookie-wrap">
+          <button class="kk-cookie" id="kkCookie" type="button" aria-label="Feuer-Keks antippen und Kekse sammeln">
+            <span class="kk-chip" style="left:17%;top:18%"></span>
+            <span class="kk-chip" style="left:66%;top:14%;width:32px;height:26px"></span>
+            <span class="kk-chip" style="left:78%;top:43%;width:35px;height:28px"></span>
+            <span class="kk-chip" style="left:15%;top:62%;width:34px;height:27px"></span>
+            <span class="kk-chip" style="left:43%;top:76%;width:42px;height:33px"></span>
+            <span class="kk-chip" style="left:70%;top:72%;width:29px;height:24px"></span>
+            <span class="kk-chip" style="left:38%;top:24%;width:28px;height:22px"></span>
+            <span class="kk-face">Tip mich!</span>
+          </button>
         </div>
+        <button class="kk-golden" id="kkGolden" type="button" hidden aria-label="Goldenen Keks antippen und Bonus abholen">🍪</button>
+        <div class="kk-fx" id="kkFx" aria-hidden="true"></div>
+      </div>
 
-        <div class="kk-up-panel">
-          <div class="kk-up-head">
-            <h3>🔥 Upgrades <span>der GmbH</span></h3>
-            <p>Preis steigt mit jeder Stufe · Ausgegraut = noch zu teuer</p>
+      <div class="kk-stats">
+        <div class="kk-stat"><b id="kkPerClick">+1</b><span>pro Tipp</span></div>
+        <div class="kk-stat"><b id="kkRebirths">0</b><span>Wiedergeburten</span></div>
+        <div class="kk-stat"><b id="kkBonus">+0 %</b><span>Keks-Bonus</span></div>
+      </div>
+      <p class="kk-msg" id="kkMsg" role="status" aria-live="polite">Tippe den Feuer-Keks an, Legende! Jeder Tipp zählt – und der Keks hüpft vor Freude.</p>
+
+      <div class="kk-up-panel">
+        <div class="kk-up-head">
+          <h3>🔥 Upgrades <span>der GmbH</span></h3>
+          <p>Preis steigt mit jeder Stufe · Ausgegraut = noch zu teuer</p>
+        </div>
+        <div class="kk-upgrades" id="kkUpgrades"></div>
+      </div>
+
+      <div class="kk-rebirth">
+        <h3>♻️ <span>Wiedergeburt</span></h3>
+        <p id="kkRebirthText">Starte neu und bekomme für immer <b>+25&nbsp;% mehr Kekse</b> – pro Tipp und pro Sekunde. Jede weitere Wiedergeburt legt nochmal 25&nbsp;% drauf.</p>
+        <button class="build-btn kk-rebirth-btn" id="kkRebirthBtn" type="button" disabled>Wiedergeburt · 50.000 🍪</button>
+        <div class="kk-confirm" id="kkConfirm" hidden>
+          <p id="kkConfirmText"></p>
+          <div class="sh-controls">
+            <button class="btn btn-fire" id="kkConfirmYes" type="button">Ja, wiedergeboren werden!</button>
+            <button class="sh-small-btn" id="kkConfirmNo" type="button">Abbrechen</button>
           </div>
-          <div class="kk-upgrades" id="kkUpgrades"></div>
         </div>
       </div>
 
-      <div class="kk-bottom">
-        <div class="kk-rank-panel">
-          <h3>👑 Rangliste · <span>Top Klicker</span></h3>
-          <ol class="rank-list kk-rank-list" id="kkRankList"></ol>
-          <p class="rank-empty" id="kkRankEmpty">Rangliste wird geladen …</p>
-          <form class="kk-rank-form" id="kkRankForm">
-            <input id="kkName" type="text" maxlength="30" autocomplete="off" placeholder="Dein Gamertag" aria-label="Dein Gamertag für die Keks-Rangliste">
-            <button class="btn btn-fire" id="kkRankSave" type="submit">Eintragen</button>
-          </form>
-          <p class="kk-rank-msg" id="kkRankMsg" role="status" aria-live="polite"></p>
-          <p class="kk-rank-note" id="kkRankNote">Gezählt werden deine Kekse insgesamt und deine Wiedergeburten. Angemeldet steht dein Gamertag automatisch hier und dein Stand wird laufend eingetragen.</p>
-        </div>
+      <div class="kk-rank-panel">
+        <h3>👑 Rangliste · <span>Top Klicker</span></h3>
+        <ol class="rank-list kk-rank-list" id="kkRankList"></ol>
+        <p class="rank-empty" id="kkRankEmpty">Rangliste wird geladen …</p>
+        <form class="kk-rank-form" id="kkRankForm">
+          <input id="kkName" type="text" maxlength="30" autocomplete="off" placeholder="Dein Gamertag" aria-label="Dein Gamertag für die Keks-Rangliste">
+          <button class="btn btn-fire" id="kkRankSave" type="submit">Eintragen</button>
+        </form>
+        <p class="kk-rank-msg" id="kkRankMsg" role="status" aria-live="polite"></p>
+        <p class="kk-rank-note" id="kkRankNote">Gezählt werden deine Kekse insgesamt und deine Wiedergeburten. Angemeldet steht dein Gamertag automatisch hier und dein Stand wird laufend eingetragen.</p>
+      </div>
 
-        <div class="kk-help-panel">
-          <h3>So läuft's</h3>
-          <p><b>Tippen</b> gibt Kekse, <b>Upgrades</b> geben noch mehr – pro Tipp oder automatisch pro Sekunde. Dein Fortschritt bleibt auf diesem Gerät gespeichert, auch wenn du die Seite zumachst. Beim Wiederkommen gibt es <b>Offline-Kekse</b> für bis zu 8 Stunden.</p>
-          <p>Der <b>goldene Keks</b> taucht zufällig auf: Schnell antippen für einen fetten Bonus! <b>Angemeldet</b> geben je <b>100 Kekse 1 XP</b> für den gratis Battle Pass.</p>
-          <div class="sh-controls" style="justify-content:flex-start">
-            <a class="sh-small-btn" href="#battlepass">🎁 Zum Battle Pass</a>
-            <a class="sh-small-btn" href="#spiele">Zum Start-Menü</a>
-          </div>
+      <div class="kk-help-panel">
+        <h3>So läuft's</h3>
+        <p><b>Tippen</b> gibt Kekse, <b>Upgrades</b> geben noch mehr – pro Tipp oder automatisch pro Sekunde. Dein Fortschritt bleibt auf diesem Gerät gespeichert, auch wenn du die Seite zumachst. Beim Wiederkommen gibt es <b>Offline-Kekse</b> für bis zu 8 Stunden.</p>
+        <p>Der <b>goldene Keks</b> taucht zufällig auf: Schnell antippen für einen fetten Bonus! <b>Angemeldet</b> geben je <b>100 Kekse 1 XP</b> für den gratis Battle Pass.</p>
+        <div class="sh-controls" style="justify-content:flex-start">
+          <a class="sh-small-btn" href="#battlepass">🎁 Zum Battle Pass</a>
+          <a class="sh-small-btn" href="#spiele">Zum Start-Menü</a>
         </div>
       </div>
     </div>
@@ -10310,8 +10319,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     { id:"finger", icon:"👆", name:"Starker Finger", click:1, sec:0, cost:15, growth:1.16 },
     { id:"lama", icon:"🦙", name:"Loot-Lama", click:0, sec:1, cost:60, growth:1.15 },
     { id:"ofen", icon:"🔥", name:"Feuer-Ofen", click:0, sec:5, cost:300, growth:1.16 },
-    { id:"ak", icon:"🎯", name:"Goldene AK", click:8, sec:0, cost:900, growth:1.17 },
     { id:"storm", icon:"🌩️", name:"Storm-Maschine", click:0, sec:22, cost:1800, growth:1.16 },
+    { id:"ak", icon:"🎯", name:"Goldene AK", click:8, sec:0, cost:900, growth:1.17 },
     { id:"fabrik", icon:"🏭", name:"GmbH-Fabrik", click:0, sec:90, cost:7500, growth:1.17 },
     { id:"rakete", icon:"🚀", name:"Keks-Rakete", click:45, sec:0, cost:15000, growth:1.18 },
     { id:"deadpool", icon:"⚔️", name:"Deadpool-Helfer", click:0, sec:380, cost:32000, growth:1.17 },
