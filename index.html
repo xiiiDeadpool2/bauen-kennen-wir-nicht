@@ -3079,6 +3079,94 @@
     .kk-flame{text-shadow:0 0 14px rgba(255,120,0,.9)}
   }
 
+
+  /* ============================================================
+     PERFORMANCE 2 (Handy, radikal): Eingaben und Scrollen sofort.
+     - Keine Tipp-Verzoegerung (touch-action, kein Smooth-Scroll
+       auf dem Handy, Keks reagiert auf pointerdown statt click).
+     - Hintergrund-Nebel/Wolken stehen still (Bild bleibt gleich),
+       nur das kleine Canvas malt Sternschnuppen/Flammen weiter.
+     - Glow-Schatten auf dem Handy kleiner (gleiche Farben, nur
+       weniger Blur-Flaeche pro Karte = fluessiges Scrollen).
+     - Animationen laufen nur im sichtbaren Abschnitt
+       (.anim-off setzt ein IntersectionObserver im Skript).
+     - Kein content-visibility mehr: Abschnitte blenden nicht
+       mehr verspaetet ein und die Scrollhoehe springt nicht.
+     ============================================================ */
+  a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  section.anim-off *,section.anim-off *::before,section.anim-off *::after,
+  header.anim-off *,header.anim-off *::before,header.anim-off *::after,
+  footer.anim-off *,footer.anim-off *::before,footer.anim-off *::after{
+    animation-play-state:paused!important}
+  /* Spiele-Vollbild laeuft immer, auch wenn der Abschnitt dahinter
+     gerade nicht im Bild ist. */
+  section.anim-off .kk-fs *,section.anim-off .kk-fs *::before,
+  section.anim-off .kk-fs *::after,section.anim-off .sh-fs *,
+  section.anim-off .sh-fs *::before,section.anim-off .sh-fs *::after,
+  section.anim-off .zb-fs *,section.anim-off .zb-fs *::before,
+  section.anim-off .zb-fs *::after,
+  section.anim-off :fullscreen *,section.anim-off :fullscreen *::before,
+  section.anim-off :fullscreen *::after{
+    animation-play-state:running!important}
+  @media (max-width:760px){
+    html{scroll-behavior:auto}
+    #bgScene>*{animation:none!important}
+    .bg-nebula{inset:0}
+    section[data-bereich],.kk-daily,.kk-up-panel,.kk-skin-panel,
+    .kk-ach-panel,.kk-rebirth,.kk-rank-panel,.kk-help-panel{
+      content-visibility:visible}
+    .card,.idea,.skin-card,.player,.bereich-karte,.gm-card,.stat,
+    .clip-card,.sh-card,.auth-card,.bp-reward{
+      box-shadow:0 0 12px rgba(var(--glow),.45),inset 0 0 10px rgba(var(--glow),.10)}
+    .arena,.slogan,.join-box,.night-box,.vr-box,.update-box,.visitor-box,
+    .auth-box,.profile-box,.gm-box,.request-preview,.clip-empty,
+    .rules li,.steps li,.faq details,.sound-btn{
+      box-shadow:0 0 16px rgba(255,106,0,.32),inset 0 0 12px rgba(255,106,0,.08)}
+    .shooter-box{box-shadow:0 0 16px rgba(255,90,0,.3)}
+    .zb-box{box-shadow:0 0 14px rgba(34,211,238,.24)}
+    h1,.sec-head h2,.arena .big,.clip-empty h3,.lobby-status h2,
+    .gm-card h3,.bereich-karte h3{
+      text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 18px rgba(255,120,0,.55)}
+    .hero-img{box-shadow:0 0 0 6px rgba(255,90,0,.08),
+      0 0 34px rgba(255,90,0,.45),0 18px 36px rgba(0,0,0,.7)}
+    .kk-box{box-shadow:0 0 26px rgba(255,140,0,.4),
+      inset 0 0 0 1px rgba(255,170,80,.25)}
+    .kk-count-num{text-shadow:0 3px 0 rgba(0,0,0,.45),
+      0 0 22px rgba(255,150,0,.9)}
+    .kk-up{box-shadow:0 0 10px rgba(255,140,0,.25)}
+    .kk-golden{box-shadow:0 0 0 5px rgba(250,204,21,.18),
+      0 0 24px rgba(250,204,21,.9),inset 0 -8px 14px rgba(146,64,14,.5)}
+    .skin-card.bp-has-frame,.bp-preview.bp-has-frame{
+      box-shadow:inset 0 3px 3px rgba(255,255,255,.4),
+        inset 0 -4px 6px rgba(0,0,0,.55),
+        0 0 24px var(--bp-frame,#ffc21c),0 12px 28px rgba(0,0,0,.5)}
+    .skin-card.bp-fx-glow,.bp-preview.bp-fx-glow,
+    .skin-card.bp-fx-aura,.bp-preview.bp-fx-aura,
+    .skin-card.bp-fx-electric,.bp-preview.bp-fx-electric{
+      box-shadow:0 0 26px var(--bp-fx,#ff6a00),
+        inset 0 0 22px var(--bp-fx,#ff6a00),0 12px 28px rgba(0,0,0,.5)}
+    .skin-card.bp-fx-rainbow,.bp-preview.bp-fx-rainbow{
+      box-shadow:0 0 28px rgba(217,70,239,.85),
+        inset 0 0 22px rgba(217,70,239,.5)}
+    .skin-card.timo-skull{box-shadow:0 0 22px rgba(139,92,246,.6),
+      0 0 34px rgba(255,170,0,.3)}
+    .skin-card.alex-goldfire{box-shadow:0 0 22px rgba(255,170,0,.5),
+      0 0 34px rgba(255,77,141,.3)}
+    .rank-badge.rank-unreal,.bp-badge.bp-badge-unreal,
+    .kk-rank-badge[data-tier="8"]{
+      box-shadow:0 0 18px rgba(217,70,239,.9),
+        inset 0 0 14px rgba(255,255,255,.25)}
+    .bp-icon,.bp-icon.r-fire{
+      box-shadow:inset 0 3px 5px rgba(255,255,255,.5),
+        inset 0 -6px 9px rgba(0,0,0,.45),0 0 14px rgba(255,150,40,.55)}
+    .rank-badge::before,.bp-badge::before,.kk-rank-badge::before{
+      mix-blend-mode:normal;opacity:.35}
+    #stormOverlay{box-shadow:inset 0 0 28px 2px rgba(124,58,237,.26)}
+    .btn-fire{box-shadow:0 6px 18px rgba(255,90,0,.45),
+      inset 0 1px 0 rgba(255,255,255,.35)}
+    .build-btn{box-shadow:0 8px 20px rgba(255,90,0,.5),
+      inset 0 1px 0 rgba(255,255,255,.35)}
+  }
 </style>
 <script>
 window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:"start",test:"start",sounds:"start",spruch:"start",update:"start",teamabend:"start",ideen:"start",faq:"start",spieler:"spieler","karte-anpassen":"spieler",siege:"spieler",clips:"spieler",anfrage:"spieler",spiele:"spielhalle",shooter:"spielhalle",battlepass:"spielhalle",zerobuild:"spielhalle",klicker:"spielhalle",profil:"freunde",freunde:"freunde",nachrichten:"nachrichten",chat:"nachrichten",anmelden:"anmelden"};
@@ -5139,9 +5227,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var ctx = canvas.getContext("2d");
   var W = 0, H = 0, sparks = [], stars = [], meteors = [], rain = [], cracks = [], flames = [];
   var isSmall = window.innerWidth < 640;
-  var COUNT = reduceMotion ? 6 : (isSmall ? 9 : 14);
-  var RAIN_COUNT = reduceMotion ? 5 : (isSmall ? 8 : 12);
-  var STAR_COUNT = reduceMotion ? 30 : (isSmall ? 42 : 70);
+  var COUNT = reduceMotion ? 5 : (isSmall ? 6 : 14);
+  var RAIN_COUNT = reduceMotion ? 4 : (isSmall ? 5 : 12);
+  var STAR_COUNT = reduceMotion ? 24 : (isSmall ? 26 : 70);
   var MAX_METEORS = isSmall ? 1 : 2;
   var starAlpha = 1; /* Tag/Nacht: tags weniger Sterne, nachts volle Kraft */
 
@@ -5298,7 +5386,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
        dafuer NICHT neu aufbauen (ruckelt sonst bei jedem Scrollen). */
     if (!force && W > 0 && Math.abs(iw - lastIw) < 2 && Math.abs(ih - lastIh) < 140) return;
     lastIw = iw; lastIh = ih;
-    var scale = Math.min(1, (iw < 640 ? 760 : 1100) / iw);
+    var scale = Math.min(1, (iw < 640 ? 460 : 1100) / iw);
     W = canvas.width = Math.round(iw * scale);
     H = canvas.height = Math.round(ih * scale);
     makeStars();
@@ -5435,13 +5523,13 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
        kurz pausieren, danach geht es automatisch weiter. */
     if (document.hidden || document.fullscreenElement || bgGameFs ||
         document.documentElement.getAttribute("data-aktiv") === "spielhalle" ||
-        (ts && ts - bgScrollAt < 110)){ lastEmberTs = ts || 0; return; }
+        (ts && ts - bgScrollAt < 180)){ lastEmberTs = ts || 0; return; }
     if (!ts) return;
     /* Erster Frame: dt gross genug, sonst bleibt lastEmberTs 0 und
        die dt-Pruefung unten wuerde jeden Frame verwerfen (Canvas bliebe
        fuer immer leer - genau der "nur ein Bild"-Fehler). */
     var dt = lastEmberTs ? ts - lastEmberTs : 50;
-    if (dt < (reduceMotion ? 48 : 28)) return; /* ca. 30 Bilder/s reichen */
+    if (dt < (reduceMotion ? 56 : (isSmall ? 42 : 28))) return; /* Handy ca. 24 Bilder/s */
     dt = Math.min(dt, 50);
     lastEmberTs = ts;
     bgTime += dt;
@@ -5452,7 +5540,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     drawFlames(bgTime);
     if (bgTime >= nextMeteorAt && meteors.length < MAX_METEORS){
       spawnMeteor();
-      nextMeteorAt = bgTime + (reduceMotion ? 6000 + Math.random() * 4000 : 1700 + Math.random() * 2200);
+      nextMeteorAt = bgTime + (reduceMotion ? 6000 + Math.random() * 4000 : (isSmall ? 2600 + Math.random() * 2600 : 1700 + Math.random() * 2200));
     }
     for (var k = meteors.length - 1; k >= 0; k--){
       if (!drawMeteor(meteors[k], dt)) meteors.splice(k, 1);
@@ -10900,7 +10988,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   }
   window.addEventListener("online", function(){ fetchCards(); });
   window.setInterval(function(){
-    if (!document.hidden && !cardsFetch) fetchCards();
+    var akt = document.documentElement.getAttribute("data-aktiv");
+    if (!document.hidden && !cardsFetch &&
+        (akt === "spieler" || akt === "freunde")) fetchCards();
   }, 60000);
   document.addEventListener("bkwng-auth", function(ev){
     var d = (ev && ev.detail) || {};
@@ -13258,7 +13348,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   }
 
   var squashAnim = null;
-  cookieBtn.addEventListener("click", function(ev){
+  function kkTap(ev){
+    if (ev && ev.type === "click" && ev.detail > 0) return; /* schon per pointerdown gezaehlt */
     var now = Date.now();
     combo = (now - lastClickAt <= 1500) ? combo + 1 : 1;
     lastClickAt = now;
@@ -13282,7 +13373,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     spawnFx(p.x, p.y, gain, false);
     renderSoonLight();
     saveSoon();
-  });
+  }
+  cookieBtn.addEventListener("pointerdown", kkTap);
+  cookieBtn.addEventListener("click", kkTap);
 
   function buyUpgrade(idx){
     var u = UPGRADES[idx];
@@ -13793,6 +13886,22 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   window.setInterval(function(){
     if (!document.hidden && kkVisible) loadRanks();
   }, 120000);
+})();
+</script>
+
+<script>
+/* Performance: Dauer-Animationen nur dort laufen lassen, wo man
+   gerade hinschaut. Abschnitte ausserhalb des Bildschirms pausieren
+   (.anim-off), sobald sie sichtbar werden geht es weiter. */
+(function(){
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      e.target.classList.toggle("anim-off", !e.isIntersecting);
+    });
+  }, { rootMargin: "120px 0px" });
+  document.querySelectorAll("section[data-bereich],header[data-bereich],footer")
+    .forEach(function(el){ el.classList.add("anim-off"); io.observe(el); });
 })();
 </script>
 </body>
