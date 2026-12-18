@@ -3167,6 +3167,164 @@
     .build-btn{box-shadow:0 8px 20px rgba(255,90,0,.5),
       inset 0 1px 0 rgba(255,255,255,.35)}
   }
+  /* ---- Keks-Klicker Erweiterung: Fabrik, Wetter, Sammlung, Markt,
+     Rennen, Haustier, Zauber, Tresor, Mond, Turnier, Soziales.
+     Nur transform/opacity-Animationen, kleine Schatten (Handy). ---- */
+  .kk-panel{border:1px solid var(--line);border-radius:20px;background:rgba(52,29,13,.62);padding:18px 14px;margin-top:16px}
+  .kk-panel h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.55rem;letter-spacing:.06em;text-transform:uppercase}
+  .kk-panel h3 span{color:var(--fire2)}
+  .kk-panel>p{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .kk-panel>p b{color:var(--gold)}
+  .kk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+  .kk-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  @media (max-width:520px){.kk-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .kk-cardbtn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;min-height:118px;padding:12px;border-radius:16px;border:1px solid rgba(255,194,28,.5);background:linear-gradient(180deg,rgba(96,50,16,.92),rgba(52,27,11,.96));color:var(--text);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .kk-cardbtn:active:not([disabled]){transform:scale(.97)}
+  .kk-cardbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .kk-cardbtn[disabled]{opacity:.55;cursor:not-allowed}
+  .kk-cardbtn .ic{font-size:1.7rem;line-height:1}
+  .kk-cardbtn b{font-family:"Barlow Condensed",sans-serif;font-size:1.12rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.08}
+  .kk-cardbtn small{color:var(--muted);font-size:.84rem;line-height:1.3}
+  .kk-cardbtn .pr{margin-top:auto;padding-top:5px;font-weight:800;color:#ffe9b0;font-variant-numeric:tabular-nums}
+  .kk-cardbtn[disabled] .pr{color:var(--dim)}
+  .kk-cardbtn .pips{letter-spacing:2px;color:var(--gold);font-size:.8rem}
+  .kk-bar{height:12px;border-radius:999px;border:1px solid rgba(255,180,90,.5);background:rgba(26,13,7,.85);overflow:hidden;margin-top:10px}
+  .kk-bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left center;border-radius:999px;background:linear-gradient(90deg,#ff6a00,#ffc21c,#fef08a);transition:transform .25s ease-out}
+  .kk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .kk-row .build-btn{margin-top:0;flex:1 1 200px;justify-content:center;display:inline-flex;align-items:center}
+  .kk-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;border:1px solid rgba(255,194,28,.55);background:rgba(26,13,7,.72);font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem;color:#ffe9b0}
+  .kk-input{min-height:50px;padding:11px 13px;border-radius:12px;background:rgba(48,27,13,.68);border:1px solid var(--line);color:var(--text);font:inherit;min-width:0}
+  .kk-input:focus{outline:none;border-color:rgba(255,140,40,.8);box-shadow:0 0 0 3px rgba(255,106,0,.28)}
+  .kk-weather{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;border:1px solid rgba(103,232,249,.45);border-radius:14px;padding:10px 14px;background:rgba(8,47,73,.45);text-align:left}
+  .kk-weather b{font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase;color:#cffafe}
+  .kk-weather span{color:var(--muted);font-size:.9rem}
+  .kk-finger{width:100%;margin-top:10px;justify-content:center;display:inline-flex;align-items:center}
+  .kk-finger[disabled]{opacity:.55;cursor:not-allowed}
+  .kk-stage.kk-finger-on{box-shadow:inset 0 0 80px rgba(250,204,21,.55)}
+  .kk-stage.kk-moon{background:radial-gradient(circle at 50% 42%,rgba(167,139,250,.5),rgba(59,7,100,.35) 48%,transparent 74%),radial-gradient(2px 2px at 12% 18%,#fff,transparent 60%),radial-gradient(2px 2px at 84% 12%,#e9d5ff,transparent 60%),radial-gradient(3px 3px at 90% 66%,#fff,transparent 60%),radial-gradient(2px 2px at 8% 76%,#ddd6fe,transparent 60%),radial-gradient(2px 2px at 30% 90%,#fff,transparent 60%),linear-gradient(180deg,rgba(30,10,60,.55),rgba(10,5,30,.35))}
+  .kk-moon-badge{position:absolute;z-index:3;top:12px;right:14px;font-size:2rem;pointer-events:none;text-shadow:0 0 18px rgba(221,214,254,.95)}
+  .kk-pet{position:absolute;z-index:3;right:4%;bottom:6%;font-size:clamp(2.6rem,10vw,3.6rem);line-height:1;pointer-events:none;text-shadow:0 6px 14px rgba(0,0,0,.6);animation:kkPetHop 1.1s ease-in-out infinite}
+  .kk-pet[hidden],.kk-moon-badge[hidden]{display:none}
+  @keyframes kkPetHop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+  .kk-rain{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;display:none}
+  .kk-stage.kk-raining .kk-rain{display:block}
+  .kk-rain span{position:absolute;top:-8%;font-size:1.35rem;animation:kkRainFall 1.6s linear infinite;will-change:transform}
+  @keyframes kkRainFall{to{transform:translateY(560px) rotate(300deg)}}
+  .kk-collect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  @media (max-width:520px){.kk-collect{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .kk-ccard{border-radius:16px;padding:14px 10px;text-align:center;border:2px solid rgba(216,191,169,.5);background:linear-gradient(180deg,rgba(96,50,16,.85),rgba(40,20,8,.95))}
+  .kk-ccard .ic{font-size:2.2rem;line-height:1.1}
+  .kk-ccard b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.1;margin-top:5px}
+  .kk-ccard small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+  .kk-ccard.r-selten{border-color:rgba(34,211,238,.75)}
+  .kk-ccard.r-episch{border-color:rgba(167,139,250,.85)}
+  .kk-ccard.r-legendaer{border-color:rgba(255,194,28,.95);box-shadow:0 0 18px rgba(255,170,0,.4)}
+  .kk-ccard.locked{opacity:.5}
+  .kk-ccard.locked .ic{filter:grayscale(1)}
+  .kk-race-big{font-family:"Anton",sans-serif;font-size:clamp(2rem,8vw,3rem);line-height:1.05;text-align:center;color:#fff0c4;text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 26px rgba(255,150,0,.8);margin-top:12px;font-variant-numeric:tabular-nums}
+  .kk-card-rank{margin-top:12px}
+  .kk-card-rank a{display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border-radius:999px;text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:1rem;color:#1a0d07;background:linear-gradient(90deg,#ffc21c,#ff8a1e);box-shadow:0 0 18px rgba(255,170,0,.45)}
+  .kk-card-rank a.none{color:var(--muted);background:rgba(48,27,13,.6);border:1px dashed rgba(255,180,90,.55);box-shadow:none}
+  .kk-paused .kk-pet,.kk-paused .kk-rain span{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){.kk-pet,.kk-rain span{animation:none}.kk-bar i{transition:none}}
+  /* ---- Demonhearth5: Schatten-Karte wie Solo Leveling (nur seine) ---- */
+  .skin-card.demon-card{
+    border:2px solid rgba(168,85,247,.95);
+    background:
+      radial-gradient(340px 230px at 50% 0%,rgba(147,51,234,.55),transparent 68%),
+      radial-gradient(330px 230px at 50% 100%,rgba(88,28,135,.5),transparent 68%),
+      linear-gradient(180deg,#0a0618,#05030d 58%,#020108);
+    animation:demonGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes demonGlow{
+    0%,100%{box-shadow:0 0 32px rgba(147,51,234,.6),0 0 60px rgba(88,28,135,.45),inset 0 0 40px rgba(0,0,0,.8)}
+    50%{box-shadow:0 0 54px rgba(192,132,252,.9),0 0 92px rgba(147,51,234,.65),inset 0 0 40px rgba(0,0,0,.8)}
+  }
+  .skin-card.demon-card .rarity{
+    background:linear-gradient(90deg,#020108,#3b0764 34%,#9333ea 62%,#1e1b4b);
+    color:#f5d0fe;text-shadow:0 0 10px rgba(192,132,252,.95),0 1px 4px rgba(0,0,0,.9);
+  }
+  .skin-card.demon-card h3{
+    font-size:2.15rem;letter-spacing:.08em;
+    background:linear-gradient(180deg,#ffffff,#e9d5ff 34%,#c084fc 62%,#7e22ce);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 16px rgba(192,132,252,.9)) drop-shadow(0 3px 0 rgba(0,0,0,.85));
+  }
+  .skin-card.demon-card .role{border-color:rgba(192,132,252,.9);color:#e9d5ff;background:rgba(59,7,100,.5);box-shadow:0 0 18px rgba(147,51,234,.65)}
+  .skin-card.demon-card p{color:#d8b4fe}
+  .skin-card .photo-slot.demon-photo{
+    border:3px solid #a855f7;border-radius:24px;overflow:visible;
+    background:linear-gradient(160deg,#1e1b4b,#581c87 55%,#020108);
+    box-shadow:0 0 0 3px #020108,0 0 0 6px rgba(168,85,247,.75),
+      0 16px 36px rgba(0,0,0,.75),0 0 50px rgba(147,51,234,.75),0 0 84px rgba(88,28,135,.6);
+  }
+  .skin-card .photo-slot.demon-photo img{
+    inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);
+    border-radius:17px;outline:2px solid rgba(2,1,8,.95);
+    filter:saturate(1.2) contrast(1.18) brightness(.96) hue-rotate(-8deg);
+  }
+  .skin-card .photo-slot.demon-photo::before{
+    content:"";position:absolute;inset:-14px;border-radius:30px;z-index:0;pointer-events:none;
+    background:radial-gradient(60% 50% at 50% 100%,rgba(147,51,234,.65),transparent 72%);
+    animation:demonAura 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes demonAura{from{opacity:.55;transform:scale(.98)}to{opacity:1;transform:scale(1.03)}}
+  .skin-card .photo-slot.demon-photo::after{
+    content:"";position:absolute;inset:8px;border-radius:17px;z-index:2;pointer-events:none;
+    background:
+      radial-gradient(70% 36% at 50% 110%,rgba(147,51,234,.7),transparent 72%),
+      linear-gradient(180deg,rgba(2,1,8,.28),transparent 34%,transparent 62%,rgba(2,1,8,.55)),
+      linear-gradient(115deg,transparent 34%,rgba(233,213,255,.3) 50%,transparent 64%);
+    background-size:100% 100%,100% 100%,250% 100%;
+    animation:demonShine 3s ease-in-out infinite;
+  }
+  @keyframes demonShine{0%{background-position:0 0,0 0,120% 0}55%,100%{background-position:0 0,0 0,-120% 0}}
+  .demon-horn{
+    position:absolute;z-index:4;top:-26px;width:0;height:0;pointer-events:none;
+    border-left:15px solid transparent;border-right:15px solid transparent;
+    border-bottom:44px solid #0a0618;
+    filter:drop-shadow(0 0 8px rgba(192,132,252,1)) drop-shadow(0 2px 2px rgba(0,0,0,.9));
+  }
+  .demon-horn.l{left:12px;transform:rotate(-24deg)}
+  .demon-horn.r{right:12px;transform:rotate(24deg)}
+  .demon-flame{
+    position:absolute;z-index:4;bottom:-14px;font-size:30px;line-height:1;pointer-events:none;
+    filter:hue-rotate(72deg) saturate(1.6);
+    text-shadow:0 0 16px rgba(168,85,247,1),0 0 32px rgba(147,51,234,.9);
+    animation:demonFlicker .55s ease-in-out infinite alternate;
+  }
+  .demon-flame.f1{left:4%}.demon-flame.f2{left:26%;animation-delay:.15s;font-size:24px}
+  .demon-flame.f3{right:26%;animation-delay:.3s;font-size:24px}.demon-flame.f4{right:4%;animation-delay:.08s}
+  @keyframes demonFlicker{from{transform:scale(.9) rotate(-4deg)}to{transform:scale(1.16) rotate(4deg) translateY(-3px)}}
+  .shadow-soldier{
+    position:absolute;z-index:3;bottom:2px;width:44px;pointer-events:none;opacity:.92;
+    filter:drop-shadow(0 0 9px rgba(168,85,247,.95)) drop-shadow(0 4px 5px rgba(0,0,0,.9));
+    animation:shadowRise 2.6s ease-in-out infinite alternate;
+  }
+  .shadow-soldier.s1{left:-8px}
+  .shadow-soldier.s2{right:-8px;transform:scaleX(-1);animation-delay:.7s}
+  @keyframes shadowRise{from{margin-bottom:0}to{margin-bottom:7px}}
+  .shadow-eyes{
+    position:absolute;z-index:4;top:9px;left:50%;transform:translateX(-50%);
+    display:flex;gap:16px;pointer-events:none;
+  }
+  .shadow-eyes i{
+    width:13px;height:7px;border-radius:50%;background:#e9d5ff;
+    box-shadow:0 0 10px 3px rgba(192,132,252,1),0 0 24px 7px rgba(147,51,234,.8);
+    animation:shadowBlink 3.4s ease-in-out infinite;
+  }
+  @keyframes shadowBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+  .skin-card.demon-card .rank-badge{border-color:rgba(192,132,252,.95);color:#f5d0fe;background:rgba(59,7,100,.6);box-shadow:0 0 22px rgba(147,51,234,.7)}
+  .skin-card.demon-card .player-facts div{border-color:rgba(168,85,247,.5);background:rgba(10,6,24,.72)}
+  .skin-card.demon-card .player-facts dt{color:#c084fc}
+  @media (max-width:760px){
+    .skin-card.demon-card{animation:none;box-shadow:0 0 28px rgba(147,51,234,.65),0 0 48px rgba(88,28,135,.5)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .skin-card.demon-card,.skin-card .photo-slot.demon-photo::before,
+    .skin-card .photo-slot.demon-photo::after,.demon-flame,
+    .shadow-soldier,.shadow-eyes i{animation:none}
+  }
 </style>
 <script>
 window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:"start",test:"start",sounds:"start",spruch:"start",update:"start",teamabend:"start",ideen:"start",faq:"start",spieler:"spieler","karte-anpassen":"spieler",siege:"spieler",clips:"spieler",anfrage:"spieler",spiele:"spielhalle",shooter:"spielhalle",battlepass:"spielhalle",zerobuild:"spielhalle",klicker:"spielhalle",profil:"freunde",freunde:"freunde",nachrichten:"nachrichten",chat:"nachrichten",anmelden:"anmelden"};
@@ -3879,19 +4037,21 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         <p class="price">Status: <b>Angenommen</b></p>
         <a class="card-edit" href="#karte-anpassen" data-edit-player="DerWahreDeadpool">✎ Meine Karte gestalten</a>
       </article>
-      <article class="skin-card epic">
-        <p class="rarity">Schlichter Profi-Style · Neu dabei</p>
+      <article class="skin-card epic demon-card">
+        <p class="rarity">👁️ Schatten-Style · Schattenmonarch</p>
         <span class="lvl">NEU</span>
-        <div class="photo-slot has-photo" style="aspect-ratio:3/4">
+        <div class="photo-slot has-photo demon-photo" style="aspect-ratio:3/4">
+          <span class="demon-horn l" aria-hidden="true"></span><span class="demon-horn r" aria-hidden="true"></span>
           <img src="data:image/webp;base64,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" width="360" height="480" loading="lazy" decoding="async"
                alt="Demonhearth5s Skin: Fortnite-Outfit Damon aus der Crew-Reihe, gold-schwarzer Kämpfer mit Tattoo am Arm, auf dem Fernseher fotografiert">
+          <span class="shadow-eyes" aria-hidden="true"><i></i><i></i></span><svg class="shadow-soldier s1" viewBox="0 0 48 72" aria-hidden="true"><path d="M24 2 L34 12 L36 26 L44 40 L40 44 L34 34 L34 70 L27 70 L25 46 L23 46 L21 70 L14 70 L14 34 L8 44 L4 40 L12 26 L14 12 Z" fill="#05030d"/><circle cx="20" cy="15" r="2.2" fill="#e9d5ff"/><circle cx="28" cy="15" r="2.2" fill="#e9d5ff"/><path d="M38 30 L46 52 L42 54 L35 36 Z" fill="#0a0618"/></svg><svg class="shadow-soldier s2" viewBox="0 0 48 72" aria-hidden="true"><path d="M24 2 L34 12 L36 26 L44 40 L40 44 L34 34 L34 70 L27 70 L25 46 L23 46 L21 70 L14 70 L14 34 L8 44 L4 40 L12 26 L14 12 Z" fill="#05030d"/><circle cx="20" cy="15" r="2.2" fill="#e9d5ff"/><circle cx="28" cy="15" r="2.2" fill="#e9d5ff"/><path d="M38 30 L46 52 L42 54 L35 36 Z" fill="#0a0618"/></svg><span class="demon-flame f1" aria-hidden="true">🔥</span><span class="demon-flame f2" aria-hidden="true">🔥</span><span class="demon-flame f3" aria-hidden="true">🔥</span><span class="demon-flame f4" aria-hidden="true">🔥</span>
         </div>
         <h3>Demonhearth5</h3>
         <span class="role">Rusher · Angenommen</span>
         <p class="rank-line"><span class="rank-badge rank-bronze">🥉 Rank: Bronze</span></p>
         <p>Von Timo angenommen und jetzt Teil der GmbH: Rusher auf der PlayStation, immer nach vorne. Bauen? Was ist Bauen?</p>
         <dl class="player-facts" aria-label="Angaben von Demonhearth5">
-          <div><dt>Stil</dt><dd>Schlichter Profi-Style</dd></div>
+          <div><dt>Stil</dt><dd>👁️ Schatten-Style</dd></div>
           <div><dt>Rank</dt><dd>Bronze</dd></div>
           <div><dt>Modus</dt><dd>Zero Build Battle Royale</dd></div>
           <div><dt>Rolle</dt><dd>Rusher – immer nach vorne</dd></div>
@@ -4281,7 +4441,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           <span class="gm-tag">Spiel 3 · Der Feuer-Keks</span>
           <div class="gm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc21c" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.2" fill="#ffc21c"/><circle cx="15" cy="10" r="1.2" fill="#ffc21c"/><circle cx="11" cy="15" r="1.2" fill="#ffc21c"/><circle cx="16" cy="16" r="1" fill="#ffc21c"/></svg></div>
           <h3>Keks-<span>Klicker</span></h3>
-          <p>Tippe den riesigen <b>Feuer-Keks</b>, kaufe verrückte Upgrades und werde wiedergeboren: Jede Wiedergeburt gibt <b>+25 % mehr Kekse</b> – für immer! Mit Erfolgen, Keks-Skins, Combo-Bonus, Feuersturm-Events und täglicher Belohnung.</p>
+          <p>Tippe den riesigen <b>Feuer-Keks</b>, kaufe verrückte Upgrades und werde wiedergeboren: Jede Wiedergeburt gibt <b>+25 % mehr Kekse</b> – für immer! Mit Keks-Fabrik, Keks-Wetter, Sammel-Karten, Markt, Goldener Finger, Rennen, Haustier-Lama, Zaubern, Tresor, Keks-Mond, Turnier, Geschenken und Keks-Klau.</p>
           <ul class="gm-meta"><li>22 Upgrades</li><li>Erfolge &amp; Skins</li><li>Combo &amp; Feuersturm</li><li>Rangliste</li></ul>
           <a class="build-btn gm-play" href="#klicker" style="text-decoration:none;justify-content:center;display:inline-flex;align-items:center">🍪 Keks tippen!</a>
           <a class="gm-look" href="#klicker">Erst mal gucken, nicht knabbern</a>
@@ -4532,7 +4692,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     <div class="sec-head">
       <h2>Keks-<span class="fire-text">Klicker</span></h2>
       <div class="rule"></div>
-      <p>Der riesige <b>Feuer-Keks der GmbH</b>: Tippen, Upgrades kaufen, Kekse pro Sekunde sammeln – und mit jeder <b>Wiedergeburt +25&nbsp;% mehr Kekse</b> für immer. Dazu Erfolge, Keks-Skins, Combo-Bonus, Feuersturm-Events, Prestige-Ränge und eine tägliche Belohnung. Bauen? Kennen wir nicht. Backen? Oh ja!</p>
+      <p>Der riesige <b>Feuer-Keks der GmbH</b>: Tippen, Upgrades kaufen, Kekse pro Sekunde sammeln – und mit jeder <b>Wiedergeburt +25&nbsp;% mehr Kekse</b> für immer. Dazu Keks-Fabrik, Keks-Wetter, seltene Sammel-Karten, Keks-Markt, Goldener Finger, Rennen gegen Freunde, Wochen-Challenge, Haustier-Lama, Zauber, Tresor mit Zinsen, Keks-Mond, Wochenend-Turnier, Geschenke und sogar Keks-Klau. Bauen? Kennen wir nicht. Backen? Oh ja!</p>
     </div>
 
     <div class="kk-box" id="kkBox">
@@ -4566,6 +4726,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
           </button>
         </div>
         <div class="kk-event" id="kkEvent" hidden role="status">🌪️ Feuersturm! Doppelte Kekse · <span id="kkEventSec">30</span>s</div>
+        <span class="kk-moon-badge" id="kkMoonBadge" hidden aria-hidden="true">🌕</span>
+        <span class="kk-pet" id="kkPetStage" hidden aria-hidden="true">🦙</span>
+        <div class="kk-rain" id="kkRain" aria-hidden="true"></div>
         <button class="kk-golden" id="kkGolden" type="button" hidden aria-label="Goldenen Keks antippen und Bonus abholen">🍪</button>
         <div class="kk-fx" id="kkFx" aria-hidden="true"></div>
       </div>
@@ -4580,6 +4743,11 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         <span id="kkComboHint">Schnell tippen baut die Combo auf – bis +100 % Bonus-Kekse pro Tipp!</span>
         <div class="kk-combo-bar" aria-hidden="true"><i id="kkComboFill"></i></div>
       </div>
+      <div class="kk-weather" id="kkWeatherBox" role="status">
+        <b id="kkWeatherNow">☀️ Keks-Wetter lädt …</b>
+        <span id="kkWeatherInfo"></span>
+      </div>
+      <button class="build-btn kk-finger" id="kkFingerBtn" type="button">👆✨ Goldener Finger: 10 Sekunden ALLES doppelt!</button>
       <p class="kk-msg" id="kkMsg" role="status" aria-live="polite">Tippe den Feuer-Keks an, Legende! Jeder Tipp zählt – und der Keks hüpft vor Freude.</p>
 
       <div class="kk-daily">
@@ -4588,12 +4756,98 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         <button class="build-btn kk-daily-btn" id="kkDailyBtn" type="button">🎁 Belohnung abholen</button>
       </div>
 
+      <div class="kk-panel" id="kkQuestPanel">
+        <h3>🎯 Tages-Quest &amp; <span>Wochen-Challenge</span></h3>
+        <p id="kkDayQuestText">Tages-Quest lädt …</p>
+        <div class="kk-bar" aria-hidden="true"><i id="kkDayQuestFill"></i></div>
+        <div class="kk-row"><button class="build-btn" id="kkDayQuestBtn" type="button" disabled>🎯 Tages-Quest-Belohnung abholen</button></div>
+        <p id="kkWeekText" style="margin-top:16px">Wochen-Challenge lädt …</p>
+        <div class="kk-bar" aria-hidden="true"><i id="kkWeekFill"></i></div>
+        <div class="kk-row"><button class="build-btn" id="kkWeekBtn" type="button" disabled>📅 Wochen-Belohnung abholen</button></div>
+      </div>
+
       <div class="kk-up-panel">
         <div class="kk-up-head">
           <h3>🔥 Upgrades <span>der GmbH</span></h3>
           <p>Preis steigt mit jeder Stufe · Ausgegraut = noch zu teuer</p>
         </div>
         <div class="kk-upgrades" id="kkUpgrades"></div>
+      </div>
+
+      <div class="kk-panel">
+        <h3>🏭 Keks-<span>Fabrik</span></h3>
+        <p>Baue Räume aus – jeder Raum gibt <b>dauerhaft mehr Kekse</b> (Tipp + pro Sekunde), auch nach der Wiedergeburt. <span id="kkFactoryBonus"></span></p>
+        <div class="kk-grid" id="kkFactory"></div>
+      </div>
+
+      <div class="kk-panel">
+        <h3>🦙 Haustier, ✨ Zauber &amp; 🌕 <span>Keks-Mond</span></h3>
+        <p id="kkPetText">Dein Loot-Lama klickt für dich mit, Zauber helfen mit Cooldown – und ab <b>3 Wiedergeburten</b> fliegst du auf den Keks-Mond: dort gibt es <b>3× Kekse</b>!</p>
+        <div class="kk-row">
+          <input class="kk-input" id="kkPetName" type="text" maxlength="20" placeholder="Name fürs Lama" aria-label="Name für dein Haustier-Lama" style="flex:1 1 160px">
+          <button class="build-btn" id="kkPetBtn" type="button">🦙 Lama adoptieren</button>
+        </div>
+        <div class="kk-grid" id="kkSpells"></div>
+        <div class="kk-row">
+          <button class="build-btn" id="kkMoonBtn" type="button">🌕 Zum Keks-Mond fliegen</button>
+          <button class="build-btn" id="kkMoonBaseBtn" type="button">🏠 Mondbasis ausbauen</button>
+        </div>
+        <p id="kkMoonText"></p>
+      </div>
+
+      <div class="kk-panel">
+        <h3>🃏 Keks-<span>Sammlung</span> <span id="kkCollectCount"></span></h3>
+        <p>Seltene Keks-Karten fallen zufällig beim Tippen, beim goldenen Keks, im Rennen und auf dem Mond. Jede neue Karte gibt <b>+2 % Kekse für immer</b>. Doppelte Karten werden zu Bonus-Keksen.</p>
+        <div class="kk-collect" id="kkCollection"></div>
+      </div>
+
+      <div class="kk-panel">
+        <h3>🛒 Keks-<span>Markt</span> &amp; 🏦 Tresor</h3>
+        <p>Tausche Kekse gegen Belohnungen. Im <b>Tresor</b> gibt es <b>Zinsen</b> – und dort sind deine Kekse vor dem Keks-Klau sicher!</p>
+        <div class="kk-grid" id="kkMarket"></div>
+        <p id="kkVaultText" style="margin-top:16px"></p>
+        <div class="kk-row">
+          <button class="sh-small-btn" id="kkVaultIn10" type="button">🏦 10 % einzahlen</button>
+          <button class="sh-small-btn" id="kkVaultIn50" type="button">🏦 50 % einzahlen</button>
+          <button class="sh-small-btn" id="kkVaultInAll" type="button">🏦 Alles einzahlen</button>
+          <button class="sh-small-btn" id="kkVaultOut" type="button">💰 Alles abheben</button>
+        </div>
+      </div>
+
+      <div class="kk-panel">
+        <h3>🏁 Keks-<span>Rennen</span></h3>
+        <p id="kkRaceText">30 Sekunden, so viele Tipps wie du schaffst! Danach kopierst du deinen <b>Duell-Link</b> und Freunde müssen deine Tipp-Zahl schlagen.</p>
+        <div class="kk-race-big" id="kkRaceBig">Bereit?</div>
+        <div class="kk-bar" aria-hidden="true"><i id="kkRaceFill"></i></div>
+        <div class="kk-row">
+          <button class="build-btn" id="kkRaceBtn" type="button">🏁 Rennen starten (30 s)</button>
+          <button class="build-btn" id="kkRaceLinkBtn" type="button" disabled>⚔️ Duell-Link kopieren</button>
+        </div>
+        <p id="kkRaceBest"></p>
+      </div>
+
+      <div class="kk-panel">
+        <h3>🏆 Wochenend-<span>Turnier</span></h3>
+        <p id="kkTourneyText">Samstag und Sonntag zählen alle gesammelten Kekse für die Turnier-Rangliste. Angemeldet wird dein Stand automatisch eingetragen.</p>
+        <ol class="rank-list kk-rank-list" id="kkTourneyList"></ol>
+        <p class="rank-empty" id="kkTourneyEmpty">Turnier-Stand wird geladen …</p>
+        <div class="kk-row"><button class="build-btn" id="kkTourneyBtn" type="button">🏆 Meinen Turnier-Stand eintragen</button></div>
+      </div>
+
+      <div class="kk-panel">
+        <h3>🎁 Geschenke &amp; 🦹 <span>Keks-Klau</span></h3>
+        <p>Nur <b>angemeldet</b>: Schenke Freunden Kekse – oder klaue einem zufälligen Spieler aus der Rangliste <b>10.000 Kekse</b>! Das Opfer verliert sie wirklich und bekommt eine Nachricht. Klau-Cooldown: 6 Stunden, und wer gerade beklaut wurde, hat Schutz.</p>
+        <div class="kk-row">
+          <input class="kk-input" id="kkGiftTo" type="text" maxlength="30" placeholder="Gamertag vom Freund" aria-label="Gamertag vom Freund fürs Geschenk" style="flex:2 1 170px">
+          <select class="kk-input" id="kkGiftAmount" aria-label="Geschenk-Betrag" style="flex:1 1 120px">
+            <option value="1000">🎁 1.000 🍪</option>
+            <option value="10000" selected>🎁 10.000 🍪</option>
+            <option value="50000">🎁 50.000 🍪</option>
+          </select>
+          <button class="build-btn" id="kkGiftBtn" type="button">🎁 Kekse schenken</button>
+        </div>
+        <div class="kk-row"><button class="build-btn" id="kkStealBtn" type="button">🦹 10.000 Kekse klauen!</button></div>
+        <p id="kkSocialText" role="status" aria-live="polite"></p>
       </div>
 
       <div class="kk-skin-panel">
@@ -4638,7 +4892,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         <h3>So läuft's</h3>
         <p><b>Tippen</b> gibt Kekse, <b>Upgrades</b> geben noch mehr – pro Tipp oder automatisch pro Sekunde. Dein Fortschritt bleibt auf diesem Gerät gespeichert, auch wenn du die Seite zumachst. Beim Wiederkommen gibt es <b>Offline-Kekse</b> für bis zu 8 Stunden.</p>
         <p>Der <b>goldene Keks</b> taucht zufällig auf: Schnell antippen für einen fetten Bonus! Beim <b>Feuersturm-Event</b> gibt es 30 Sekunden <b>doppelte Kekse</b>, schnelles Tippen baut eine <b>Combo</b> mit bis zu +100&nbsp;% Bonus auf, und jeden Tag wartet eine <b>tägliche Belohnung</b> auf dich.</p>
-        <p>Sammle <b>Erfolge</b>, steige vom <b>Keks-Azubi zum Keks-König</b> auf, schalte <b>Gold-, Totenkopf- und Storm-Keks-Skins</b> frei und fordere deine Freunde zum Keks-Duell heraus. <b>Angemeldet</b> geben je <b>100 aktiv getippte Kekse 1 XP</b> für den gratis Battle Pass (gedeckelt: max. 10 XP pro Aktion, 120 XP pro Minute). Pro-Sekunde- und Offline-Kekse geben keine XP – XP gibt es nur für aktives Tippen &amp; Kaufen.</p>
+        <p>Sammle <b>Erfolge</b>, steige vom <b>Keks-Azubi zum Keks-König</b> auf – dein Klicker-Rang steht auch auf deiner <b>Spieler-Karte</b>, für alle sichtbar. Baue die <b>Keks-Fabrik</b> aus, nutze <b>Keks-Wetter</b> (Keksregen, Storm-Bonus), sammle <b>seltene Keks-Karten</b>, tausche im <b>Keks-Markt</b>, zünde den <b>Goldenen Finger</b> (10 s alles doppelt), fahre <b>Rennen</b> gegen Freunde per Duell-Link und schaffe die <b>Wochen-Challenge</b>.</p>
+        <p>Dein <b>Haustier-Lama</b> klickt mit, <b>Zauber</b> helfen nach Cooldown, der <b>Tresor</b> zahlt Zinsen und schützt vor dem <b>Keks-Klau</b> (angemeldet: 10.000 Kekse von einem Zufalls-Spieler klauen, 6 h Cooldown), ab 3 Wiedergeburten wartet der <b>Keks-Mond</b> mit 3× Keksen, am Wochenende läuft das <b>Turnier</b> und <b>Geschenke</b> an Freunde gehen direkt auf ihr Konto. <b>Angemeldet</b> geben je <b>100 aktiv getippte Kekse 1 XP</b> für den gratis Battle Pass (gedeckelt: max. 10 XP pro Aktion, 120 XP pro Minute).</p>
         <div class="sh-controls" style="justify-content:flex-start">
           <a class="sh-small-btn" href="#battlepass">🎁 Zum Battle Pass</a>
           <a class="sh-small-btn" href="#spiele">Zum Start-Menü</a>
@@ -9018,7 +9273,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       var body = document.createElement("p");
       body.textContent = blockedWord(m.text)
         ? "[Diese Nachricht wurde vom Wortfilter blockiert.]"
-        : String(m.text || "");
+        : String(m.text || "").replace(/\s*\[(KEKSKLAU|KEKSGESCHENK|KEKSTURNIER):[^\]]*\]\s*$/, "");
       box.appendChild(meta); box.appendChild(body);
       inboxList.appendChild(box);
     });
@@ -12424,6 +12679,27 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var achCountEl = document.getElementById("kkAchCount");
   var challengeBtn = document.getElementById("kkChallengeBtn");
   var skinBadgeEl = document.getElementById("kkSkinBadge");
+  function kkEl(id){ return document.getElementById(id); }
+  var weatherNowEl = kkEl("kkWeatherNow"), weatherInfoEl = kkEl("kkWeatherInfo");
+  var fingerBtn = kkEl("kkFingerBtn"), rainEl = kkEl("kkRain");
+  var petStageEl = kkEl("kkPetStage"), moonBadgeEl = kkEl("kkMoonBadge");
+  var factoryEl = kkEl("kkFactory"), factoryBonusEl = kkEl("kkFactoryBonus");
+  var collectionEl = kkEl("kkCollection"), collectCountEl = kkEl("kkCollectCount");
+  var marketEl = kkEl("kkMarket"), vaultTextEl = kkEl("kkVaultText");
+  var petTextEl = kkEl("kkPetText"), petBtn = kkEl("kkPetBtn"), petNameEl = kkEl("kkPetName");
+  var spellsEl = kkEl("kkSpells"), moonBtn = kkEl("kkMoonBtn");
+  var moonBaseBtn = kkEl("kkMoonBaseBtn"), moonTextEl = kkEl("kkMoonText");
+  var raceTextEl = kkEl("kkRaceText"), raceBigEl = kkEl("kkRaceBig");
+  var raceFillEl = kkEl("kkRaceFill"), raceBtn = kkEl("kkRaceBtn");
+  var raceLinkBtn = kkEl("kkRaceLinkBtn"), raceBestEl = kkEl("kkRaceBest");
+  var dayQuestTextEl = kkEl("kkDayQuestText"), dayQuestFillEl = kkEl("kkDayQuestFill");
+  var dayQuestBtn = kkEl("kkDayQuestBtn"), weekTextEl = kkEl("kkWeekText");
+  var weekFillEl = kkEl("kkWeekFill"), weekBtn = kkEl("kkWeekBtn");
+  var tourneyTextEl = kkEl("kkTourneyText"), tourneyListEl = kkEl("kkTourneyList");
+  var tourneyEmptyEl = kkEl("kkTourneyEmpty"), tourneyBtn = kkEl("kkTourneyBtn");
+  var giftToEl = kkEl("kkGiftTo"), giftAmountEl = kkEl("kkGiftAmount");
+  var giftBtn = kkEl("kkGiftBtn"), stealBtn = kkEl("kkStealBtn");
+  var socialTextEl = kkEl("kkSocialText");
   var kkReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var kkVisible = true;
   if ("IntersectionObserver" in window) {
@@ -12549,7 +12825,78 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     { id:"daily1", icon:"🎁", name:"Täglicher Bäcker", desc:"Eine tägliche Belohnung abholen", goal:1, get:function(){ return state.dailyClaims; } },
     { id:"daily7", icon:"📅", name:"Treue-Serie", desc:"7 Tage hintereinander Belohnung abholen", goal:7, get:function(){ return state.dailyStreak; } },
     { id:"rb1", icon:"♻️", name:"Wiedergeboren", desc:"Erste Wiedergeburt schaffen", goal:1, get:function(){ return state.rebirths; } },
-    { id:"rb5", icon:"🌠", name:"Ewige Legende", desc:"5 Wiedergeburten schaffen", goal:5, get:function(){ return state.rebirths; } }
+    { id:"rb5", icon:"🌠", name:"Ewige Legende", desc:"5 Wiedergeburten schaffen", goal:5, get:function(){ return state.rebirths; } },
+    { id:"fabrik1", icon:"🏭", name:"Fabrik-Boss", desc:"Ersten Fabrik-Raum ausbauen", goal:1, get:function(){ return roomLevels(); } },
+    { id:"fabrik20", icon:"🏢", name:"Keks-Imperium", desc:"20 Fabrik-Stufen insgesamt", goal:20, get:function(){ return roomLevels(); } },
+    { id:"karten6", icon:"🃏", name:"Karten-Sammler", desc:"6 verschiedene Keks-Karten sammeln", goal:6, get:function(){ return cardKinds(); } },
+    { id:"karten12", icon:"💎", name:"Sammlung komplett!", desc:"Alle 12 Keks-Karten sammeln", goal:12, get:function(){ return cardKinds(); } },
+    { id:"rennen1", icon:"🏁", name:"Rennfahrer", desc:"Ein Keks-Rennen fahren", goal:1, get:function(){ return state.races; } },
+    { id:"rennen100", icon:"🚀", name:"Finger-Rakete 2", desc:"100 Tipps in einem Rennen schaffen", goal:100, get:function(){ return state.raceBest; } },
+    { id:"finger1", icon:"👆✨", name:"Goldener Finger", desc:"Goldenen Finger zünden", goal:1, get:function(){ return state.fingerUsed; } },
+    { id:"woche1", icon:"📅", name:"Wochen-Held", desc:"Eine Wochen-Challenge schaffen", goal:1, get:function(){ return state.weekClaims; } },
+    { id:"lama1", icon:"🦙", name:"Lama-Freund", desc:"Haustier-Lama adoptieren", goal:1, get:function(){ return state.pet.owned; } },
+    { id:"zauber1", icon:"✨", name:"Keks-Zauberer", desc:"Einen Zauber wirken", goal:1, get:function(){ return state.spellCasts; } },
+    { id:"tresor1", icon:"🏦", name:"Tresor-König", desc:"100.000 Kekse im Tresor haben", goal:100000, get:function(){ return state.vault; } },
+    { id:"mond1", icon:"🌕", name:"Mond-Bäcker", desc:"Auf den Keks-Mond fliegen", goal:1, get:function(){ return state.moonVisits; } },
+    { id:"klau1", icon:"🦹", name:"Keks-Dieb", desc:"10.000 Kekse klauen", goal:1, get:function(){ return state.steals; } },
+    { id:"geschenk1", icon:"🎁", name:"Großzügig", desc:"Einem Freund Kekse schenken", goal:1, get:function(){ return state.giftsSent; } }
+  ];
+
+  /* Fabrik-Raeume: Stufe gibt dauerhaft +bonus % auf alles. */
+  var ROOMS = [
+    { id:"backstube", icon:"🧁", name:"Backstube", bonus:3, cost:2000 },
+    { id:"schoko", icon:"🍫", name:"Schoko-Lager", bonus:4, cost:15000 },
+    { id:"ofenhalle", icon:"🔥", name:"Ofen-Halle", bonus:5, cost:90000 },
+    { id:"lootlabor", icon:"🧪", name:"Loot-Labor", bonus:7, cost:600000 },
+    { id:"stormkammer", icon:"🌩️", name:"Storm-Kammer", bonus:9, cost:4000000 },
+    { id:"zentrale", icon:"🏢", name:"GmbH-Zentrale", bonus:12, cost:30000000 }
+  ];
+  var ROOM_MAX = 10;
+  /* Sammel-Karten: Gewicht = Haeufigkeit, jede neue +2 % fuer immer. */
+  var CARDS = [
+    { id:"krumel", icon:"🍪", name:"Krümel-Keks", rarity:"Gewöhnlich", w:30 },
+    { id:"schoko2", icon:"🍫", name:"Schoko-Bombe", rarity:"Gewöhnlich", w:24 },
+    { id:"lama2", icon:"🦙", name:"Loot-Lama-Keks", rarity:"Gewöhnlich", w:20 },
+    { id:"feuer2", icon:"🔥", name:"Feuer-Keks", rarity:"Selten", w:12 },
+    { id:"storm2", icon:"🌩️", name:"Storm-Keks", rarity:"Selten", w:9 },
+    { id:"ak2", icon:"🎯", name:"Goldene AK", rarity:"Selten", w:7 },
+    { id:"skull2", icon:"💀", name:"Totenkopf-Keks", rarity:"Episch", w:5 },
+    { id:"rakete2", icon:"🚀", name:"Keks-Rakete", rarity:"Episch", w:4 },
+    { id:"portal2", icon:"🌀", name:"Portal-Keks", rarity:"Episch", w:3 },
+    { id:"mond2", icon:"🌕", name:"Mond-Keks", rarity:"Legendär", w:2 },
+    { id:"krone2", icon:"👑", name:"Königs-Keks", rarity:"Legendär", w:1.4 },
+    { id:"unreal2", icon:"💎", name:"Unreal-Keks", rarity:"Legendär", w:0.8 }
+  ];
+  var WEATHERS = [
+    { id:"sonne", icon:"☀️", name:"Keks-Sonne", click:1.25, sec:1, desc:"+25 % pro Tipp" },
+    { id:"regen", icon:"🌧️🍪", name:"Keksregen", click:1, sec:1.75, desc:"+75 % Kekse pro Sekunde – es regnet Kekse!" },
+    { id:"stormw", icon:"🌩️", name:"Storm-Bonus", click:1.5, sec:1.5, desc:"+50 % auf ALLES" },
+    { id:"feuerw", icon:"🔥", name:"Feuerwind", click:1.5, sec:1.1, desc:"+50 % pro Tipp, Combo hält länger" },
+    { id:"nacht", icon:"🌙", name:"Keks-Nacht", click:1.1, sec:1.25, desc:"+25 % pro Sekunde, 3× Karten-Chance" },
+    { id:"regenbogen", icon:"🌈", name:"Regenbogen-Loot", click:1.2, sec:1.2, desc:"+20 % auf alles, 2× Karten-Chance" }
+  ];
+  var SPELLS = [
+    { id:"feuerball", icon:"☄️", name:"Feuerball", cd:300, desc:"Sofort fette Kekse: 30× Tipp + 60 s Produktion" },
+    { id:"stormzauber", icon:"🌪️", name:"Storm-Zauber", cd:900, desc:"30 Sekunden +100 % auf alles" },
+    { id:"zeitzauber", icon:"⏳", name:"Zeit-Zauber", cd:3600, desc:"Sofort 30 Minuten Produktion auf einmal" },
+    { id:"glueck", icon:"🍀", name:"Glücks-Zauber", cd:7200, desc:"Garantierte seltene Karte + 1 Goldener Finger" }
+  ];
+  var MARKET = [
+    { id:"pack", icon:"🃏", name:"Karten-Pack", cost:2500, growth:1.6, desc:"Eine garantierte Keks-Karte für die Sammlung" },
+    { id:"fingerkauf", icon:"👆✨", name:"Goldener Finger", cost:5000, growth:1.5, desc:"+1 Aufladung: 10 s alles doppelt" },
+    { id:"regenmaschine", icon:"🌧️", name:"Wetter-Maschine", cost:7500, growth:1.5, desc:"Sofort 2 Minuten Keksregen (+75 % pro Sekunde)" },
+    { id:"xppaket", icon:"🎁", name:"Battle-Pass XP-Paket", cost:10000, growth:1.7, desc:"+10 XP für den gratis Battle Pass (angemeldet)" },
+    { id:"comboschutz", icon:"🛡️", name:"Combo-Schutz", cost:15000, growth:1.5, desc:"10 Minuten: Combo fällt nicht mehr" },
+    { id:"gutschein", icon:"🎟️", name:"Fabrik-Gutschein", cost:20000, growth:1.6, desc:"Nächster Fabrik-Raum 50 % billiger" },
+    { id:"schuerze", icon:"👨‍🍳", name:"Goldene Schürze", cost:50000, growth:3, max:10, desc:"Dauerhaft +5 % auf alles (max. 10×)" }
+  ];
+  /* Wochen-Challenge rotiert jede Woche. */
+  var WEEKLY = [
+    { id:"earned", icon:"🍪", name:"Keks-Woche", goal:5000000, desc:"5 Mio. Kekse diese Woche sammeln" },
+    { id:"taps", icon:"👆", name:"Finger-Woche", goal:3000, desc:"3.000-mal den Keks antippen" },
+    { id:"buys", icon:"🔥", name:"Upgrade-Woche", goal:40, desc:"40 Upgrades oder Räume kaufen" },
+    { id:"golden", icon:"✨", name:"Gold-Woche", goal:5, desc:"5 goldene Kekse erwischen" },
+    { id:"races", icon:"🏁", name:"Renn-Woche", goal:3, desc:"3 Keks-Rennen fahren" }
   ];
 
   var SOUNDS = {
@@ -12566,7 +12913,19 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
              xpWinStart:0, xpWinGiven:0, rankName:"",
              clicks:0, comboBest:0, goldenCaught:0, events:0,
              dailyLast:"", dailyStreak:0, dailyClaims:0,
-             skin:"feuer", ach:{} };
+             skin:"feuer", ach:{},
+             rooms:{}, collection:{}, market:{}, marketBonus:0,
+             fingerCharges:1, fingerUsed:0, coupon:0, shieldUntil:0,
+             week:{ key:"", earned:0, taps:0, buys:0, golden:0, races:0, claimed:0 },
+             weekClaims:0,
+             dayQuest:{ date:"", taps:0, claimed:0 },
+             races:0, raceBest:0, raceWins:0,
+             pet:{ owned:0, level:0, name:"Loot-Lama" },
+             spells:{}, spellCasts:0, stormSpellUntil:0,
+             vault:0, vaultLast:0, world:"erde", moonBase:0, moonVisits:0,
+             lastSteal:0, lastGift:0, steals:0, giftsSent:0,
+             appliedSocial:{},
+             tourney:{ key:"", earned:0, submitted:0, lastSubmit:0 } };
   }
   function cleanNum(v){
     var n = Number(v);
@@ -12615,6 +12974,72 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         if (raw.ach[a.id]) s.ach[a.id] = 1;
       });
     }
+    function loadMap(target, src, defs, max){
+      if (!src || typeof src !== "object") return;
+      defs.forEach(function(d){
+        var v = Math.floor(cleanNum(src[d.id]));
+        if (v > 0) target[d.id] = Math.min(max, v);
+      });
+    }
+    loadMap(s.rooms, raw.rooms, ROOMS, ROOM_MAX);
+    loadMap(s.collection, raw.collection, CARDS, 100000);
+    loadMap(s.market, raw.market, MARKET, 100000);
+    s.marketBonus = Math.min(10, Math.floor(cleanNum(raw.marketBonus)));
+    if (raw.fingerCharges !== undefined) {
+      s.fingerCharges = Math.min(999, Math.floor(cleanNum(raw.fingerCharges)));
+    }
+    s.fingerUsed = Math.floor(cleanNum(raw.fingerUsed));
+    s.coupon = raw.coupon ? 1 : 0;
+    s.shieldUntil = Math.floor(cleanNum(raw.shieldUntil));
+    if (raw.week && typeof raw.week === "object") {
+      s.week.key = String(raw.week.key || "").slice(0, 12);
+      ["earned","taps","buys","golden","races"].forEach(function(k){
+        s.week[k] = cleanNum(raw.week[k]);
+      });
+      s.week.claimed = raw.week.claimed ? 1 : 0;
+    }
+    s.weekClaims = Math.floor(cleanNum(raw.weekClaims));
+    if (raw.dayQuest && typeof raw.dayQuest === "object") {
+      s.dayQuest.date = String(raw.dayQuest.date || "").slice(0, 10);
+      s.dayQuest.taps = Math.floor(cleanNum(raw.dayQuest.taps));
+      s.dayQuest.claimed = raw.dayQuest.claimed ? 1 : 0;
+    }
+    s.races = Math.floor(cleanNum(raw.races));
+    s.raceBest = Math.floor(cleanNum(raw.raceBest));
+    s.raceWins = Math.floor(cleanNum(raw.raceWins));
+    if (raw.pet && typeof raw.pet === "object") {
+      s.pet.owned = raw.pet.owned ? 1 : 0;
+      s.pet.level = Math.min(50, Math.floor(cleanNum(raw.pet.level)));
+      s.pet.name = String(raw.pet.name || "Loot-Lama").trim().slice(0, 20) || "Loot-Lama";
+    }
+    if (raw.spells && typeof raw.spells === "object") {
+      SPELLS.forEach(function(sp){
+        var v = Math.floor(cleanNum(raw.spells[sp.id]));
+        if (v > 0) s.spells[sp.id] = v;
+      });
+    }
+    s.spellCasts = Math.floor(cleanNum(raw.spellCasts));
+    s.stormSpellUntil = Math.floor(cleanNum(raw.stormSpellUntil));
+    s.vault = cleanNum(raw.vault);
+    s.vaultLast = Math.floor(cleanNum(raw.vaultLast));
+    s.world = raw.world === "mond" ? "mond" : "erde";
+    s.moonBase = Math.min(20, Math.floor(cleanNum(raw.moonBase)));
+    s.moonVisits = Math.floor(cleanNum(raw.moonVisits));
+    s.lastSteal = Math.floor(cleanNum(raw.lastSteal));
+    s.lastGift = Math.floor(cleanNum(raw.lastGift));
+    s.steals = Math.floor(cleanNum(raw.steals));
+    s.giftsSent = Math.floor(cleanNum(raw.giftsSent));
+    if (raw.appliedSocial && typeof raw.appliedSocial === "object") {
+      Object.keys(raw.appliedSocial).slice(-200).forEach(function(k){
+        s.appliedSocial[k] = 1;
+      });
+    }
+    if (raw.tourney && typeof raw.tourney === "object") {
+      s.tourney.key = String(raw.tourney.key || "").slice(0, 12);
+      s.tourney.earned = cleanNum(raw.tourney.earned);
+      s.tourney.submitted = cleanNum(raw.tourney.submitted);
+      s.tourney.lastSubmit = Math.floor(cleanNum(raw.tourney.lastSubmit));
+    }
     return s;
   }
   var state = loadState();
@@ -12632,6 +13057,13 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var skinBtns = [], achEls = [], prevSkinUnlocked = null;
   var prevPrestige = null;
   var lastDailyDate = "", achBoot = true;
+  var cardRankRows = [];
+  var interacted = false;
+  var fingerUntil = 0, weatherOverride = null, weatherIdx = -1;
+  var race = null, duel = null, lastRace = null;
+  var nextPetAt = 0, petClicks = 0, lastSocialPoll = 0, socialPolling = false;
+  var tourneyActive = false, tourneyRows = null, lastTourneyLoad = 0;
+  var factoryBtns = [], marketBtns = [], spellBtns = [], collectEls = [];
 
   function norm(s){
     return String(s || "").toLowerCase()
@@ -12666,7 +13098,18 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     return fmt(n);
   }
   var cachedMult = 1, cachedBaseClick = 1, cachedBaseSec = 0, priceCache = [];
+  var cachedExtraMult = 1;
   function levelOf(u){ return state.levels[u.id] || 0; }
+  function roomLevels(){
+    var n = 0;
+    ROOMS.forEach(function(r){ n += state.rooms[r.id] || 0; });
+    return n;
+  }
+  function cardKinds(){
+    var n = 0;
+    CARDS.forEach(function(c){ if (state.collection[c.id]) n++; });
+    return n;
+  }
   function recalcRates(){
     cachedMult = Math.pow(1.25, state.rebirths);
     cachedBaseClick = 1;
@@ -12678,17 +13121,43 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       cachedBaseSec += u.sec * lv;
       priceCache[idx] = Math.ceil(u.cost * Math.pow(u.growth, lv));
     });
+    var factoryPct = 0;
+    ROOMS.forEach(function(r){ factoryPct += r.bonus * (state.rooms[r.id] || 0); });
+    cachedExtraMult = (1 + factoryPct / 100) *
+      (1 + cardKinds() * 0.02) *
+      (1 + state.marketBonus * 0.05) *
+      (state.world === "mond" && state.rebirths >= 3
+        ? 3 * (1 + state.moonBase * 0.1) : 1);
   }
   recalcRates();
-  function multiplier(){ return cachedMult; }
+  function multiplier(){ return cachedMult * cachedExtraMult; }
   function bonusPercent(){ return (cachedMult - 1) * 100; }
   function priceOf(u){ return priceCache[u._i]; }
   function basePerClick(){ return cachedBaseClick; }
   function basePerSec(){ return cachedBaseSec; }
   function eventMult(){ return Date.now() < eventUntil ? 2 : 1; }
   function comboMult(){ return 1 + Math.min(combo, 50) * 0.02; }
-  function perClick(){ return basePerClick() * multiplier() * eventMult(); }
-  function perSec(){ return basePerSec() * multiplier() * eventMult(); }
+  function fingerMult(){ return Date.now() < fingerUntil ? 2 : 1; }
+  function spellMult(){ return Date.now() < state.stormSpellUntil ? 2 : 1; }
+  function weatherSlot(now){ return Math.floor(now / 120000); }
+  function weatherAt(slot){
+    var h = Math.abs(Math.sin(slot * 127.1) * 43758.5453) % 1;
+    return WEATHERS[Math.floor(h * WEATHERS.length) % WEATHERS.length];
+  }
+  function currentWeather(){
+    if (weatherOverride && Date.now() < weatherOverride.until) {
+      return weatherOverride.weather;
+    }
+    return weatherAt(weatherSlot(Date.now()));
+  }
+  function perClick(){
+    return basePerClick() * multiplier() * eventMult() *
+      fingerMult() * spellMult() * currentWeather().click;
+  }
+  function perSec(){
+    return basePerSec() * multiplier() * eventMult() *
+      fingerMult() * spellMult() * currentWeather().sec;
+  }
   function rebirthCost(){ return Math.ceil(25000 * Math.pow(6, state.rebirths)); }
   var saveTimer = null;
   function save(){
@@ -12738,6 +13207,48 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       try { a.currentTime = 0; } catch (e) {}
       var p = a.play();
       if (p && p.catch) p.catch(function(){});
+    } catch (e) {}
+  }
+
+  /* Lustige Mini-Sounds per WebAudio (keine Dateien, kein Lag):
+     nur nach einem Tipp (interacted), Sound-Schalter gilt. */
+  var sfxCtx = null, lastSfxAt = {};
+  var SFX = {
+    klau:    [[392,0,.09,"triangle"],[370,.1,.09,"triangle"],[349,.2,.09,"triangle"],[311,.3,.16,"triangle"],[622,.48,.12,"square"]],
+    haustier:[[880,0,.08,"sine",1320],[1175,.1,.1,"sine",1568]],
+    zauber:  [[523,0,.1,"sine"],[659,.08,.1,"sine"],[784,.16,.1,"sine"],[1047,.24,.18,"sine"],[1319,.34,.22,"sine"]],
+    tresor:  [[988,0,.09,"square"],[1319,.09,.14,"square"],[988,.24,.09,"square"],[1568,.33,.2,"square"]],
+    mond:    [[262,0,.35,"sine",392],[392,.3,.4,"sine",587],[784,.65,.5,"sine"]],
+    geschenk:[[784,0,.12,"triangle"],[988,.13,.12,"triangle"],[1175,.26,.24,"triangle"]],
+    rennen:  [[1047,0,.12,"square"],[1047,.18,.12,"square"],[1568,.36,.3,"square"]],
+    ziel:    [[523,0,.12,"square"],[659,.12,.12,"square"],[784,.24,.12,"square"],[1047,.36,.34,"square"]],
+    wetter:  [[330,0,.25,"sine",440],[440,.22,.3,"sine",554]],
+    regen:   [[659,0,.08,"sine"],[587,.09,.08,"sine"],[659,.18,.08,"sine"],[784,.27,.16,"sine"]],
+    karte:   [[880,0,.1,"triangle"],[1109,.1,.1,"triangle"],[1479,.2,.24,"triangle"]],
+    finger:  [[698,0,.09,"square"],[880,.09,.09,"square"],[1175,.18,.2,"square"]]
+  };
+  function kkSfx(name){
+    if (!state.sound || !interacted || !SFX[name]) return;
+    var now = Date.now();
+    if (lastSfxAt[name] && now - lastSfxAt[name] < 250) return;
+    lastSfxAt[name] = now;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!sfxCtx) sfxCtx = new AC();
+      if (sfxCtx.state === "suspended") sfxCtx.resume();
+      var t0 = sfxCtx.currentTime + 0.01;
+      SFX[name].forEach(function(n){
+        var o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+        o.type = n[3] || "sine";
+        o.frequency.setValueAtTime(n[0], t0 + n[1]);
+        if (n[4]) o.frequency.exponentialRampToValueAtTime(n[4], t0 + n[1] + n[2]);
+        g.gain.setValueAtTime(0.0001, t0 + n[1]);
+        g.gain.exponentialRampToValueAtTime(0.09, t0 + n[1] + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + n[2]);
+        o.connect(g); g.connect(sfxCtx.destination);
+        o.start(t0 + n[1]); o.stop(t0 + n[1] + n[2] + 0.05);
+      });
     } catch (e) {}
   }
 
@@ -12801,11 +13312,48 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     state.xpByTag[k] = (state.xpByTag[k] || 0) + xp;
     queueXp(xp);
   }
+  function isoWeekKey(d){
+    var date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = date.getUTCDay() || 7;
+    date.setUTCDate(date.getUTCDate() + 4 - day);
+    var yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+    var week = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+    return date.getUTCFullYear() + "-W" + (week < 10 ? "0" : "") + week;
+  }
+  function weekendKey(d){
+    var date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var day = date.getDay();
+    /* Samstag dieser Woche (Sonntag gehoert zum Vortag-Samstag). */
+    var diff = day === 0 ? -1 : 6 - day;
+    date.setDate(date.getDate() + diff);
+    var m = String(date.getMonth() + 1), dd = String(date.getDate());
+    return date.getFullYear() + "-" + (m.length < 2 ? "0" : "") + m +
+      "-" + (dd.length < 2 ? "0" : "") + dd;
+  }
+  function ensurePeriods(){
+    var wk = isoWeekKey(new Date());
+    if (state.week.key !== wk) {
+      state.week = { key: wk, earned: 0, taps: 0, buys: 0,
+                     golden: 0, races: 0, claimed: 0 };
+    }
+    var today = dateStr(0);
+    if (state.dayQuest.date !== today) {
+      state.dayQuest = { date: today, taps: 0, claimed: 0 };
+    }
+    var tk = weekendKey(new Date());
+    if (state.tourney.key !== tk) {
+      state.tourney = { key: tk, earned: 0, submitted: 0, lastSubmit: 0 };
+    }
+    var dow = new Date().getDay();
+    tourneyActive = dow === 0 || dow === 6;
+  }
   function addCookies(amount, active){
     amount = cleanNum(amount);
     if (amount <= 0) return 0;
     state.cookies += amount;
     state.total += amount;
+    state.week.earned += amount;
+    if (tourneyActive) state.tourney.earned += amount;
     if (active) grantActiveXp(amount);
     maybeAutoRankSync();
     return amount;
@@ -12881,6 +13429,8 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       var dis = state.cookies < priceOf(u);
       if (ui.btn.disabled !== dis) ui.btn.disabled = dis;
     });
+    renderFactory();
+    renderMarket();
   }
   /* ---- Prestige, Combo, Daily, Skins, Erfolge, Event ---- */
   /* Grosse Freischalt-Feier (gleicher Strahlen-Toast wie im
@@ -13203,6 +13753,950 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     render(true);
   }
 
+  /* ---- Erweiterung: Fabrik, Sammlung, Markt, Wetter, Finger,
+     Quests, Rennen, Haustier, Zauber, Tresor, Mond, Soziales ---- */
+  function roomPrice(r){
+    var p = Math.ceil(r.cost * Math.pow(2.2, state.rooms[r.id] || 0));
+    return state.coupon ? Math.ceil(p / 2) : p;
+  }
+  function buildFactory(){
+    if (!factoryEl) return;
+    factoryEl.innerHTML = "";
+    factoryBtns = ROOMS.map(function(r, idx){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "kk-cardbtn";
+      btn.innerHTML = "<span class=\"ic\" aria-hidden=\"true\"></span><b></b>" +
+        "<span class=\"pips\" aria-hidden=\"true\"></span><small></small>" +
+        "<span class=\"pr\"></span>";
+      btn.children[0].textContent = r.icon;
+      btn.children[1].textContent = r.name;
+      btn.addEventListener("click", function(){ buyRoom(idx); });
+      factoryEl.appendChild(btn);
+      return { btn: btn, pips: btn.children[2], desc: btn.children[3],
+               price: btn.children[4] };
+    });
+  }
+  function renderFactory(){
+    var pct = 0;
+    ROOMS.forEach(function(r, idx){
+      var lv = state.rooms[r.id] || 0;
+      pct += r.bonus * lv;
+      var ui = factoryBtns[idx];
+      if (!ui) return;
+      var locked = idx > 0 && !(state.rooms[ROOMS[idx - 1].id] > 0);
+      var maxed = lv >= ROOM_MAX;
+      var price = roomPrice(r);
+      setText(ui.pips, "●".repeat(lv) + "○".repeat(ROOM_MAX - lv));
+      setText(ui.desc, "+" + r.bonus + " % Kekse pro Stufe · Stufe " + lv +
+        "/" + ROOM_MAX + (locked ? " · erst " + ROOMS[idx - 1].name + " bauen!" : ""));
+      setText(ui.price, maxed ? "✅ MAXIMUM" : "🍪 " + fmt(price) + " Kekse" +
+        (state.coupon ? " (Gutschein -50 %!)" : ""));
+      var dis = locked || maxed || state.cookies < price;
+      if (ui.btn.disabled !== dis) ui.btn.disabled = dis;
+    });
+    if (factoryBonusEl) {
+      setText(factoryBonusEl, "Aktueller Fabrik-Bonus: +" + pct + " % auf alles.");
+    }
+  }
+  function buyRoom(idx){
+    interacted = true;
+    var r = ROOMS[idx], lv = state.rooms[r.id] || 0, price = roomPrice(r);
+    if (lv >= ROOM_MAX || state.cookies < price) return;
+    state.cookies -= price;
+    state.rooms[r.id] = lv + 1;
+    if (state.coupon) state.coupon = 0;
+    state.week.buys += 1;
+    recalcRates();
+    playSound("buy"); buzz(25);
+    setMsg(r.icon + " " + r.name + " ist jetzt Stufe " + (lv + 1) +
+      "! +" + r.bonus + " % Kekse für immer.");
+    save(); render();
+  }
+  function buildCollection(){
+    if (!collectionEl) return;
+    collectionEl.innerHTML = "";
+    collectEls = CARDS.map(function(c){
+      var box = document.createElement("div");
+      box.className = "kk-ccard locked";
+      box.innerHTML = "<div class=\"ic\" aria-hidden=\"true\">❓</div><b>???</b><small></small>";
+      collectionEl.appendChild(box);
+      return { box: box, icon: box.children[0], name: box.children[1],
+               info: box.children[2] };
+    });
+  }
+  function renderCollection(){
+    CARDS.forEach(function(c, i){
+      var ui = collectEls[i];
+      if (!ui) return;
+      var n = state.collection[c.id] || 0;
+      var cls = "kk-ccard" + (n ? " r-" + c.rarity.toLowerCase()
+        .replace("ö", "oe").replace("ä", "ae") : " locked");
+      if (ui.box.className !== cls) ui.box.className = cls;
+      setText(ui.icon, n ? c.icon : "❓");
+      setText(ui.name, n ? c.name : "???");
+      setText(ui.info, n ? c.rarity + " · " + fmt(n) + "× · +2 % Kekse"
+                          : c.rarity + " · noch nicht gefunden");
+    });
+    if (collectCountEl) {
+      setText(collectCountEl, "· " + cardKinds() + " / " + CARDS.length);
+    }
+  }
+  function dropCard(guaranteed, rareBoost){
+    var chance = guaranteed ? 1
+      : 0.006 * (currentWeather().id === "nacht" ? 3
+        : currentWeather().id === "regenbogen" ? 2 : 1) *
+        (state.world === "mond" ? 2 : 1);
+    if (Math.random() > chance) return null;
+    var totalW = 0;
+    CARDS.forEach(function(c){
+      totalW += c.w * (rareBoost && c.w <= 5 ? 3 : 1);
+    });
+    var roll = Math.random() * totalW, picked = CARDS[0];
+    for (var i = 0; i < CARDS.length; i++) {
+      roll -= CARDS[i].w * (rareBoost && CARDS[i].w <= 5 ? 3 : 1);
+      if (roll <= 0) { picked = CARDS[i]; break; }
+    }
+    var isNew = !state.collection[picked.id];
+    state.collection[picked.id] = (state.collection[picked.id] || 0) + 1;
+    if (isNew) {
+      recalcRates();
+      kkCelebrate(picked.icon, "🃏 Neue Keks-Karte!",
+        picked.icon + " " + picked.name + " (" + picked.rarity +
+        ") · +2 % Kekse für immer!", picked.rarity === "Legendär");
+      kkSfx("karte");
+      setMsg("🃏 Neue Karte: " + picked.icon + " " + picked.name + " (" +
+        picked.rarity + ")! Sammlung: " + cardKinds() + "/" + CARDS.length +
+        " – jede neue Karte gibt +2 % Kekse.");
+    } else {
+      var bonus = Math.max(50, perClick() * 5);
+      addCookies(bonus, true);
+      setMsg("🃏 Doppelte Karte: " + picked.icon + " " + picked.name +
+        " wird zu +" + fmt(bonus) + " Bonus-Keksen!");
+    }
+    renderCollection();
+    checkAchievements(false);
+    saveSoon();
+    return picked;
+  }
+  function marketPrice(m){
+    return Math.ceil(m.cost * Math.pow(m.growth, state.market[m.id] || 0));
+  }
+  function buildMarket(){
+    if (!marketEl) return;
+    marketEl.innerHTML = "";
+    marketBtns = MARKET.map(function(m, idx){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "kk-cardbtn";
+      btn.innerHTML = "<span class=\"ic\" aria-hidden=\"true\"></span><b></b>" +
+        "<small></small><span class=\"pr\"></span>";
+      btn.children[0].textContent = m.icon;
+      btn.children[1].textContent = m.name;
+      btn.children[2].textContent = m.desc;
+      btn.addEventListener("click", function(){ buyMarket(idx); });
+      marketEl.appendChild(btn);
+      return { btn: btn, price: btn.children[3] };
+    });
+  }
+  function renderMarket(){
+    MARKET.forEach(function(m, idx){
+      var ui = marketBtns[idx];
+      if (!ui) return;
+      var maxed = m.max && (state.market[m.id] || 0) >= m.max;
+      var price = marketPrice(m);
+      setText(ui.price, maxed ? "✅ Ausverkauft (Maximum)"
+        : "🍪 " + fmt(price) + " Kekse" +
+          (state.market[m.id] ? " · " + fmt(state.market[m.id]) + "× gekauft" : ""));
+      var dis = !!maxed || state.cookies < price;
+      if (ui.btn.disabled !== dis) ui.btn.disabled = dis;
+    });
+  }
+  function buyMarket(idx){
+    interacted = true;
+    var m = MARKET[idx], price = marketPrice(m);
+    if ((m.max && (state.market[m.id] || 0) >= m.max) ||
+        state.cookies < price) return;
+    state.cookies -= price;
+    state.market[m.id] = (state.market[m.id] || 0) + 1;
+    playSound("buy"); buzz(25);
+    if (m.id === "pack") { dropCard(true, true); }
+    else if (m.id === "fingerkauf") {
+      state.fingerCharges += 1;
+      setMsg("👆✨ Goldener Finger aufgeladen! Jetzt hast du " +
+        fmt(state.fingerCharges) + " Aufladung(en) – oben zünden!");
+    } else if (m.id === "regenmaschine") {
+      weatherOverride = { weather: WEATHERS[1], until: Date.now() + 120000 };
+      weatherIdx = -1;
+      kkSfx("regen");
+      setMsg("🌧️🍪 Wetter-Maschine an: 2 Minuten Keksregen, +75 % pro Sekunde!");
+    } else if (m.id === "xppaket") {
+      if (me) { grantActiveXp(1000); setMsg("🎁 XP-Paket gekauft: +10 XP für den Battle Pass!"); }
+      else setMsg("🎁 XP-Paket gekauft – XP gibt es aber nur angemeldet. Melde dich an, Legende!");
+    } else if (m.id === "comboschutz") {
+      state.shieldUntil = Date.now() + 600000;
+      setMsg("🛡️ Combo-Schutz an: 10 Minuten fällt deine Combo nicht mehr!");
+    } else if (m.id === "gutschein") {
+      state.coupon = 1;
+      setMsg("🎟️ Fabrik-Gutschein aktiv: Nächster Raum kostet nur die Hälfte!");
+    } else if (m.id === "schuerze") {
+      state.marketBonus = Math.min(10, state.marketBonus + 1);
+      recalcRates();
+      setMsg("👨‍🍳 Goldene Schürze an: Dauerhaft +5 % auf alles (jetzt +" +
+        (state.marketBonus * 5) + " %)!");
+    }
+    save(); render();
+  }
+  function renderWeather(){
+    var w = currentWeather(), now = Date.now();
+    var left = weatherOverride && now < weatherOverride.until
+      ? Math.ceil((weatherOverride.until - now) / 1000)
+      : 120 - Math.floor(now / 1000) % 120;
+    var next = weatherAt(weatherSlot(now) + 1);
+    if (weatherNowEl) setText(weatherNowEl, w.icon + " " + w.name);
+    if (weatherInfoEl) {
+      setText(weatherInfoEl, w.desc + " · noch " + left + " s · danach: " +
+        next.icon + " " + next.name);
+    }
+    stage.classList.toggle("kk-raining", w.id === "regen" && !kkReduce);
+  }
+  function renderFinger(){
+    if (!fingerBtn) return;
+    var left = Math.ceil((fingerUntil - Date.now()) / 1000);
+    if (left > 0) {
+      fingerBtn.disabled = true;
+      setText(fingerBtn, "👆✨ GOLDENER FINGER LÄUFT: ALLES DOPPELT · " + left + " s");
+    } else {
+      fingerBtn.disabled = state.fingerCharges <= 0;
+      setText(fingerBtn, state.fingerCharges > 0
+        ? "👆✨ Goldener Finger zünden: 10 s ALLES doppelt! (" +
+          fmt(state.fingerCharges) + " Aufladung" +
+          (state.fingerCharges === 1 ? "" : "en") + ")"
+        : "👆✨ Goldener Finger leer – im Markt, beim goldenen Keks oder per Quest aufladen");
+    }
+    stage.classList.toggle("kk-finger-on", left > 0);
+  }
+  if (fingerBtn) fingerBtn.addEventListener("click", function(){
+    interacted = true;
+    if (state.fingerCharges <= 0 || Date.now() < fingerUntil) return;
+    state.fingerCharges -= 1;
+    state.fingerUsed += 1;
+    fingerUntil = Date.now() + 10000;
+    kkSfx("finger"); buzz([40, 40, 90]);
+    setMsg("👆✨ GOLDENER FINGER! 10 Sekunden ALLES DOPPELT – tippen, tippen, tippen!");
+    checkAchievements(false);
+    save(); render();
+  });
+  function dayQuestGoal(){
+    var d = state.dayQuest.date || dateStr(0);
+    var h = 0;
+    for (var i = 0; i < d.length; i++) h = (h * 31 + d.charCodeAt(i)) % 997;
+    return 150 + (h % 4) * 100;
+  }
+  function weeklyDef(){
+    var wk = state.week.key || isoWeekKey(new Date());
+    var num = parseInt(wk.slice(-2), 10) || 1;
+    return WEEKLY[num % WEEKLY.length];
+  }
+  function renderQuests(){
+    ensurePeriods();
+    var goal = dayQuestGoal(), taps = state.dayQuest.taps;
+    if (dayQuestTextEl) {
+      setText(dayQuestTextEl, "🎯 Tages-Quest: " + fmt(Math.min(taps, goal)) +
+        " / " + fmt(goal) + " Tipps heute" +
+        (state.dayQuest.claimed ? " · ✅ Belohnung abgeholt, morgen neu!"
+          : taps >= goal ? " · Geschafft, Belohnung abholen!"
+          : " · Belohnung: Kekse + 1 Goldener Finger"));
+    }
+    if (dayQuestFillEl) {
+      dayQuestFillEl.style.transform =
+        "scaleX(" + Math.min(1, taps / goal) + ")";
+    }
+    if (dayQuestBtn) {
+      dayQuestBtn.disabled = state.dayQuest.claimed || taps < goal;
+    }
+    var def = weeklyDef();
+    var prog = state.week[def.id] || 0;
+    if (weekTextEl) {
+      setText(weekTextEl, "📅 Wochen-Challenge " + def.icon + " " + def.name +
+        ": " + def.desc + " · Stand: " + fmt(Math.min(prog, def.goal)) +
+        " / " + fmt(def.goal) +
+        (state.week.claimed ? " · ✅ Abgeholt, nächste Woche neu!"
+          : prog >= def.goal ? " · Geschafft!"
+          : " · Belohnung: fette Kekse + Karte + Goldener Finger"));
+    }
+    if (weekFillEl) {
+      weekFillEl.style.transform =
+        "scaleX(" + Math.min(1, prog / def.goal) + ")";
+    }
+    if (weekBtn) weekBtn.disabled = state.week.claimed || prog < def.goal;
+  }
+  if (dayQuestBtn) dayQuestBtn.addEventListener("click", function(){
+    interacted = true;
+    if (state.dayQuest.claimed || state.dayQuest.taps < dayQuestGoal()) return;
+    state.dayQuest.claimed = 1;
+    var amount = Math.max(2000, perClick() * 100 + perSec() * 600);
+    state.fingerCharges += 1;
+    addCookies(amount, true);
+    kkSfx("geschenk"); buzz([50, 50, 110]);
+    setMsg("🎯 Tages-Quest geschafft: +" + fmt(amount) +
+      " Kekse und +1 Goldener Finger!");
+    save(); render();
+  });
+  if (weekBtn) weekBtn.addEventListener("click", function(){
+    interacted = true;
+    var def = weeklyDef();
+    if (state.week.claimed || (state.week[def.id] || 0) < def.goal) return;
+    state.week.claimed = 1;
+    state.weekClaims += 1;
+    var amount = Math.max(100000, perClick() * 500 + perSec() * 3600);
+    state.fingerCharges += 1;
+    addCookies(amount, true);
+    kkCelebrate(def.icon, "📅 Wochen-Challenge geschafft!",
+      "+" + fmt(amount) + " Kekse + Karte + Goldener Finger!", true);
+    kkSfx("ziel"); buzz([60, 40, 60, 40, 140]);
+    dropCard(true, true);
+    setMsg("📅 Wochen-Challenge " + def.name + " geschafft: +" +
+      fmt(amount) + " Kekse, eine Karte und +1 Goldener Finger!");
+    checkAchievements(false);
+    save(); render();
+  });
+  /* ---- Rennen, Haustier, Zauber, Tresor, Mond ---- */
+  function renderRace(){
+    if (raceBestEl) {
+      setText(raceBestEl, "🏁 Rennen gefahren: " + fmt(state.races) +
+        " · Bestleistung: " + fmt(state.raceBest) + " Tipps in 30 s" +
+        (state.raceWins ? " · Duell-Siege: " + fmt(state.raceWins) : ""));
+    }
+    if (duel && raceTextEl && !race && !lastRace) {
+      setText(raceTextEl, "⚔️ " + duel.name + " fordert dich heraus: " +
+        fmt(duel.taps) + " Tipps in 30 Sekunden! Starte das Rennen und schlag das, Legende!");
+    }
+  }
+  function startRace(){
+    interacted = true;
+    if (race) return;
+    race = { until: Date.now() + 30000, taps: 0, cookies: 0 };
+    lastRace = null;
+    if (raceBtn) raceBtn.disabled = true;
+    if (raceLinkBtn) raceLinkBtn.disabled = true;
+    if (raceBigEl) setText(raceBigEl, "🏁 LOS! 0 Tipps · 30 s");
+    if (raceFillEl) raceFillEl.style.transform = "scaleX(1)";
+    kkSfx("rennen"); buzz(60);
+    setMsg("🏁 RENNEN LÄUFT! 30 Sekunden – tippe den Feuer-Keks so oft du kannst!");
+    cookieBtn.focus();
+  }
+  function finishRace(){
+    var taps = race.taps, cookies = race.cookies;
+    race = null;
+    state.races += 1;
+    state.week.races += 1;
+    if (taps > state.raceBest) state.raceBest = taps;
+    var reward = Math.max(500, taps * perClick() * 2);
+    var won = duel && taps > duel.taps;
+    if (won) { state.raceWins += 1; reward *= 2; }
+    lastRace = { taps: taps, cookies: Math.floor(cookies) };
+    addCookies(reward, true);
+    if (raceBtn) raceBtn.disabled = false;
+    if (raceLinkBtn) raceLinkBtn.disabled = false;
+    if (raceBigEl) {
+      setText(raceBigEl, "🏁 " + fmt(taps) + " Tipps! +" + fmt(reward) + " 🍪");
+    }
+    if (raceFillEl) raceFillEl.style.transform = "scaleX(0)";
+    kkSfx("ziel"); buzz([60, 40, 60, 40, 140]);
+    kkCelebrate("🏁", won ? "⚔️ DUELL GEWONNEN!" : "🏁 Rennen geschafft!",
+      fmt(taps) + " Tipps in 30 s · +" + fmt(reward) + " Kekse", won);
+    setMsg(won
+      ? "⚔️ DUELL GEWONNEN! " + fmt(taps) + " Tipps gegen " + fmt(duel.taps) +
+        " von " + duel.name + " – +" + fmt(reward) + " Kekse Sieg-Bonus!"
+      : duel
+        ? "🏁 " + fmt(taps) + " Tipps – " + duel.name + " hatte " +
+          fmt(duel.taps) + ". Nochmal, Legende! +" + fmt(reward) + " Kekse Trost."
+        : "🏁 Rennen geschafft: " + fmt(taps) + " Tipps, +" + fmt(reward) +
+          " Kekse! Kopiere den Duell-Link und fordere Freunde heraus.");
+    if (won || Math.random() < 0.5) dropCard(true, won);
+    checkAchievements(false);
+    save(); render();
+  }
+  if (raceBtn) raceBtn.addEventListener("click", startRace);
+  if (raceLinkBtn) raceLinkBtn.addEventListener("click", function(){
+    interacted = true;
+    if (!lastRace) return;
+    var who = me || state.rankName || "Ein GmbH-Spieler";
+    var payload = encodeURIComponent(who) + "|" + lastRace.taps + "|" +
+      lastRace.cookies;
+    var link = "https://bauen-kennen-wir-nicht.vercel.app/?duell=" +
+      encodeURIComponent(payload) + "#klicker";
+    var text = "🏁 KEKS-RENNEN! " + who + " hat " + fmt(lastRace.taps) +
+      " Tipps in 30 Sekunden geschafft. Schaffst du mehr? " + link;
+    function done(){
+      raceLinkBtn.textContent = "✅ Duell-Link kopiert!";
+      window.setTimeout(function(){
+        raceLinkBtn.textContent = "⚔️ Duell-Link kopieren";
+      }, 3500);
+      setMsg("⚔️ Duell-Link kopiert! Schick ihn an Freunde – sie müssen deine " +
+        fmt(lastRace.taps) + " Tipps schlagen.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){
+        setMsg(text);
+      });
+    } else setMsg(text);
+  });
+  function petPrice(){
+    return state.pet.owned
+      ? Math.ceil(8000 * Math.pow(1.9, state.pet.level))
+      : 10000;
+  }
+  function renderPetMoon(){
+    if (petStageEl) petStageEl.hidden = !state.pet.owned;
+    if (petTextEl) {
+      setText(petTextEl, state.pet.owned
+        ? "🦙 " + state.pet.name + " (Stufe " + fmt(state.pet.level) +
+          ") klickt alle 2 s für dich mit: +" +
+          fmtRate(perClick() * (0.3 + state.pet.level * 0.15)) +
+          " Kekse pro Lama-Klick. Füttern macht es stärker!"
+        : "🦙 Adoptiere dein Loot-Lama: Es klickt alle 2 Sekunden automatisch für dich mit. Zauber helfen mit Cooldown, ab 3 Wiedergeburten wartet der Keks-Mond mit 3× Keksen!");
+    }
+    if (petBtn) {
+      var price = petPrice();
+      petBtn.disabled = state.cookies < price;
+      setText(petBtn, state.pet.owned
+        ? "🦙 " + state.pet.name + " füttern · " + fmt(price) + " 🍪"
+        : "🦙 Lama adoptieren · " + fmt(price) + " 🍪");
+    }
+    var moonOpen = state.rebirths >= 3;
+    if (!moonOpen && state.world === "mond") {
+      state.world = "erde"; recalcRates();
+    }
+    stage.classList.toggle("kk-moon", state.world === "mond");
+    if (moonBadgeEl) moonBadgeEl.hidden = state.world !== "mond";
+    if (moonBtn) {
+      moonBtn.disabled = !moonOpen;
+      setText(moonBtn, !moonOpen
+        ? "🌕 Keks-Mond ab 3 Wiedergeburten (du hast " + fmt(state.rebirths) + ")"
+        : state.world === "mond" ? "🌍 Zurück zur Erde fliegen"
+        : "🌕 Zum Keks-Mond fliegen (3× Kekse!)");
+    }
+    if (moonBaseBtn) {
+      var bp = Math.ceil(500000 * Math.pow(2.4, state.moonBase));
+      moonBaseBtn.disabled = state.world !== "mond" || state.cookies < bp ||
+        state.moonBase >= 20;
+      setText(moonBaseBtn, "🏠 Mondbasis Stufe " + fmt(state.moonBase) +
+        " ausbauen · " + fmt(bp) + " 🍪 (+10 % auf dem Mond)");
+    }
+    if (moonTextEl) {
+      setText(moonTextEl, state.world === "mond"
+        ? "🌕 Du bist auf dem Keks-Mond: 3× Kekse, doppelte Karten-Chance, Mondbasis +" +
+          (state.moonBase * 10) + " %. Die GmbH backt jetzt im All!"
+        : moonOpen
+          ? "🌕 Der Keks-Mond ist offen: 3× Kekse und doppelte Karten-Chance warten!"
+          : "🌕 Noch " + fmt(3 - state.rebirths) +
+            " Wiedergeburt(en), dann öffnet sich der Keks-Mond mit 3× Keksen.");
+    }
+  }
+  if (petBtn) petBtn.addEventListener("click", function(){
+    interacted = true;
+    var price = petPrice();
+    if (state.cookies < price) return;
+    state.cookies -= price;
+    if (!state.pet.owned) {
+      state.pet.owned = 1;
+      state.pet.level = 1;
+      var name = petNameEl ? petNameEl.value.trim().slice(0, 20) : "";
+      if (name) state.pet.name = name;
+      kkCelebrate("🦙", "🦙 Haustier adoptiert!",
+        state.pet.name + " klickt jetzt für dich mit!", false);
+      setMsg("🦙 " + state.pet.name +
+        " ist jetzt dein Haustier und klickt alle 2 Sekunden für dich mit!");
+    } else {
+      state.pet.level += 1;
+      setMsg("🦙 " + state.pet.name + " ist jetzt Stufe " +
+        fmt(state.pet.level) + " und klickt noch stärker mit!");
+    }
+    kkSfx("haustier"); buzz([40, 40, 90]);
+    checkAchievements(false);
+    save(); render();
+  });
+  if (petNameEl) petNameEl.addEventListener("change", function(){
+    var name = petNameEl.value.trim().slice(0, 20);
+    if (name && state.pet.owned) {
+      state.pet.name = name;
+      setMsg("🦙 Dein Lama heißt jetzt " + name + "!");
+      save(); renderPetMoon();
+    }
+  });
+  if (moonBtn) moonBtn.addEventListener("click", function(){
+    interacted = true;
+    if (state.rebirths < 3) return;
+    state.world = state.world === "mond" ? "erde" : "mond";
+    if (state.world === "mond") state.moonVisits += 1;
+    recalcRates();
+    kkSfx("mond"); buzz([50, 50, 120]);
+    if (state.world === "mond") {
+      kkCelebrate("🌕", "🌕 KEKS-MOND!",
+        "3× Kekse und doppelte Karten-Chance!", true);
+      setMsg("🌕 Willkommen auf dem Keks-Mond! Ab jetzt 3× Kekse – Bauen kennen wir auch im All nicht.");
+    } else {
+      setMsg("🌍 Zurück auf der Erde. Der Mond wartet jederzeit wieder!");
+    }
+    checkAchievements(false);
+    save(); render();
+  });
+  if (moonBaseBtn) moonBaseBtn.addEventListener("click", function(){
+    interacted = true;
+    var price = Math.ceil(500000 * Math.pow(2.4, state.moonBase));
+    if (state.world !== "mond" || state.cookies < price ||
+        state.moonBase >= 20) return;
+    state.cookies -= price;
+    state.moonBase += 1;
+    recalcRates();
+    kkSfx("mond"); playSound("buy"); buzz(30);
+    setMsg("🏠 Mondbasis Stufe " + fmt(state.moonBase) +
+      "! +10 % Kekse auf dem Mond.");
+    save(); render();
+  });
+  function buildSpells(){
+    if (!spellsEl) return;
+    spellsEl.innerHTML = "";
+    spellBtns = SPELLS.map(function(sp, idx){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "kk-cardbtn";
+      btn.innerHTML = "<span class=\"ic\" aria-hidden=\"true\"></span><b></b>" +
+        "<small></small><span class=\"pr\"></span>";
+      btn.children[0].textContent = sp.icon;
+      btn.children[1].textContent = sp.name;
+      btn.children[2].textContent = sp.desc;
+      btn.addEventListener("click", function(){ castSpell(idx); });
+      spellsEl.appendChild(btn);
+      return { btn: btn, status: btn.children[3] };
+    });
+  }
+  function fmtWait(sec){
+    sec = Math.ceil(sec);
+    if (sec < 60) return sec + " s";
+    if (sec < 3600) return Math.ceil(sec / 60) + " Min.";
+    return (Math.round(sec / 360) / 10).toFixed(1).replace(".", ",") + " Std.";
+  }
+  function renderSpells(){
+    var now = Date.now();
+    SPELLS.forEach(function(sp, idx){
+      var ui = spellBtns[idx];
+      if (!ui) return;
+      var left = ((state.spells[sp.id] || 0) - now) / 1000;
+      setText(ui.status, left > 0
+        ? "⏳ Bereit in " + fmtWait(left)
+        : "✨ Bereit! Antippen zum Zaubern");
+      var dis = left > 0;
+      if (ui.btn.disabled !== dis) ui.btn.disabled = dis;
+    });
+  }
+  function castSpell(idx){
+    interacted = true;
+    var sp = SPELLS[idx], now = Date.now();
+    if ((state.spells[sp.id] || 0) > now) return;
+    state.spells[sp.id] = now + sp.cd * 1000;
+    state.spellCasts += 1;
+    kkSfx("zauber"); buzz([45, 45, 100]);
+    if (sp.id === "feuerball") {
+      var amount = Math.max(1000, perClick() * 30 + perSec() * 60);
+      addCookies(amount, true);
+      var r = stageMeasure();
+      spawnFx(r.width / 2, r.height / 2, amount, true);
+      setMsg("☄️ FEUERBALL! +" + fmt(amount) + " Kekse vom Himmel!");
+    } else if (sp.id === "stormzauber") {
+      state.stormSpellUntil = now + 30000; state._stormDone = 0;
+      setMsg("🌪️ STORM-ZAUBER! 30 Sekunden +100 % auf alles!");
+    } else if (sp.id === "zeitzauber") {
+      var gain = Math.max(5000, perSec() * 1800);
+      addCookies(gain, true);
+      setMsg("⏳ ZEIT-ZAUBER! 30 Minuten Produktion sofort: +" +
+        fmt(gain) + " Kekse!");
+    } else if (sp.id === "glueck") {
+      state.fingerCharges += 1;
+      dropCard(true, true);
+      setMsg("🍀 GLÜCKS-ZAUBER! Seltene Karte + 1 Goldener Finger!");
+    }
+    checkAchievements(false);
+    save(); render();
+  }
+  function applyVaultInterest(){
+    var now = Date.now();
+    if (!state.vaultLast) { state.vaultLast = now; return; }
+    var hours = (now - state.vaultLast) / 3600000;
+    if (hours < 0.01) return;
+    state.vaultLast = now;
+    if (state.vault > 0) {
+      var rate = Math.min(0.25, hours * 0.005);
+      state.vault += state.vault * rate;
+    }
+  }
+  function renderVault(){
+    applyVaultInterest();
+    if (vaultTextEl) {
+      setText(vaultTextEl, "🏦 Im Tresor: " + fmt(state.vault) +
+        " Kekse · Zinsen: +0,5 % pro Stunde (max. +25 %) · sicher vor Keks-Klau · dein Stand: " +
+        fmt(state.cookies) + " Kekse");
+    }
+  }
+  function vaultMove(frac, out){
+    interacted = true;
+    applyVaultInterest();
+    if (out) {
+      if (state.vault < 1) { setMsg("🏦 Der Tresor ist leer, Legende."); return; }
+      var amount = Math.floor(state.vault);
+      state.vault -= amount;
+      state.cookies += amount;
+      kkSfx("tresor");
+      setMsg("💰 " + fmt(amount) + " Kekse aus dem Tresor abgehoben!");
+    } else {
+      var dep = Math.floor(state.cookies * frac);
+      if (dep < 1) { setMsg("🏦 Zu wenige Kekse zum Einzahlen."); return; }
+      state.cookies -= dep;
+      state.vault += dep;
+      state.vaultLast = Date.now();
+      kkSfx("tresor");
+      setMsg("🏦 " + fmt(dep) + " Kekse eingezahlt! Zinsen laufen, Klau-Schutz an.");
+    }
+    buzz(25);
+    checkAchievements(false);
+    save(); render();
+  }
+  [["kkVaultIn10", 0.1, false], ["kkVaultIn50", 0.5, false],
+   ["kkVaultInAll", 1, false], ["kkVaultOut", 0, true]].forEach(function(cfg){
+    var btn = kkEl(cfg[0]);
+    if (btn) btn.addEventListener("click", function(){
+      vaultMove(cfg[1], cfg[2]);
+    });
+  });
+  /* ---- Soziales: Geschenke, Keks-Klau, Turnier, Karten-Rang ----
+     Laeuft ueber die vorhandene messages-Tabelle: Der Empfaenger
+     liest die Nachricht mit verstecktem Code und bekommt/verliert
+     die Kekse wirklich auf seinem Geraet. Code mit Pruefsumme,
+     damit man ihn nicht einfach per Nachricht faelschen kann. */
+  function socialCode(von, an, amount){
+    var s = "bkwng-keks|" + String(von).toLowerCase() + "|" +
+      String(an).toLowerCase() + "|" + amount;
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  function socialMsg(t){
+    if (socialTextEl) setText(socialTextEl, t);
+    setMsg(t);
+  }
+  function sendSocial(to, text){
+    var headers = { "apikey": SUPABASE_KEY,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=minimal" };
+    var sess = sessionData();
+    if (sess && sess.access_token) {
+      headers["Authorization"] = "Bearer " + sess.access_token;
+    }
+    return fetch(SUPABASE_URL + "/rest/v1/messages", {
+      method: "POST", headers: headers,
+      body: JSON.stringify({ von: me, an: to, text: text })
+    }).then(function(res){
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return true;
+    });
+  }
+  function renderSocial(){
+    var now = Date.now();
+    if (stealBtn) {
+      var left = (state.lastSteal + 6 * 3600000 - now) / 1000;
+      stealBtn.disabled = !me || left > 0;
+      setText(stealBtn, !me
+        ? "🦹 Keks-Klau nur angemeldet"
+        : left > 0
+          ? "🦹 Keks-Klau Cooldown: noch " + fmtWait(left)
+          : "🦹 10.000 Kekse von Zufalls-Spieler klauen!");
+    }
+    if (giftBtn) {
+      var gleft = (state.lastGift + 30000 - now) / 1000;
+      giftBtn.disabled = !me || gleft > 0;
+      setText(giftBtn, !me ? "🎁 Geschenke nur angemeldet"
+        : gleft > 0 ? "🎁 Kurz warten …" : "🎁 Kekse schenken");
+    }
+  }
+  if (giftBtn) giftBtn.addEventListener("click", function(){
+    interacted = true;
+    if (!me) { socialMsg("🎁 Zum Schenken erst anmelden, Legende!"); return; }
+    var to = giftToEl ? giftToEl.value.trim().slice(0, 30) : "";
+    var amount = giftAmountEl ? parseInt(giftAmountEl.value, 10) || 0 : 0;
+    if (!to) { socialMsg("🎁 Erst den Gamertag vom Freund eintippen!"); return; }
+    if (norm(to) === norm(me)) {
+      socialMsg("🎁 An dich selbst? Du hast die Kekse doch schon, Legende.");
+      return;
+    }
+    if (state.cookies < amount) {
+      socialMsg("🎁 Dafür brauchst du " + fmt(amount) + " Kekse, du hast " +
+        fmt(state.cookies) + ".");
+      return;
+    }
+    giftBtn.disabled = true;
+    var text = "🎁 KEKS-GESCHENK! " + me + " schenkt dir " + fmt(amount) +
+      " Kekse im Keks-Klicker. Viel Spaß beim Backen! [KEKSGESCHENK:" +
+      amount + ":" + socialCode(me, to, amount) + "]";
+    sendSocial(to, text).then(function(){
+      state.cookies -= amount;
+      state.giftsSent += 1;
+      state.lastGift = Date.now();
+      kkSfx("geschenk"); buzz([50, 50, 110]);
+      socialMsg("🎁 Geschenk raus: " + fmt(amount) + " Kekse an " + to +
+        "! Er bekommt sie, sobald er den Keks-Klicker öffnet.");
+      checkAchievements(false);
+      save(); render();
+    }).catch(function(){
+      socialMsg("🎁 Hat nicht geklappt – keine Kekse abgezogen. Internet prüfen!");
+      renderSocial();
+    });
+  });
+  if (stealBtn) stealBtn.addEventListener("click", function(){
+    interacted = true;
+    if (!me) { socialMsg("🦹 Keks-Klau geht nur angemeldet!"); return; }
+    var now = Date.now();
+    if (now - state.lastSteal < 6 * 3600000) {
+      socialMsg("🦹 Cooldown! Nächster Klau in " +
+        fmtWait((state.lastSteal + 6 * 3600000 - now) / 1000) + ".");
+      return;
+    }
+    var victims = cardRankRows.filter(function(r){
+      return norm(r.gamertag) !== norm(me) && r.kekse >= 10000;
+    });
+    if (!victims.length) {
+      socialMsg("🦹 Kein Opfer mit 10.000+ Keksen in der Rangliste – erst müssen alle mehr backen!");
+      return;
+    }
+    stealBtn.disabled = true;
+    var victim = victims[Math.floor(Math.random() * victims.length)];
+    /* Opfer-Schutz: wurde er in den letzten 6 h schon beklaut? */
+    rankRequest("/rest/v1/messages?select=id,created_at&an=ilike." +
+      encodeURIComponent(victim.gamertag.replace(/[%_\\]/g, "\\$&")) +
+      "&text=ilike." + encodeURIComponent("*KEKSKLAU*") +
+      "&order=created_at.desc&limit=1", "GET")
+    .then(function(rows){
+      var last = rows && rows[0] && rows[0].created_at
+        ? new Date(rows[0].created_at).getTime() : 0;
+      if (last && now - last < 6 * 3600000) {
+        socialMsg("🛡️ " + victim.gamertag +
+          " wurde gerade schon beklaut und hat Schutz. Fair bleiben – später nochmal versuchen!");
+        renderSocial();
+        return null;
+      }
+      var text = "🦹 KEKS-KLAU! " + me + " hat dir 10.000 Kekse im " +
+        "Keks-Klicker geklaut! Tipp: Kekse in den Tresor, da sind sie sicher. [KEKSKLAU:10000:" +
+        socialCode(me, victim.gamertag, 10000) + "]";
+      return sendSocial(victim.gamertag, text).then(function(){
+        /* Rangliste sofort anpassen, Opfer verliert lokal beim Oeffnen. */
+        return rankRequest("/rest/v1/klicker?on_conflict=gamertag", "POST", {
+          gamertag: victim.gamertag,
+          kekse: Math.max(0, victim.kekse - 10000),
+          wiedergeburten: victim.wiedergeburten
+        }).catch(function(){});
+      }).then(function(){
+        state.lastSteal = Date.now();
+        state.steals += 1;
+        addCookies(10000, true);
+        kkSfx("klau"); buzz([60, 40, 60, 40, 140]);
+        kkCelebrate("🦹", "🦹 KEKS-KLAU!",
+          "10.000 Kekse von " + victim.gamertag + " geklaut!", false);
+        socialMsg("🦹 Geklaut! +10.000 Kekse von " + victim.gamertag +
+          ". Er verliert sie und bekommt eine Nachricht. Nächster Klau in 6 Stunden.");
+        checkAchievements(false);
+        save(); render(); loadRanks();
+      });
+    }).catch(function(){
+      socialMsg("🦹 Klau hat nicht geklappt – Internet prüfen und nochmal versuchen!");
+      renderSocial();
+    });
+  });
+  function pollSocial(force){
+    if (!me || socialPolling) return;
+    var now = Date.now();
+    if (!force && now - lastSocialPoll < 60000) return;
+    lastSocialPoll = now;
+    socialPolling = true;
+    rankRequest("/rest/v1/messages?select=id,von,an,text,created_at&an=ilike." +
+      encodeURIComponent(me.replace(/[%_\\]/g, "\\$&")) +
+      "&order=created_at.desc&limit=50", "GET")
+    .then(function(rows){
+      var changed = false, notes = [];
+      (Array.isArray(rows) ? rows : []).forEach(function(m){
+        if (!m || state.appliedSocial[m.id]) return;
+        var match = String(m.text || "").match(
+          /\[(KEKSKLAU|KEKSGESCHENK):(\d+):([a-z0-9]+)\]\s*$/);
+        if (!match) return;
+        var amount = Math.min(50000, parseInt(match[2], 10) || 0);
+        if (socialCode(m.von, me, amount) !== match[3]) return;
+        state.appliedSocial[m.id] = 1;
+        changed = true;
+        if (match[1] === "KEKSGESCHENK") {
+          state.cookies += amount;
+          state.total += amount;
+          notes.push("🎁 " + m.von + " hat dir " + fmt(amount) +
+            " Kekse geschenkt!");
+          kkSfx("geschenk");
+        } else {
+          var loss = Math.min(amount, state.cookies);
+          state.cookies -= loss;
+          state.total = Math.max(0, state.total - amount);
+          notes.push("🦹 " + m.von + " hat dir " + fmt(amount) +
+            " Kekse geklaut! Tresor schützt deine Kekse.");
+          kkSfx("klau");
+        }
+      });
+      if (changed) {
+        socialMsg(notes.join(" "));
+        buzz([60, 40, 120]);
+        save(); render(); maybeAutoRankSync(true);
+      }
+    }).catch(function(){}).then(function(){ socialPolling = false; });
+  }
+  function renderTourney(){
+    ensurePeriods();
+    if (tourneyTextEl) {
+      setText(tourneyTextEl, tourneyActive
+        ? "🏆 TURNIER LÄUFT! Alle Kekse von Samstag/Sonntag zählen. Dein Stand: " +
+          fmt(state.tourney.earned) + " Kekse" +
+          (me ? " · wird automatisch eingetragen." : " · anmelden zum Eintragen!")
+        : "🏆 Nächstes Turnier: Samstag & Sonntag. Dann zählen alle gesammelten Kekse für diese Rangliste" +
+          (tourneyRows && tourneyRows.length ? " – hier der letzte Stand:" : "."));
+    }
+    if (!tourneyListEl) return;
+    var rows = tourneyRows || [];
+    tourneyListEl.innerHTML = "";
+    if (tourneyEmptyEl) {
+      tourneyEmptyEl.hidden = rows.length > 0;
+      if (!rows.length) {
+        tourneyEmptyEl.textContent = tourneyRows === null
+          ? "Turnier-Stand wird geladen …"
+          : "Noch keine Turnier-Einträge – sei der Erste am Wochenende!";
+      }
+    }
+    rows.slice(0, 10).forEach(function(row, idx){
+      var li = document.createElement("li");
+      if (me && norm(row.gamertag) === norm(me)) li.className = "fresh";
+      li.innerHTML = "<span class=\"rank-no\"></span><span class=\"rank-name\"></span>" +
+        "<span class=\"rank-score\"></span>";
+      li.children[0].textContent = idx + 1;
+      li.children[1].textContent = row.gamertag;
+      li.children[2].textContent = fmt(row.kekse);
+      var small = document.createElement("small");
+      small.textContent = "Turnier-Kekse";
+      li.children[2].appendChild(small);
+      tourneyListEl.appendChild(li);
+    });
+    if (tourneyBtn) {
+      tourneyBtn.disabled = !me || !tourneyActive || state.tourney.earned < 1;
+      setText(tourneyBtn, !me ? "🏆 Turnier nur angemeldet"
+        : !tourneyActive ? "🏆 Turnier startet Samstag"
+        : "🏆 Meinen Stand eintragen (" + fmt(state.tourney.earned) + " 🍪)");
+    }
+  }
+  function loadTourney(force){
+    var now = Date.now();
+    if (!force && now - lastTourneyLoad < 60000) return;
+    lastTourneyLoad = now;
+    ensurePeriods();
+    var key = state.tourney.key;
+    rankRequest("/rest/v1/messages?select=von,text&text=ilike." +
+      encodeURIComponent("*KEKSTURNIER:" + key + ":*") + "&limit=200", "GET")
+    .then(function(rows){
+      var best = {};
+      (Array.isArray(rows) ? rows : []).forEach(function(m){
+        var match = String(m.text || "").match(
+          /\[KEKSTURNIER:([\d-]+):(\d+):([a-z0-9]+)\]\s*$/);
+        if (!match || match[1] !== key) return;
+        var amount = parseInt(match[2], 10) || 0;
+        if (socialCode(m.von, "turnier", amount) !== match[3]) return;
+        var k = norm(m.von);
+        if (!best[k] || amount > best[k].kekse) {
+          best[k] = { gamertag: m.von, kekse: amount };
+        }
+      });
+      tourneyRows = Object.keys(best).map(function(k){ return best[k]; })
+        .sort(function(a, b){ return b.kekse - a.kekse; });
+      renderTourney();
+    }).catch(function(){
+      if (tourneyRows === null) tourneyRows = [];
+      renderTourney();
+    });
+  }
+  function submitTourney(force){
+    if (!me || !tourneyActive || state.tourney.earned < 1) return;
+    var now = Date.now();
+    if (!force && (now - state.tourney.lastSubmit < 300000 ||
+        state.tourney.earned <= state.tourney.submitted)) return;
+    state.tourney.lastSubmit = now;
+    var amount = Math.floor(state.tourney.earned);
+    var text = "🏆 Mein Wochenend-Turnier-Stand: " + fmt(amount) +
+      " Kekse! [KEKSTURNIER:" + state.tourney.key + ":" + amount + ":" +
+      socialCode(me, "turnier", amount) + "]";
+    sendSocial(me, text).then(function(){
+      state.tourney.submitted = amount;
+      save();
+      loadTourney(true);
+      if (force) setMsg("🏆 Turnier-Stand eingetragen: " + fmt(amount) + " Kekse!");
+    }).catch(function(){
+      if (force) setMsg("🏆 Eintragen hat nicht geklappt – Internet prüfen!");
+    });
+  }
+  if (tourneyBtn) tourneyBtn.addEventListener("click", function(){
+    interacted = true;
+    submitTourney(true);
+  });
+  function prestigeFor(total){
+    var idx = 0;
+    PRESTIGE.forEach(function(r, i){ if (total >= r.need) idx = i; });
+    return PRESTIGE[idx];
+  }
+  function applyCardRanks(){
+    var cards = document.querySelectorAll("#rosterGrid .skin-card");
+    cards.forEach(function(card){
+      var h3 = card.querySelector("h3");
+      if (!h3) return;
+      var tag = h3.textContent.trim();
+      var row = null, place = 0;
+      cardRankRows.forEach(function(r, i){
+        if (norm(r.gamertag) === norm(tag)) { row = r; place = i + 1; }
+      });
+      var total = row ? row.kekse : 0;
+      if ((me && norm(me) === norm(tag)) ||
+          (state.rankName && norm(state.rankName) === norm(tag))) {
+        total = Math.max(total, Math.floor(state.total));
+        if (!place && total > 0) place = cardRankRows.length + 1;
+      }
+      var line = card.querySelector(".kk-card-rank");
+      if (!line) {
+        line = document.createElement("p");
+        line.className = "kk-card-rank";
+        var rankLine = card.querySelector(".rank-line");
+        if (rankLine && rankLine.parentNode === card) {
+          card.insertBefore(line, rankLine.nextSibling);
+        } else card.appendChild(line);
+      }
+      var html = total > 0
+        ? "<a href=\"#klicker\">🍪 Klicker-Rang: " +
+          prestigeFor(total).icon + " " + prestigeFor(total).name +
+          " · " + fmt(total) + " Kekse" +
+          (place && place <= 10 ? " · Platz " + place : "") + "</a>"
+        : "<a class=\"none\" href=\"#klicker\">🍪 Klicker-Rang: Noch kein Keks – ab in die Spielhalle!</a>";
+      if (line._h !== html) { line._h = html; line.innerHTML = html; }
+    });
+  }
+  function renderExtras(){
+    renderFactory();
+    renderCollection();
+    renderMarket();
+    renderWeather();
+    renderFinger();
+    renderQuests();
+    renderRace();
+    renderPetMoon();
+    renderSpells();
+    renderVault();
+    renderSocial();
+    renderTourney();
+  }
   var lastSecondaryAt = 0, lightTimer = null, lastLightAt = 0;
   function renderSoonLight(){
     var wait = 140 - (Date.now() - lastLightAt);
@@ -13243,6 +14737,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         renderSkins();
         checkAchievements(false);
         renderAchievements();
+        renderExtras();
         if (dateStr(0) !== lastDailyDate) renderDaily();
       }
       return;
@@ -13253,6 +14748,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     renderSkins();
     checkAchievements(false);
     renderAchievements();
+    renderExtras();
     setText(rebirthBtn, "♻️ Wiedergeburt · " + fmt(cost) + " 🍪");
     var nextBonus = (Math.pow(1.25, state.rebirths + 1) - 1) * 100;
     var rbHtml = "Du hast <b>" + fmt(state.rebirths) +
@@ -13350,13 +14846,26 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   var squashAnim = null;
   function kkTap(ev){
     if (ev && ev.type === "click" && ev.detail > 0) return; /* schon per pointerdown gezaehlt */
+    interacted = true;
     var now = Date.now();
-    combo = (now - lastClickAt <= 1500) ? combo + 1 : 1;
+    var comboWindow = currentWeather().id === "feuerw" ? 3000 : 1500;
+    combo = (now - lastClickAt <= comboWindow) ? combo + 1 : 1;
     lastClickAt = now;
     state.clicks += 1;
+    state.week.taps += 1;
+    state.dayQuest.taps += 1;
     if (combo > state.comboBest) state.comboBest = combo;
     var p = stagePoint(ev);
     var gain = addCookies(perClick() * comboMult(), true);
+    if (race) {
+      race.taps += 1;
+      race.cookies += gain;
+      if (raceBigEl) {
+        setText(raceBigEl, "🏁 " + fmt(race.taps) + " Tipps · " +
+          Math.max(0, Math.ceil((race.until - now) / 1000)) + " s");
+      }
+    }
+    dropCard(false, false);
     setText(cookiesEl, fmt(state.cookies));
     renderCombo();
     playSound("pop");
@@ -13385,8 +14894,10 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         u.name + ". Weiter tippen, Legende!");
       return;
     }
+    interacted = true;
     state.cookies -= price;
     state.levels[u.id] = levelOf(u) + 1;
+    state.week.buys += 1;
     recalcRates();
     grantActiveXp(500);
     playSound("buy");
@@ -13406,7 +14917,9 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     var amount = dailyAmount(streak);
     state.dailyLast = dateStr(0);
     state.dailyStreak = streak;
+    interacted = true;
     state.dailyClaims += 1;
+    state.fingerCharges += 1;
     addCookies(amount, true);
     playSound("gold");
     buzz([50, 50, 110]);
@@ -13415,7 +14928,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     save();
     render();
     setMsg("🎁 Tägliche Belohnung Tag " + fmt(streak) + ": +" +
-      fmt(amount) + " Kekse geschenkt! Morgen wiederkommen, dann gibt es noch mehr.");
+      fmt(amount) + " Kekse und +1 Goldener Finger geschenkt! Morgen wiederkommen, dann gibt es noch mehr.");
   });
 
   if (challengeBtn) challengeBtn.addEventListener("click", function(){
@@ -13483,7 +14996,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
         ? nextBonus.toLocaleString("de-DE", { maximumFractionDigits: 2 })
         : fmt(nextBonus)) + " % mehr Kekse</b> (Wiedergeburt Nr. " +
       fmt(state.rebirths + 1) + "). Deine Kekse insgesamt und deine " +
-      "Ranglisten-Werte bleiben.";
+      "Ranglisten-Werte bleiben. Fabrik, Sammlung, Haustier, Tresor, Markt-Bonus und Keks-Mond bleiben auch!";
     confirmBox.hidden = false;
     confirmYes.focus();
   });
@@ -13542,15 +15055,19 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     if (goldenBtn.hidden) return;
     goldenBtn.hidden = true;
     if (goldenHideTimer) window.clearTimeout(goldenHideTimer);
+    interacted = true;
     var bonus = Math.max(75, perClick() * 20 + perSec() * 45 + state.cookies * 0.05);
     state.goldenCaught += 1;
+    state.week.golden += 1;
+    state.fingerCharges += 1;
     addCookies(bonus, true);
     playSound("gold");
     buzz([35, 40, 70]);
     var p = stagePoint(ev);
     spawnFx(p.x, p.y, bonus, true);
     setMsg("✨ GOLDENER KEKS! +" + fmt(bonus) +
-      " Kekse Bonus. Die GmbH backt vor Freude!");
+      " Kekse Bonus und +1 Goldener Finger. Die GmbH backt vor Freude!");
+    dropCard(true, true);
     save();
     render();
     scheduleGolden(false);
@@ -13569,10 +15086,58 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     if (document.hidden || !(kkVisible || kkFsActive())) return;
     var now = Date.now();
     collectElapsed(now, OFFLINE_CAP_SEC);
-    if (combo > 0 && now - lastClickAt > 2000) {
+    if (combo > 0 && now - lastClickAt > 2000 &&
+        now > state.shieldUntil) {
       combo = 0;
       renderCombo();
     }
+    ensurePeriods();
+    var slot = weatherSlot(now);
+    if (slot !== weatherIdx) {
+      var firstWeather = weatherIdx === -1;
+      weatherIdx = slot;
+      if (weatherOverride && now >= weatherOverride.until) {
+        weatherOverride = null;
+      }
+      renderWeather();
+      render(true);
+      if (!firstWeather && interacted) {
+        var wNow = currentWeather();
+        kkSfx(wNow.id === "regen" ? "regen" : "wetter");
+        setMsg(wNow.icon + " Keks-Wetter wechselt: " + wNow.name +
+          " – " + wNow.desc + "!");
+      }
+    }
+    if (fingerUntil && now >= fingerUntil) {
+      fingerUntil = 0;
+      renderFinger();
+      render(true);
+      setMsg("👆✨ Goldener Finger vorbei – normal geht es weiter.");
+    }
+    if (state.stormSpellUntil && now >= state.stormSpellUntil &&
+        !state._stormDone) {
+      state._stormDone = 1;
+      render(true);
+    }
+    if (race) {
+      if (now >= race.until) finishRace();
+      else if (raceFillEl) {
+        raceFillEl.style.transform =
+          "scaleX(" + Math.max(0, (race.until - now) / 30000) + ")";
+      }
+    }
+    if (state.pet.owned && now >= nextPetAt) {
+      nextPetAt = now + 2000;
+      petClicks += 1;
+      var petGain = addCookies(
+        perClick() * (0.3 + state.pet.level * 0.15));
+      var pr = stageMeasure();
+      spawnFx(pr.width * 0.86, pr.height * 0.82, petGain, false);
+      if (petClicks % 15 === 0) kkSfx("haustier");
+    }
+    pollSocial(false);
+    submitTourney(false);
+    loadTourney(false);
     if (eventUntil) {
       if (now >= eventUntil) {
         endEvent();
@@ -13641,7 +15206,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       });
     });
   }
-  function cleanRankRows(data){
+  function cleanRankRows(data, limit){
     var byName = {};
     (Array.isArray(data) ? data : []).forEach(function(row){
       if (!row) return;
@@ -13660,7 +15225,7 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     return Object.keys(byName).map(function(k){ return byName[k]; })
       .sort(function(a, b){
         return b.kekse - a.kekse || b.wiedergeburten - a.wiedergeburten;
-      }).slice(0, 10);
+      }).slice(0, limit || 10);
   }
   function localRankRows(){
     var rows = [];
@@ -13733,11 +15298,15 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
     .then(function(data){
       sharedRanks = true;
       rankRows = cleanRankRows(data);
+      cardRankRows = cleanRankRows(data, 50);
       renderRanks();
+      applyCardRanks();
       maybeAutoRankSync(true);
     }).catch(function(){
       sharedRanks = false;
+      cardRankRows = localRankRows();
       renderRanks();
+      applyCardRanks();
     });
   }
   function submitRank(name, manual){
@@ -13851,6 +15420,10 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
       rankNameInput.value = state.rankName || "";
     }
     renderRanks();
+    renderSocial();
+    renderTourney();
+    applyCardRanks();
+    if (me) pollSocial(true);
   }
   document.addEventListener("bkwng-auth", function(ev){
     var d = (ev && ev.detail) || {};
@@ -13858,10 +15431,41 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   });
 
   /* Start: Offline-Kekse fuer die Zeit seit dem letzten Besuch. */
+  ensurePeriods();
   buildUpgrades();
   buildSkins();
   buildAchievements();
+  buildFactory();
+  buildCollection();
+  buildMarket();
+  buildSpells();
   applySkin();
+  if (rainEl) {
+    var rainHtml = "";
+    for (var ri = 0; ri < 14; ri++) {
+      rainHtml += "<span style=\"left:" + (ri * 7 + 2) +
+        "%;animation-delay:" + (ri * 0.13) + "s\">🍪</span>";
+    }
+    rainEl.innerHTML = rainHtml;
+  }
+  if (petNameEl && state.pet.owned) petNameEl.value = state.pet.name;
+  try {
+    var duelParam = new URLSearchParams(window.location.search).get("duell");
+    if (duelParam) {
+      var parts = duelParam.split("|");
+      var duelTaps = Math.floor(cleanNum(parts[1]));
+      if (parts[0] && duelTaps > 0) {
+        duel = { name: decodeURIComponent(parts[0]).slice(0, 30),
+                 taps: Math.min(10000, duelTaps) };
+      }
+    }
+  } catch (e) {}
+  var rosterGrid = document.getElementById("rosterGrid");
+  if (rosterGrid && "MutationObserver" in window) {
+    new MutationObserver(function(){ applyCardRanks(); })
+      .observe(rosterGrid, { childList: true });
+  }
+  applyCardRanks();
   var startTag = null;
   var sess = sessionData();
   if (sess && sess.access_token && sess.gamertag && sess.has_gamertag !== false) startTag = sess.gamertag;
@@ -13881,6 +15485,11 @@ window.BEREICH={start:"start",lobby:"start",bereiche:"start",was:"start",regeln:
   save();
   renderRanks();
   loadRanks();
+  loadTourney(true);
+  if (duel) {
+    setMsg("⚔️ " + duel.name + " fordert dich zum Keks-Rennen heraus: " +
+      fmt(duel.taps) + " Tipps in 30 Sekunden! Rennen unten starten.");
+  }
   scheduleGolden(true);
   scheduleEvent(true);
   window.setInterval(function(){
